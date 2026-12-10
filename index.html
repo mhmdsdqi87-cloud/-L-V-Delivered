@@ -17,6 +17,44 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&family=Vazirmatn:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+/* ÉLÉVÉ — self-hosted Estedad (variable, arabic+latin subsets) */
+/* arabic */
+@font-face {
+  font-family: 'Estedad';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/fonts/estedad-QdVWSTk1OgitjvYTJJDEvDlh.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Estedad';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/fonts/estedad-QdVWSTk1OgitjvYTJJrEvDlh.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Estedad';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/fonts/estedad-QdVWSTk1OgitjvYTJJvEvDlh.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Estedad';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(assets/fonts/estedad-QdVWSTk1OgitjvYTJJXEvA.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ÉLÉVÉ design system — injected below */
 
 /* ============ ÉLÉVÉ — base & tokens ============ */
@@ -26,7 +64,7 @@
   --success:#2E7D52; --danger:#B23A3A; --warning:#9A7B2E;
   --font-display:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --font-sans:'Jost','Segoe UI',Helvetica,Arial,sans-serif;
-  --font-fa:'Vazirmatn','Jost',Tahoma,sans-serif;
+  --font-fa:'Estedad','Vazirmatn','Jost',Tahoma,sans-serif;
   --fs-hero:clamp(2.6rem,6.4vw,5.2rem); --fs-h1:clamp(2rem,4vw,3.2rem);
   --fs-h2:clamp(1.55rem,2.8vw,2.35rem); --fs-h3:clamp(1.2rem,2vw,1.5rem);
   --fs-body:clamp(.92rem,.4vw + .8rem,1rem); --fs-sm:.82rem; --fs-xs:.72rem;
@@ -556,6 +594,78 @@ html[dir="rtl"] .toggle input:checked+.track::after{transform:translateX(-18px)}
   .reveal{opacity:1;transform:none}
 }
 
+
+/* ============ ÉLÉVÉ — TEKA visual upgrade: typography & campaign hero ============ */
+html{overflow-x:clip}
+body{overflow-x:clip}
+html[lang="fa"] body{font-weight:400}
+html[lang="fa"] h1,html[lang="fa"] h2,html[lang="fa"] h3,html[lang="fa"] h4{font-weight:500}
+html[lang="fa"] .lead{line-height:2.05}
+html[lang="fa"] .kicker{letter-spacing:.14em}
+.hero--campaign{position:relative;display:flex;align-items:center;min-height:clamp(560px,88vh,860px);overflow:hidden}
+.hero--campaign .hero-bg{position:absolute;inset:0}
+.hero--campaign .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:36% center}
+.hero--campaign .hero-veil{position:absolute;inset:0;background:linear-gradient(to left,rgba(250,249,246,.95) 0%,rgba(250,249,246,.74) 26%,rgba(250,249,246,.16) 54%,rgba(17,17,17,.16) 100%),linear-gradient(to top,var(--soft) 0%,rgba(250,249,246,0) 24%)}
+.hero--campaign .hero-grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:multiply;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.hero--campaign .hero-inner{position:relative;width:100%;padding-block:var(--sp-6)}
+.hero--campaign .hero-panel{max-width:600px;background:rgba(255,255,254,.6);backdrop-filter:blur(18px) saturate(1.04);-webkit-backdrop-filter:blur(18px) saturate(1.04);border:1px solid rgba(17,17,17,.06);padding:clamp(1.6rem,3.4vw,2.8rem);box-shadow:0 28px 90px -38px rgba(17,17,17,.22)}
+html[dir="ltr"] .hero--campaign .hero-panel{margin-inline-start:auto}
+.hero--campaign h1{font-size:clamp(2.5rem,6.4vw,4.8rem);line-height:1.24;margin:0 0 var(--sp-3)}
+.hero--campaign h1 em{font-style:normal;color:var(--gray);font-weight:300}
+.hero--campaign .lead{max-width:46ch;color:var(--charcoal)}
+.hero--campaign .kicker{display:inline-flex;align-items:center;gap:.9rem}
+.hero--campaign .kicker .k-line{display:inline-block;width:44px;height:1px;background:var(--charcoal);opacity:.5}
+.hero-side{position:absolute;inset-inline-end:clamp(.8rem,2vw,2rem);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--font-display);font-size:10px;letter-spacing:.55em;color:var(--charcoal);opacity:.42;user-select:none}
+.hero-cue{position:absolute;bottom:clamp(1rem,3vh,2rem);left:50%;transform:translateX(-50%);width:1px;height:52px;background:rgba(17,17,17,.14);overflow:hidden}
+.hero-cue span{position:absolute;inset:0;background:var(--charcoal);transform-origin:top}
+@media (max-width:920px){
+  .hero--campaign{min-height:clamp(520px,92vh,700px)}
+  .hero--campaign .hero-veil{background:linear-gradient(to top,rgba(250,249,246,.96) 0%,rgba(250,249,246,.6) 30%,rgba(17,17,17,.22) 100%)}
+  .hero--campaign .hero-panel{max-width:100%;background:rgba(255,255,254,.8);margin-top:clamp(220px,48vh,320px)}
+  html[dir="ltr"] .hero--campaign .hero-panel{margin-inline:auto}
+  .hero-side{display:none}
+}
+/* ---------- product & editorial hover ---------- */
+.product-card .media img,.collection-card img,.lookbook-grid figure img{transition:transform 1.25s cubic-bezier(.19,1,.22,1),opacity .7s ease;will-change:transform}
+.product-card:hover .media img{transform:scale(1.05)}
+.collection-card:hover img{transform:scale(1.045)}
+.lookbook-grid figure:hover img{transform:scale(1.04)}
+.product-card .media,.collection-card,.lookbook-grid figure{background:var(--silver-lt)}
+img.js-img{opacity:0}
+img.js-img.loaded{opacity:1}
+.btn{transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s ease,background-color .3s ease,color .3s ease}
+.btn--primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px -20px rgba(17,17,17,.4)}
+.btn:active{transform:translateY(0) scale(.985)}
+#cart-count.bump{animation:badgePop .55s cubic-bezier(.3,1.7,.5,1)}
+@keyframes badgePop{40%{transform:scale(1.5)}}
+/* ---------- admin image gallery ---------- */
+.img-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.6rem;margin:.4rem 0}
+.img-item{position:relative;aspect-ratio:3/4;border:1px solid var(--silver);overflow:hidden;background:var(--silver-lt)}
+.img-item img{width:100%;height:100%;object-fit:cover}
+.img-item.primary{outline:2px solid var(--black);outline-offset:-2px}
+.img-badge{position:absolute;top:4px;inset-inline-start:4px;background:var(--black);color:#fff;font-size:.6rem;letter-spacing:.08em;padding:2px 6px}
+.img-tools{position:absolute;bottom:0;inset-inline:0;display:flex;justify-content:center;align-items:center;gap:2px;padding:3px;background:linear-gradient(to top,rgba(17,17,17,.72),transparent)}
+.img-tools button{background:rgba(255,255,255,.94);border:0;cursor:pointer;font-size:.72rem;line-height:1;padding:3px 6px}
+.img-tools button:hover{background:var(--black);color:#fff}
+.upload-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.upload-row input[type="url"]{flex:1;min-width:160px;border:var(--hairline-mid);padding:.4rem .6rem;font-size:var(--fs-sm)}
+.upload-progress{height:2px;background:var(--silver-lt);position:relative;overflow:hidden;margin-top:.4rem}
+.upload-progress>span{position:absolute;inset-block:0;inset-inline-start:0;background:var(--black);width:0;transition:width .3s ease}
+/* ---------- motion (respects reduced motion) ---------- */
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+  .hero--campaign .hero-bg img{animation:heroZoom 16s cubic-bezier(.2,.6,.3,1) both}
+  @keyframes heroZoom{from{transform:scale(1.07)}to{transform:scale(1)}}
+  .hero--campaign .hero-cue span{animation:cueDrop 2.6s cubic-bezier(.6,.05,.3,.95) infinite}
+  @keyframes cueDrop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  .page-enter{animation:pageIn .6s cubic-bezier(.22,.61,.36,1)}
+  @keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .hero--campaign .hero-panel>*{animation:panelIn .9s cubic-bezier(.22,.61,.36,1) both}
+  .hero--campaign .hero-panel>*:nth-child(2){animation-delay:.14s}
+  .hero--campaign .hero-panel>*:nth-child(3){animation-delay:.26s}
+  .hero--campaign .hero-panel>*:nth-child(4){animation-delay:.38s}
+  @keyframes panelIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+}
 </style>
 </head>
 <body>
@@ -671,7 +781,7 @@ ELV.I18N = {
     'home.best.kicker':'Most Coveted','home.best.title':'Best Sellers','home.best.cta':'View all best sellers',
     'home.lookbook.kicker':'Editorial','home.lookbook.title':'The Autumn Lookbook','home.lookbook.cta':'View the lookbook',
     'home.news.kicker':'Newsletter','home.news.title':'Join the House list','home.news.body':'Receive private previews, collection releases and editorial stories. No noise — only what matters.','home.news.placeholder':'Your email address','home.news.cta':'Subscribe','home.news.consent':'I agree to receive communications from ÉLÉVÉ and accept the Privacy Policy.','home.news.ok':'Welcome to the House list. A confirmation has been recorded.','home.news.dup':'This email is already subscribed.','home.news.invalid':'Please enter a valid email address.','home.news.consentReq':'Please accept the privacy consent to subscribe.',
-    'footer.tagline':'The Art of Modern Dressing. Contemporary luxury fashion designed & developed by TEKA.','footer.shop':'Shop','footer.help':'Customer Care','footer.house':'The House','footer.legal':'Legal','footer.follow':'Follow','footer.news':'Newsletter','footer.rights':'© 2026 ÉLÉVÉ. All rights reserved.','footer.credit':'Designed & Developed by TEKA','footer.demo':'Demonstration build — payments run in test mode.',
+    'footer.tagline':'The Art of Modern Dressing. Contemporary luxury fashion designed & developed by TEKA.','footer.shop':'Shop','footer.help':'Customer Care','footer.house':'The House','footer.legal':'Legal','footer.follow':'Follow','footer.news':'Newsletter','footer.rights':'© 2026 ÉLÉVÉ. All rights reserved.','footer.credit':'Designed & Developed by TEKA','footer.demo':'Demonstration build — payments run in test mode.','footer.faq':'FAQ','a.upload':'Upload from device','a.primary':'Primary','a.noImg':'No images yet — upload or pick one.','a.imgUrl':'Paste an image URL, then press +','a.uploaded':'Image added.','a.errType':'Only JPG, PNG or WebP images are allowed.','a.errSize':'Image must be under 5 MB.',
     'pdp.addToCart':'Add to Bag','pdp.buyNow':'Buy Now','pdp.wishlistAdd':'Add to Wishlist','pdp.wishlistRemove':'Remove from Wishlist','pdp.selectSize':'Select a size','pdp.selectColor':'Colour','pdp.size':'Size','pdp.qty':'Quantity','pdp.sizeGuide':'Size Guide','pdp.stockIn':'In stock','pdp.stockLow':'Only {n} left','pdp.stockOut':'Out of stock','pdp.desc':'Description','pdp.material':'Material & Composition','pdp.care':'Care Instructions','pdp.shipping':'Shipping & Returns','pdp.related':'You May Also Like','pdp.recent':'Recently Viewed','pdp.added':'Added to your bag','pdp.addedWish':'Added to your wishlist','pdp.removedWish':'Removed from wishlist','pdp.needSize':'Please select a size first.','pdp.quickView':'Quick View','pdp.reviews':'Reviews','pdp.writeReview':'Write a Review','pdp.reviewTitle':'Review title','pdp.reviewBody':'Your review','pdp.reviewSubmitted':'Thank you — your review is awaiting moderation.','pdp.reviewLogin':'Please sign in to write a review.','pdp.noReviews':'No reviews yet — be the first to review this piece.','pdp.sku':'SKU','pdp.unavailable':'This variant is unavailable','pdp.sale':'Sale','pdp.new':'New','pdp.save':'Save {n}',
     'cart.title':'Shopping Bag','cart.empty':'Your bag is empty','cart.emptyBody':'Discover the collection and begin composing your wardrobe.','cart.continue':'Continue Shopping','cart.subtotal':'Subtotal','cart.discount':'Discount','cart.shipping':'Shipping','cart.tax':'Tax','cart.total':'Total','cart.checkout':'Proceed to Checkout','cart.coupon':'Coupon code','cart.couponApply':'Apply','cart.couponRemove':'Remove','cart.couponOk':'Coupon {c} applied.','cart.couponInvalid':'This coupon is not valid.','cart.couponExpired':'This coupon has expired.','cart.couponMin':'Order must reach {m} to use this coupon.','cart.couponLimit':'This coupon has reached its usage limit.','cart.itemRemoved':'Item removed','cart.stockIssue':'Not enough stock — only {n} available.','cart.qtyMax':'Maximum quantity reached for this item.','cart.free':'Complimentary','cart.freeShipHint':'Complimentary shipping on orders over {m}','cart.titleDrawer':'Your Bag ({n})',
     'co.title':'Checkout','co.s1':'Information','co.s2':'Shipping','co.s3':'Review','co.s4':'Payment','co.info':'Customer Information','co.shipping':'Shipping Address','co.method':'Shipping Method','co.review':'Review Your Order','co.payment':'Payment','co.name':'Full name','co.email':'Email','co.phone':'Phone','co.country':'Country','co.state':'State / Province','co.city':'City','co.zip':'Postal code','co.address':'Street address','co.address2':'Apartment, suite (optional)','co.instructions':'Delivery instructions (optional)','co.chooseMethod':'Choose a shipping method','co.sameAs':'Save this address to my account','co.next':'Continue','co.back':'Back','co.placeOrder':'Confirm & Pay','co.orderNote':'By confirming you accept the Terms & Conditions and Privacy Policy.','co.summary':'Order Summary','co.emptyCart':'Your bag is empty — add pieces before checking out.','co.needAccount':'You can check out as a guest, or sign in to track orders.','co.savedTo':'Saved to',
@@ -692,7 +802,7 @@ ELV.I18N = {
     '404.title':'Page Not Found','404.body':'The page you are looking for has moved or never existed.','404.cta':'Return Home',
     'a.dash':'Dashboard','a.catalog':'Catalog','a.products':'Products','a.categories':'Categories','a.inventory':'Inventory','a.variants':'Variants','a.sales':'Sales','a.orders':'Orders','a.customers':'Customers','a.marketing':'Marketing','a.coupons':'Coupons','a.payments':'Payments','a.reviews':'Reviews','a.content':'Content','a.homepage':'Homepage','a.reports':'Analytics','a.settings':'Settings','a.system':'System','a.diagnostics':'Diagnostics','a.viewStore':'View storefront','a.signOut':'Sign out',
     'a.dash.revenue':'Revenue','a.dash.orders':'Orders','a.dash.customers':'Customers','a.dash.products':'Products','a.dash.pending':'Pending orders','a.dash.lowStock':'Low-stock alerts','a.dash.recent':'Recent Orders','a.dash.bestSellers':'Best-selling products','a.dash.sales30':'Revenue — last 30 days','a.dash.lowStockNone':'All inventory levels are healthy.',
-    'a.save':'Save','a.cancel':'Cancel','a.edit':'Edit','a.delete':'Delete','a.create':'Create','a.actions':'Actions','a.confirmDelete':'Delete “{n}”? This cannot be undone.','a.deleted':'Deleted.','a.saved':'Saved.','a.search':'Search…','a.filter':'Filter','a.all':'All','a.none':'No records found.','a.prev':'Previous','a.next':'Next','a.stock':'Stock','a.status':'Status','a.price':'Price','a.qty':'Qty','a.total':'Total','a.date':'Date','a.customer':'Customer','a.order':'Order','a.product':'Product','a.sku':'SKU','a.published':'Published','a.draft':'Draft','a.featured':'Featured','a.newFlag':'New','a.bestFlag':'Best seller','a.images':'Images (one URL per line)','a.uploadNote':'Image paths resolve under assets/img/. Paste external URLs or pick a stock image below.','a.pickStock':'Use a house stock image','a.variantsFor':'Variants of {n}','a.variant':'Variant','a.addVariant':'Add variant combination','a.genVariants':'Generate size × colour grid','a.restore':'Restore','a.lowThreshold':'Low-stock threshold','a.applyStock':'Apply','a.messages':'Customer Messages','a.subscribers':'Newsletter Subscribers','a.banners':'Banners','a.announcement':'Announcement Bar','a.hero':'Hero Section','a.brandStatement':'Brand Statement','a.lookbook':'Lookbook','a.store':'Store','a.shippingTax':'Shipping & Tax','a.paySettings':'Payment','a.seo':'SEO Defaults','a.social':'Social Links','a.currency':'Currency','a.taxRate':'Tax rate (%)','a.freeThreshold':'Free shipping threshold (0 disables)','a.testMode':'Test mode payment gateway','a.genHmac':'Payment signing secret (demo)','a.resetDemo':'Reset demonstration data','a.resetDemoWarn':'This wipes all local changes and restores the seeded boutique. Continue?','a.resetDone':'Demonstration data restored.','a.runTests':'Run test suite','a.testsPassed':'{p} passed, {f} failed','a.diagNote':'Runs the embedded engineering test suite covering pricing, coupons, inventory, orders, auth and i18n integrity.',
+    'a.save':'Save','a.cancel':'Cancel','a.edit':'Edit','a.delete':'Delete','a.create':'Create','a.actions':'Actions','a.confirmDelete':'Delete “{n}”? This cannot be undone.','a.deleted':'Deleted.','a.saved':'Saved.','a.search':'Search…','a.filter':'Filter','a.all':'All','a.none':'No records found.','a.prev':'Previous','a.next':'Next','a.stock':'Stock','a.status':'Status','a.price':'Price','a.qty':'Qty','a.total':'Total','a.date':'Date','a.customer':'Customer','a.order':'Order','a.product':'Product','a.sku':'SKU','a.published':'Published','a.draft':'Draft','a.featured':'Featured','a.newFlag':'New','a.bestFlag':'Best seller','a.images':'Images (one URL per line)','a.uploadNote':'Uploaded images are stored in this browser (IndexedDB) and survive refresh on this device. For a permanent or cross-device image, paste an external URL or pick a house stock image. The first image is the primary.','a.pickStock':'Use a house stock image','a.variantsFor':'Variants of {n}','a.variant':'Variant','a.addVariant':'Add variant combination','a.genVariants':'Generate size × colour grid','a.restore':'Restore','a.lowThreshold':'Low-stock threshold','a.applyStock':'Apply','a.messages':'Customer Messages','a.subscribers':'Newsletter Subscribers','a.banners':'Banners','a.announcement':'Announcement Bar','a.hero':'Hero Section','a.brandStatement':'Brand Statement','a.lookbook':'Lookbook','a.store':'Store','a.shippingTax':'Shipping & Tax','a.paySettings':'Payment','a.seo':'SEO Defaults','a.social':'Social Links','a.currency':'Currency','a.taxRate':'Tax rate (%)','a.freeThreshold':'Free shipping threshold (0 disables)','a.testMode':'Test mode payment gateway','a.genHmac':'Payment signing secret (demo)','a.resetDemo':'Reset demonstration data','a.resetDemoWarn':'This wipes all local changes and restores the seeded boutique. Continue?','a.resetDone':'Demonstration data restored.','a.runTests':'Run test suite','a.testsPassed':'{p} passed, {f} failed','a.diagNote':'Runs the embedded engineering test suite covering pricing, coupons, inventory, orders, auth and i18n integrity.',
     'g.required':'This field is required.','g.email':'Enter a valid email address.','g.min':'Use at least {n} characters.','g.max':'Use at most {n} characters.','g.phone':'Enter a valid phone number.','g.number':'Enter a valid number.','g.select':'Please choose an option.','g.match':'Values do not match.',
     'u.soon':'This section is part of the production roadmap — see the documentation.',
     'misc.loading':'Loading…','misc.qty':'Qty','misc.remove':'Remove','misc.optional':'optional','misc.of':'of'
@@ -707,7 +817,7 @@ ELV.I18N = {
     'home.best.kicker':'محبوب‌ترین‌ها','home.best.title':'پرفروش‌ها','home.best.cta':'مشاهده همه پرفروش‌ها',
     'home.lookbook.kicker':'ادیتوریال','home.lookbook.title':'لوک‌بوک پاییز','home.lookbook.cta':'مشاهده لوک‌بوک',
     'home.news.kicker':'خبرنامه','home.news.title':'به فهرست خانه بپیوندید','home.news.body':'پیش‌نمایش‌های خصوصی، عرضه کالکشن‌ها و روایت‌های ادیتوریال — بدون سروصدا.','home.news.placeholder':'ایمیل شما','home.news.cta':'عضویت','home.news.consent':'با دریافت ارتباطات از الوه و سیاست حفظ حریم خصوصی موافقم.','home.news.ok':'به فهرست خانه خوش آمدید. تأیید شما ثبت شد.','home.news.dup':'این ایمیل قبلاً عضو شده است.','home.news.invalid':'ایمیل معتبر وارد کنید.','home.news.consentReq':'برای عضویت، موافقت حفظ حریم خصوصی لازم است.',
-    'footer.tagline':'هنر پوشیدنِ مدرن. مد لوکس معاصر — طراحی و توسعه توسط TEKA.','footer.shop':'فروشگاه','footer.help':'پشتیبانی مشتریان','footer.house':'خانه','footer.legal':'حقوقی','footer.follow':'همراه شوید','footer.news':'خبرنامه','footer.rights':'© ۲۰۲۶ الوه. تمام حقوق محفوظ است.','footer.credit':'طراحی و توسعه: TEKA','footer.demo':'نسخه نمایشی — پرداخت در حالت آزمایشی است.',
+    'footer.tagline':'هنر پوشیدنِ مدرن. مد لوکس معاصر — طراحی و توسعه توسط TEKA.','footer.shop':'فروشگاه','footer.help':'پشتیبانی مشتریان','footer.house':'خانه','footer.legal':'حقوقی','footer.follow':'همراه شوید','footer.news':'خبرنامه','footer.rights':'© ۲۰۲۶ الوه. تمام حقوق محفوظ است.','footer.credit':'طراحی و توسعه: TEKA','footer.demo':'نسخه نمایشی — پرداخت در حالت آزمایشی است.','footer.faq':'پرسش‌های متداول','a.upload':'افزودن از دستگاه','a.primary':'اصلی','a.noImg':'هنوز تصویری نیست — آپلود کنید یا از تصاویر خانه انتخاب کنید.','a.imgUrl':'نشانی تصویر را بدهید و + بزنید','a.uploaded':'تصویر افزوده شد.','a.errType':'فقط تصاویر JPG، PNG یا WebP پذیرفته می‌شوند.','a.errSize':'حجم تصویر باید کمتر از ۵ مگابایت باشد.',
     'pdp.addToCart':'افزودن به سبد','pdp.buyNow':'خرید فوری','pdp.wishlistAdd':'افزودن به علاقه‌مندی','pdp.wishlistRemove':'حذف از علاقه‌مندی','pdp.selectSize':'انتخاب سایز','pdp.selectColor':'رنگ','pdp.size':'سایز','pdp.qty':'تعداد','pdp.sizeGuide':'راهنمای سایز','pdp.stockIn':'موجود','pdp.stockLow':'تنها {n} عدد باقی مانده','pdp.stockOut':'ناموجود','pdp.desc':'توضیحات','pdp.material':'جنس و ترکیب','pdp.care':'دستور نگهداری','pdp.shipping':'ارسال و مرجوعی','pdp.related':'پیشنهاد ما','pdp.recent':'بازدیدهای اخیر','pdp.added':'به سبد شما افزوده شد','pdp.addedWish':'به علاقه‌مندی‌ها افزوده شد','pdp.removedWish':'از علاقه‌مندی‌ها حذف شد','pdp.needSize':'ابتدا سایز را انتخاب کنید.','pdp.quickView':'مشاهده سریع','pdp.reviews':'نظرات','pdp.writeReview':'ثبت نظر','pdp.reviewTitle':'عنوان نظر','pdp.reviewBody':'متن نظر شما','pdp.reviewSubmitted':'سپاس — نظر شما در انتظار تأیید است.','pdp.reviewLogin':'برای ثبت نظر وارد شوید.','pdp.noReviews':'هنوز نظری ثبت نشده — نخستین نفر باشید.','pdp.sku':'کد محصول','pdp.unavailable':'این ترکیب موجود نیست','pdp.sale':'حراج','pdp.new':'جدید','pdp.save':'{n} تخفیف',
     'cart.title':'سبد خرید','cart.empty':'سبد شما خالی است','cart.emptyBody':'کالکشن را ببینید و گاردروب خود را بسازید.','cart.continue':'ادامه خرید','cart.subtotal':'جمع سبد','cart.discount':'تخفیف','cart.shipping':'ارسال','cart.tax':'مالیات','cart.total':'مبلغ نهایی','cart.checkout':'تسویه حساب','cart.coupon':'کد تخفیف','cart.couponApply':'اعمال','cart.couponRemove':'حذف','cart.couponOk':'کد {c} اعمال شد.','cart.couponInvalid':'این کد معتبر نیست.','cart.couponExpired':'این کد منقضی شده است.','cart.couponMin':'برای این کد، سفارش باید به {m} برسد.','cart.couponLimit':'سهمیه این کد تکمیل شده است.','cart.itemRemoved':'حذف شد','cart.stockIssue':'موجودی کافی نیست — تنها {n} عدد موجود است.','cart.qtyMax':'حداکثر تعداد برای این کالا.','cart.free':'رایگان','cart.freeShipHint':'ارسال رایگان برای سفارش‌های بالای {m}','cart.titleDrawer':'سبد شما ({n})',
     'co.title':'تسویه حساب','co.s1':'اطلاعات','co.s2':'ارسال','co.s3':'بازبینی','co.s4':'پرداخت','co.info':'اطلاعات مشتری','co.shipping':'نشانی ارسال','co.method':'روش ارسال','co.review':'بازبینی سفارش','co.payment':'پرداخت','co.name':'نام کامل','co.email':'ایمیل','co.phone':'تلفن','co.country':'کشور','co.state':'استان / ایالت','co.city':'شهر','co.zip':'کد پستی','co.address':'نشانی','co.address2':'واحد، طبقه (اختیاری)','co.instructions':'توضیحات ارسال (اختیاری)','co.chooseMethod':'روش ارسال را انتخاب کنید','co.sameAs':'این نشانی در حساب من ذخیره شود','co.next':'ادامه','co.back':'بازگشت','co.placeOrder':'تأیید و پرداخت','co.orderNote':'با تأیید، شرایط استفاده و سیاست حفظ حریم خصوصی را می‌پذیرید.','co.summary':'خلاصه سفارش','co.emptyCart':'سبد شما خالی است — پیش از تسویه، کالایی افزوده کنید.','co.needAccount':'مهمان خرید کنید یا برای پیگیری سفارش‌ها وارد شوید.','co.savedTo':'ذخیره در',
@@ -728,7 +838,7 @@ ELV.I18N = {
     '404.title':'صفحه یافت نشد','404.body':'صفحه‌ای که می‌خواستید جابه‌جا شده یا هرگز وجود نداشته است.','404.cta':'بازگشت به خانه',
     'a.dash':'میزکار','a.catalog':'کاتالوگ','a.products':'محصولات','a.categories':'دسته‌ها','a.inventory':'موجودی','a.variants':'تنوع‌ها','a.sales':'فروش','a.orders':'سفارش‌ها','a.customers':'مشتریان','a.marketing':'بازاریابی','a.coupons':'کدهای تخفیف','a.payments':'پرداخت‌ها','a.reviews':'نظرات','a.content':'محتوا','a.homepage':'صفحه اصلی','a.reports':'تحلیل‌ها','a.settings':'تنظیمات','a.system':'سیستم','a.diagnostics':'عیب‌یابی','a.viewStore':'مشاهده فروشگاه','a.signOut':'خروج',
     'a.dash.revenue':'درآمد','a.dash.orders':'سفارش‌ها','a.dash.customers':'مشتریان','a.dash.products':'محصولات','a.dash.pending':'سفارش‌های در انتظار','a.dash.lowStock':'هشدار کمبود موجودی','a.dash.recent':'سفارش‌های اخیر','a.dash.bestSellers':'پرفروش‌ترین‌ها','a.dash.sales30':'درآمد — ۳۰ روز اخیر','a.dash.lowStockNone':'سطح همه موجودی‌ها سالم است.',
-    'a.save':'ذخیره','a.cancel':'انصراف','a.edit':'ویرایش','a.delete':'حذف','a.create':'ایجاد','a.actions':'عملیات','a.confirmDelete':'«{n}» حذف شود؟ بازگشت‌پذیر نیست.','a.deleted':'حذف شد.','a.saved':'ذخیره شد.','a.search':'جستجو…','a.filter':'فیلتر','a.all':'همه','a.none':'رکوردی یافت نشد.','a.prev':'قبلی','a.next':'بعدی','a.stock':'موجودی','a.status':'وضعیت','a.price':'قیمت','a.qty':'تعداد','a.total':'جمع','a.date':'تاریخ','a.customer':'مشتری','a.order':'سفارش','a.product':'محصول','a.sku':'کد','a.published':'منتشرشده','a.draft':'پیش‌نویس','a.featured':'منتخب','a.newFlag':'جدید','a.bestFlag':'پرفروش','a.images':'تصاویر (هر خط یک نشانی)','a.uploadNote':'مسیر تصاویر زیر assets/img/ حل می‌شود. نشانی بیرونی بدهید یا از تصاویر خانه انتخاب کنید.','a.pickStock':'تصویر خانه','a.variantsFor':'تنوع‌های {n}','a.variant':'تنوع','a.addVariant':'افزودن ترکیب','a.genVariants':'ساخت ماتریس سایز × رنگ','a.restore':'بازگردانی','a.lowThreshold':'حد هشدار موجودی','a.applyStock':'اعمال','a.messages':'پیام‌های مشتریان','a.subscribers':'اعضای خبرنامه','a.banners':'بنرها','a.announcement':'نوار اعلان','a.hero':'بخش هیرو','a.brandStatement':'بیانیه برند','a.lookbook':'لوک‌بوک','a.store':'فروشگاه','a.shippingTax':'ارسال و مالیات','a.paySettings':'پرداخت','a.seo':'پیش‌فرض‌های سئو','a.social':'شبکه‌های اجتماعی','a.currency':'ارز','a.taxRate':'نرخ مالیات (٪)','a.freeThreshold':'سقف ارسال رایگان (۰ = غیرفعال)','a.testMode':'درگاه آزمایشی پرداخت','a.genHmac':'کلید امضای پرداخت (نمایشی)','a.resetDemo':'بازنشانی داده‌های نمایشی','a.resetDemoWarn':'همه تغییرات محلی پاک و فروشگاه نمونه بازسازی می‌شود. ادامه؟','a.resetDone':'داده‌های نمایشی بازسازی شد.','a.runTests':'اجرای تست‌ها','a.testsPassed':'{p} موفق، {f} ناموفق','a.diagNote':'مجموعه تست‌های مهندسی تعبیه‌شده: قیمت‌گذاری، کدها، موجودی، سفارش، احراز هویت و یکپارچگی i18n.',
+    'a.save':'ذخیره','a.cancel':'انصراف','a.edit':'ویرایش','a.delete':'حذف','a.create':'ایجاد','a.actions':'عملیات','a.confirmDelete':'«{n}» حذف شود؟ بازگشت‌پذیر نیست.','a.deleted':'حذف شد.','a.saved':'ذخیره شد.','a.search':'جستجو…','a.filter':'فیلتر','a.all':'همه','a.none':'رکوردی یافت نشد.','a.prev':'قبلی','a.next':'بعدی','a.stock':'موجودی','a.status':'وضعیت','a.price':'قیمت','a.qty':'تعداد','a.total':'جمع','a.date':'تاریخ','a.customer':'مشتری','a.order':'سفارش','a.product':'محصول','a.sku':'کد','a.published':'منتشرشده','a.draft':'پیش‌نویس','a.featured':'منتخب','a.newFlag':'جدید','a.bestFlag':'پرفروش','a.images':'تصاویر (هر خط یک نشانی)','a.uploadNote':'تصاویر آپلودشده در همین مرورگر (IndexedDB) ذخیره می‌شوند و پس از رفرش روی همین دستگاه باقی می‌مانند. برای تصویر دائمی یا بین‌دستگاهی، نشانی خارجی بدهید یا از تصاویر خانه انتخاب کنید. تصویر نخست، تصویر اصلی است.','a.pickStock':'تصویر خانه','a.variantsFor':'تنوع‌های {n}','a.variant':'تنوع','a.addVariant':'افزودن ترکیب','a.genVariants':'ساخت ماتریس سایز × رنگ','a.restore':'بازگردانی','a.lowThreshold':'حد هشدار موجودی','a.applyStock':'اعمال','a.messages':'پیام‌های مشتریان','a.subscribers':'اعضای خبرنامه','a.banners':'بنرها','a.announcement':'نوار اعلان','a.hero':'بخش هیرو','a.brandStatement':'بیانیه برند','a.lookbook':'لوک‌بوک','a.store':'فروشگاه','a.shippingTax':'ارسال و مالیات','a.paySettings':'پرداخت','a.seo':'پیش‌فرض‌های سئو','a.social':'شبکه‌های اجتماعی','a.currency':'ارز','a.taxRate':'نرخ مالیات (٪)','a.freeThreshold':'سقف ارسال رایگان (۰ = غیرفعال)','a.testMode':'درگاه آزمایشی پرداخت','a.genHmac':'کلید امضای پرداخت (نمایشی)','a.resetDemo':'بازنشانی داده‌های نمایشی','a.resetDemoWarn':'همه تغییرات محلی پاک و فروشگاه نمونه بازسازی می‌شود. ادامه؟','a.resetDone':'داده‌های نمایشی بازسازی شد.','a.runTests':'اجرای تست‌ها','a.testsPassed':'{p} موفق، {f} ناموفق','a.diagNote':'مجموعه تست‌های مهندسی تعبیه‌شده: قیمت‌گذاری، کدها، موجودی، سفارش، احراز هویت و یکپارچگی i18n.',
     'g.required':'این فیلد الزامی است.','g.email':'ایمیل معتبر وارد کنید.','g.min':'حداقل {n} نویسه.','g.max':'حداکثر {n} نویسه.','g.phone':'شماره تلفن معتبر وارد کنید.','g.number':'عدد معتبر وارد کنید.','g.select':'یک گزینه انتخاب کنید.','g.match':'مقادیر یکسان نیستند.',
     'u.soon':'این بخش در نقشه راه نسخه تولیدی است — مستندات را ببینید.',
     'misc.loading':'در حال بارگذاری…','misc.qty':'تعداد','misc.remove':'حذف','misc.optional':'اختیاری','misc.of':'از'
@@ -774,7 +884,7 @@ ELV.DB = {
     catch (e) { this.data = JSON.parse(snapshot); ELV.store.set('db', this.data); throw e; }
   }
 };
-ELV.SEED_VERSION = 4;
+ELV.SEED_VERSION = 5;
 
 /* ---------- router ---------- */
 ELV.Router = {
@@ -844,18 +954,18 @@ const daysAgo = n => new Date(Date.now() - n * 86400000).toISOString();
 ELV.SEED = {
   settings: {
     storeName: 'ÉLÉVÉ', tagline: 'The Art of Modern Dressing', currency: 'IRT', localeDefault: 'fa',
-    announcement: { enabled: true, text: 'ارسال رایگان برای سفارش‌های بالای ۵۰٬۰۰۰٬۰۰۰ تومان · پاییز–زمستان ۲۰۲۶' },
-    hero: { kicker: 'Autumn — Winter Collection', title1: 'The Art of', title2: 'Modern Dressing', sub: 'Contemporary silhouettes, honest materials and precise tailoring — designed for a wardrobe that outlives the season.', cta1: 'EXPLORE COLLECTION', cta2: 'DISCOVER THE BRAND', image: IMG + 'hero-main.jpg' },
-    statement: { kicker: 'Our Philosophy', line1: 'We believe elegance is', line2: 'restraint, not excess.', body: 'ÉLÉVÉ designs garments with disciplined silhouettes and enduring materials — pieces intended to be worn for a decade, not a season. Every seam is considered; nothing is decorative without purpose.' },
-    newsletter: { title: 'Join the House list', body: 'Receive private previews, collection releases and editorial stories. No noise — only what matters.' },
-    lookbook: { title: 'The Autumn Lookbook', items: [ { img: IMG + 'lookbook-1.jpg', title: 'Morning Tailoring', sub: 'Look 01 — Ivory & Charcoal', col: 'ivory-tailoring' }, { img: IMG + 'collection-evening.jpg', title: 'After Dark', sub: 'Look 05 — Noir Satin', col: 'noir-automne' }, { img: IMG + 'lookbook-3.jpg', title: 'Silver Details', sub: 'Look 12 — Accessories', col: 'silver-line' }, { img: IMG + 'lookbook-2.jpg', title: 'The Long Walk', sub: 'Look 07 — Stone Overcoat', col: 'the-mens-edit' } ] },
-    shipping: { freeThreshold: 50000000, methods: [ { id: 'std', name: 'Signature Delivery', eta: '4–6 business days', price: 1800000 }, { id: 'exp', name: 'Express Courier', eta: '1–2 business days', price: 3800000 } ] },
+    announcement: { enabled: true, text: 'ارسال امضاشده رایگان برای سفارش‌های بالای ۵۰٬۰۰۰٬۰۰۰ تومان · پاییز–زمستان ۲۰۲۶', textEn: 'Complimentary signature shipping on orders over 50,000,000 Toman · Autumn–Winter 2026' },
+    hero: { kicker: 'Autumn — Winter Collection', kickerFa: 'کالکشن پاییز — زمستان', title1: 'The Art of', title1Fa: 'هنرِ پوشیدنِ', title2: 'Modern Dressing', title2Fa: 'مدرن', sub: 'Contemporary silhouettes, honest materials and precise tailoring — designed for a wardrobe that outlives the season.', subFa: 'سیلوئت‌های معاصر، متریال صادق و تیلورینگ دقیق — طراحی‌شده برای گاردروبی که از فصل جلوتر می‌ماند.', cta1: 'EXPLORE COLLECTION', cta1Fa: 'مشاهده کالکشن', cta2: 'DISCOVER THE BRAND', cta2Fa: 'آشنایی با برند', image: IMG + 'hero-editorial.jpg' },
+    statement: { kicker: 'Our Philosophy', kickerFa: 'فلسفه‌ی ما', line1: 'We believe elegance is', line1Fa: 'ما باور داریم زیبایی', line2: 'restraint, not excess.', line2Fa: 'خویشتن‌داری است، نه افراط.', body: 'ÉLÉVÉ designs garments with disciplined silhouettes and enduring materials — pieces intended to be worn for a decade, not a season. Every seam is considered; nothing is decorative without purpose.', bodyFa: 'الوه قطعاتی با سیلوئت منضبط و متریال ماندگار طراحی می‌کند — پوشاکی برای یک دهه، نه یک فصل. هر درز فکرشده است؛ هیچ‌چیز بدون دلیل تزئینی نیست.' },
+    newsletter: { title: 'Join the House list', titleFa: 'به فهرست خانه بپیوندید', body: 'Receive private previews, collection releases and editorial stories. No noise — only what matters.', bodyFa: 'پیش‌نمایش‌های خصوصی، انتشار کالکشن‌ها و داستان‌های خانه. بدون سر و صدا — فقط چیزی که اهمیت دارد.' },
+    lookbook: { title: 'The Autumn Lookbook', titleFa: 'لوک‌بوک پاییز', items: [ { img: IMG + 'lookbook-1.jpg', title: 'Morning Tailoring', titleFa: 'تیلورینگ صبحگاهی', sub: 'Look 01 — Ivory & Charcoal', subFa: 'لوک ۰۱ — آیوری و زغالی', col: 'ivory-tailoring' }, { img: IMG + 'collection-evening.jpg', title: 'After Dark', titleFa: 'پس از غروب', sub: 'Look 05 — Noir Satin', subFa: 'لوک ۰۵ — ساتن نوآر', col: 'noir-automne' }, { img: IMG + 'lookbook-3.jpg', title: 'Silver Details', titleFa: 'جزئیات نقره‌ای', sub: 'Look 12 — Accessories', subFa: 'لوک ۱۲ — اکسسوری', col: 'silver-line' }, { img: IMG + 'lookbook-2.jpg', title: 'The Long Walk', titleFa: 'قدم زدن طولانی', sub: 'Look 07 — Stone Overcoat', subFa: 'لوک ۰۷ — پالتو استون', col: 'the-mens-edit' } ] },
+    shipping: { freeThreshold: 50000000, methods: [ { id: 'std', name: 'Signature Delivery', nameFa: 'ارسال ویژه (با امضا)', eta: '4–6 business days', etaFa: '۴ تا ۶ روز کاری', price: 1800000 }, { id: 'exp', name: 'Express Courier', nameFa: 'پیک اکسپرس', eta: '1–2 business days', etaFa: '۱ تا ۲ روز کاری', price: 3800000 } ] },
     taxRate: 0.08,
     lowStockThreshold: 5,
     payment: { provider: 'demo', testMode: true, secret: 'elv_demo_signing_key_2026' },
     seo: { titlePattern: '%s — ÉLÉVÉ', defaultDescription: 'ÉLÉVÉ — contemporary luxury fashion. Refined tailoring, knitwear and evening pieces.' },
     social: { instagram: 'https://instagram.com/eleve.demo', facebook: 'https://facebook.com/eleve.demo', pinterest: 'https://pinterest.com/eleve.demo' },
-    contact: { email: 'clientcare@eleve.demo', phone: '+1 (212) 555-0184', address: '12 Crosby Street, SoHo, New York, NY 10012', hours: 'Mon–Fri · 9:00–18:00 GMT' },
+    contact: { email: 'clientcare@eleve.demo', phone: '+98 21 2209 5000', address: 'تهران، خیابان ولیعصر، نرسیده به پارک ساعی، برج آرتا، طبقه ۶', hours: 'شنبه تا پنجشنبه · ۹:۰۰ تا ۱۸:۰۰' },
     policies: {
       shipping: { updated: daysAgo(40), body: [
         ['Dispatch', 'Orders confirmed before 14:00 GMT are prepared the same business day. Every parcel ships with a tracked, signature-required service and is insured for its full value.'],
@@ -863,6 +973,13 @@ ELV.SEED = {
         ['Express service', 'Express Courier delivers within 1–2 business days to metropolitan destinations for a flat 3,800,000 Toman. Cut-off for same-day dispatch is 14:00 GMT.'],
         ['International destinations', 'We currently ship worldwide from our New York atelier. Import duties and taxes for destinations outside the United States are the responsibility of the recipient and are collected by the carrier on delivery.'],
         ['Tracking', 'A tracking reference is issued the moment your parcel leaves the atelier and appears in Order Tracking and in your account within one hour.']
+      ],
+        bodyFa: [
+        ['ارسال سفارش', 'سفارش‌های تأییدشده تا ساعت ۱۴:۰۰ در همان روز کاری آماده می‌شوند. هر مرسوله با سرویس رهگیری‌شده و امضای گیرنده ارسال و تا سقف ارزش کامل بیمه می‌شود.'],
+        ['ارسال رایگان', 'ارسال ویژه برای همه سفارش‌های بالای ۵۰٬۰۰۰٬۰۰۰ تومان رایگان است. پایین‌تر از این سقف، هزینه‌ی ارسال ثابت ۱٬۸۰۰٬۰۰۰ تومان است — در تسویه محاسبه و اعتبارسنجی می‌شود، هرگز سمت کاربر.'],
+        ['سرویس اکسپرس', 'پیک اکسپرس در مقاصد کلان‌شهری طی ۱ تا ۲ روز کاری با هزینه‌ی ثابت ۳٬۸۰۰٬۰۰۰ تومان تحویل می‌دهد. مهلت سفارش‌های ارسال همان‌روز، ساعت ۱۴:۰۰ است.'],
+        ['مقاصد خارج از کشور', 'در حال حاضر از آتلیه‌ی تهران به سراسر ایران ارسال می‌کنیم. برای مقاصد بین‌المللی، عوارض گمرکی و مالیات بر عهده‌ی گیرنده است و توسط شرکت حمل در زمان تحویل دریافت می‌شود.'],
+        ['رهگیری', 'به محض خروج مرسوله از آتلیه، کد رهگیری صادر می‌شود و ظرف یک ساعت در «پیگیری سفارش» و حساب کاربری شما نمایش داده می‌شود.'],
       ]},
       returns: { updated: daysAgo(40), body: [
         ['The 30-day window', 'Unworn pieces in original condition — tags attached, packaging intact — may be returned within 30 days of delivery for a refund to the original payment method.'],
@@ -870,6 +987,13 @@ ELV.SEED = {
         ['Final-sale pieces', 'Garments marked Final Sale at the time of purchase, and personalised or altered pieces, are not eligible for return. This is stated on the product page before checkout.'],
         ['Refund timing', 'Refunds are inspected within 2 business days of arrival and issued within 5 business days to the original payment method. Shipping fees are refunded when the return is the result of our error.'],
         ['Exchanges', 'For a different size, order the replacement immediately and return the original — the size you need will be reserved from live inventory.']
+      ],
+        bodyFa: [
+        ['مهلت ۳۰ روزه', 'قطعات استفاده‌نشده در حالت اولیه — با برچسب متصل و بسته‌بندی سالم — تا ۳۰ روز پس از تحویل قابل بازگشت و استرداد وجه به همان روش پرداخت هستند.'],
+        ['روش بازگشت', 'از حساب کاربری (جزئیات سفارش ← بازگشت کالا) درخواست دهید یا با ذکر شماره‌ی سفارش به clientcare@eleve.demo بنویسید. برای بازگشت‌های داخلی برچسب پیش‌پرداخت‌شده صادر می‌کنیم.'],
+        ['قطعات فروش نهایی', 'پوشاکی که هنگام خرید با برچسب «فروش نهایی» عرضه شده‌اند و قطعات شخصی‌سازی‌شده یا دوخته‌شده مطابق اندازه‌ی شما، قابل بازگشت نیستند. این موضوع پیش از تسویه روی صفحه‌ی محصول ذکر می‌شود.'],
+        ['زمان استرداد وجه', 'بازگشتی‌ها ظرف ۲ روز کاری پس از رسیدن بررسی و ظرف ۵ روز کاری به روش پرداخت اولیه واریز می‌شود. هزینه‌ی ارسال در صورت خطای ما به‌طور کامل بازگردانده می‌شود.'],
+        ['تبدیل سایز', 'برای سایز دیگر، بلافاصله سفارش جایگزین را ثبت کنید و نمونه‌ی اصلی را بازگردانید — سایز موردنیاز شما از موجودی زنده رزرو می‌شود.'],
       ]},
       privacy: { updated: daysAgo(40), body: [
         ['What we collect', 'Account details (name, email, hashed password), shipping addresses, order history, and — where consented — newsletter preferences. Payment card data is handled exclusively by the payment gateway; ÉLÉVÉ never stores card numbers.'],
@@ -877,6 +1001,13 @@ ELV.SEED = {
         ['Security', 'Passwords are stored as salted, stretched hashes — never in plain text. In the production deployment, sessions are signed, transport is TLS-only, and administrative actions are logged with the acting user.'],
         ['Your rights', 'You may access, correct or export your personal data at any time from Account → Personal Information, or request full erasure by writing to clientcare@eleve.demo.'],
         ['Cookies & local storage', 'This demonstration stores your bag, wishlist and session in browser local storage only. Production deployments add strictly-necessary and consent-gated analytics cookies.']
+      ],
+        bodyFa: [
+        ['چه اطلاعاتی جمع می‌کنیم', 'جزئیات حساب (نام، ایمیل، رمز عبور هش‌شده)، نشانی‌های ارسال، سابقه‌ی سفارش و — در صورت رضایت شما — ترجیحات خبرنامه. اطلاعات کارت فقط توسط درگاه پرداخت پردازش می‌شود؛ الوه هرگز شماره‌ی کارت را ذخیره نمی‌کند.'],
+        ['نحوه استفاده', 'داده‌های شما برای انجام سفارش‌ها، پشتیبانی مشتریان، پیشگیری از تقلب و — فقط با رضایت صریح — ارسال خبرنامه استفاده می‌شود. داده‌ی شخصی را به هیچ شخص ثالثی نمی‌فروشیم یا اجاره نمی‌دهیم.'],
+        ['امنیت', 'رمزهای عبور به‌صورت هش نمک‌دار و کشیده‌شده ذخیره می‌شوند — هرگز به‌صورت متن ساده. در استقرار واقعی، نشست‌ها امضاشده، ترافیک فقط TLS و اقدامات مدیریتی همراه با شناسه‌ی کاربر ثبت می‌شوند.'],
+        ['حقوق شما', 'هر زمان می‌توانید از «حساب کاربری ← اطلاعات شخصی» به داده‌هایتان دسترسی داشته باشید، اصلاح یا خروجی بگیرید، یا با نوشتن به clientcare@eleve.demo حذف کامل را درخواست کنید.'],
+        ['کوکی‌ها و حافظه محلی', 'این نسخه‌ی نمایشی سبد، علاقه‌مندی و نشست شما را فقط در حافظه‌ی مرورگر نگه می‌دارد. استقرارهای واقعی کوکی‌های ضروری و تحلیلیِ مشروط به رضایت اضافه می‌کنند.'],
       ]},
       terms: { updated: daysAgo(40), body: [
         ['The agreement', 'By placing an order with ÉLÉVÉ you accept these terms, the Shipping Policy and the Returns & Refunds Policy. Prices are quoted in the store currency and include the charges shown at checkout before you confirm payment.'],
@@ -885,6 +1016,14 @@ ELV.SEED = {
         ['Intellectual property', 'All content on this site — photography, text, design and code — is the property of ÉLÉVÉ or its licensors and may not be reproduced without written permission.'],
         ['Liability', 'Nothing in these terms limits liability where doing so would be unlawful. Otherwise our liability for any order is limited to the amount paid for that order.'],
         ['Governing law', 'These terms are governed by the laws of the State of New York. Disputes are subject to the exclusive jurisdiction of the courts of New York County.']
+      ],
+        bodyFa: [
+        ['توافق‌نامه', 'با ثبت سفارش در الوه، این شرایط و سیاست‌های ارسال و بازگشت را می‌پذیرید. قیمت‌ها به ارز فروشگاه است و تمام هزینه‌های نمایش‌داده‌شده در تسویه، پیش از پرداخت، لحاظ می‌شود.'],
+        ['سفارش و پذیرش', 'ثبت سفارش پیشنهاد خرید است. قرارداد زمانی منعقد می‌شود که پرداخت تأیید و سفارش پذیرفته شود — در موارد خطای قیمت‌گذاری، اتمام موجودی یا تقلب احتمالی، حق رد سفارش محفوظ است.'],
+        ['قیمت‌گذاری و مالیات', 'قیمت‌های نمایش‌داده‌شده متعلق به کالکشن فعلی است. مالیات متعلقه در تسویه بر اساس مقصد ارسال محاسبه می‌شود. کدهای تخفیف مگر با ذکر صریح قابل ترکیب نیستند.'],
+        ['مالکیت فکری', 'تمام محتوای این سایت — عکاسی، متن، طراحی و کد — متعلق به الوه یا مجوزدهندگان آن است و بازتولید آن بدون اجازه‌ی کتبی مجاز نیست.'],
+        ['مسئولیت', 'هیچ بخشی از این شرایط مسئولیت را در مواردی که قانوناً غیرممکن است محدود نمی‌کند. در غیر این صورت، مسئولیت ما برای هر سفارش به مبلغ پرداختی همان سفارش محدود است.'],
+        ['قانون حاکم', 'این شرایط تابع قوانین جمهوری اسلامی ایران است و اختلافات در صلاحیت انحصاری مراجع قضایی تهران خواهد بود.'],
       ]}
     },
     faq: [
@@ -900,47 +1039,47 @@ ELV.SEED = {
   },
 
   categories: [
-    { id:'w-dresses', name:'Dresses', group:'Women' }, { id:'w-outerwear', name:'Coats & Jackets', group:'Women' },
-    { id:'w-knitwear', name:'Knitwear', group:'Women' }, { id:'w-skirts', name:'Skirts', group:'Women' },
-    { id:'w-shirts', name:'Shirts & Blouses', group:'Women' }, { id:'w-trousers', name:'Trousers', group:'Women' },
-    { id:'m-tailoring', name:'Tailoring', group:'Men' }, { id:'m-outerwear', name:'Coats', group:'Men' },
-    { id:'m-knitwear', name:'Knitwear', group:'Men' }, { id:'m-shirts', name:'Shirts', group:'Men' },
-    { id:'m-trousers', name:'Trousers', group:'Men' },
-    { id:'a-bags', name:'Bags', group:'Accessories' }, { id:'a-silk', name:'Silk Accessories', group:'Accessories' }
+    { id:'w-dresses', name:'Dresses', nameFa:'پیراهن', group:'Women', groupFa:'زنانه' }, { id:'w-outerwear', name:'Coats & Jackets', group:'Women' },
+    { id:'w-knitwear', name:'Knitwear', nameFa:'بافت', group:'Women', groupFa:'زنانه' }, { id:'w-skirts', name:'Skirts', group:'Women' },
+    { id:'w-shirts', name:'Shirts & Blouses', nameFa:'پیراهن و بلوز', group:'Women', groupFa:'زنانه' }, { id:'w-trousers', name:'Trousers', group:'Women' },
+    { id:'m-tailoring', name:'Tailoring', nameFa:'تیلورینگ', group:'Men', groupFa:'مردانه' }, { id:'m-outerwear', name:'Coats', group:'Men' },
+    { id:'m-knitwear', name:'Knitwear', nameFa:'بافت', group:'Men', groupFa:'مردانه' }, { id:'m-shirts', name:'Shirts', group:'Men' },
+    { id:'m-trousers', name:'Trousers', nameFa:'شلوار', group:'Men', groupFa:'مردانه' },
+    { id:'a-bags', name:'Bags', nameFa:'کیف', group:'Accessories', groupFa:'اکسسوری' }, { id:'a-silk', name:'Silk Accessories', group:'Accessories' }
   ],
 
   collections: [
-    { id:'ivory-tailoring', slug:'ivory-tailoring', name:'Ivory Tailoring', description:'A study in precision — double-faced wool, sharp shoulders and quiet silver hardware.', image: IMG + 'collection-tailoring.jpg' },
-    { id:'silver-line', slug:'silver-line', name:'Silver Line', description:'Knitwear and pleats in the House palette: pearl, silver and charcoal.', image: IMG + 'collection-women.jpg' },
-    { id:'noir-automne', slug:'noir-automne', name:'Noir Automne', description:'Evening pieces for the dark hours — satin, drape and restraint.', image: IMG + 'collection-evening.jpg' },
-    { id:'the-mens-edit', slug:'the-mens-edit', name:'The Men’s Edit', description:'The complete masculine wardrobe: tailoring, overcoats and merino essentials.', image: IMG + 'collection-men.jpg' }
+    { id:'ivory-tailoring', slug:'ivory-tailoring', name:'Ivory Tailoring', nameFa:'تیلورینگ آیوری', description:'A study in precision — double-faced wool, sharp shoulders and quiet silver hardware.', descriptionFa:'مطالعه‌ای در دقت — پشم دورو، شانه‌های حساب‌شده و سخت‌افزار نقره‌ای آرام.', image: IMG + 'collection-tailoring.jpg' },
+    { id:'silver-line', slug:'silver-line', name:'Silver Line', nameFa:'خط نقره', description:'Knitwear and pleats in the House palette: pearl, silver and charcoal.', descriptionFa:'بافت و پلیسه در پالت خانه: مروارید، نقره و زغالی.', image: IMG + 'collection-women.jpg' },
+    { id:'noir-automne', slug:'noir-automne', name:'Noir Automne', nameFa:'نوآر اُتومن', description:'Evening pieces for the dark hours — satin, drape and restraint.', descriptionFa:'قطعه‌های ساعتِ تاریک — ساتن، افت و خویشتن‌داری.', image: IMG + 'collection-evening.jpg' },
+    { id:'the-mens-edit', slug:'the-mens-edit', name:'The Men’s Edit', nameFa:'انتخاب مردانه', description:'The complete masculine wardrobe: tailoring, overcoats and merino essentials.', descriptionFa:'گاردروب کامل مردانه: تیلورینگ، پالتو و اساس‌های مرینو.', image: IMG + 'collection-men.jpg' }
   ],
 
   products: [
-    { id:'p01', code:'SLP', slug:'ivory-silk-slip-dress', name:'Ivory Silk Slip Dress', category:'w-dresses', gender:'women', collections:['noir-automne','silver-line'], price:119000000, salePrice:89000000, sizes:['XS','S','M','L','XL'], colors:['CHM','IVR','BLK'], images:[IMG+'product-silk-slip-dress.jpg', IMG+'lookbook-3.jpg'], material:'100% mulberry silk, 19 momme. French seams throughout.', care:'Dry clean. Cool iron on reverse.', short:'Bias-cut slip dress in 19-momme mulberry silk with French seams.', description:'The slip dress, perfected. Cut on the bias from 19-momme mulberry silk so it moves with a liquid weight, finished with French seams and an adjustable bias strap. It is the House’s most requested piece — worn alone, under tailoring, or layered over fine merino.', featured:true, isNew:true, bestSeller:true, popularity:98, days:5 },
-    { id:'p02', code:'WCT', slug:'double-faced-wool-coat', name:'Double-Faced Wool Coat', category:'w-outerwear', gender:'women', collections:['ivory-tailoring'], price:245000000, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['IVR','CHR'], images:[IMG+'product-wool-tailored-coat.jpg', IMG+'collection-tailoring.jpg'], material:'70% virgin wool, 30% cashmere, double-faced. Horn buttons.', care:'Specialist dry clean only.', short:'Hand-finished double-faced wool-cashmere coat with raglan shoulders.', description:'A coat built like tailoring. Two layers of wool-cashmere are joined entirely by hand — 14 hours of finishing per piece — with raglan shoulders, welt pockets and horn buttons. There is no lining because none is needed; the inside is as finished as the outside.', featured:true, isNew:false, bestSeller:true, popularity:92, days:34 },
-    { id:'p03', code:'CSW', slug:'pearl-cashmere-crewneck', name:'Pearl Cashmere Crewneck', category:'w-knitwear', gender:'women', collections:['silver-line'], price:69000000, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['PRL','IVR','BLK'], images:[IMG+'product-cashmere-crewneck.jpg', IMG+'collection-women.jpg'], material:'100% grade-A Mongolian cashmere, 2-ply, 16-gauge.', care:'Hand wash cool with cashmere shampoo. Dry flat.', short:'Two-ply grade-A cashmere crewneck with fully-fashioned shoulders.', description:'The everyday luxury. Two-ply grade-A cashmere knitted at 16-gauge with fully-fashioned shoulders — no cut edges, no pilling at the joins. Ribbed collar, cuffs and hem with a generous, quiet drape.', featured:false, isNew:false, bestSeller:true, popularity:88, days:52 },
-    { id:'p04', code:'PLS', slug:'silver-pleated-midi-skirt', name:'Silver Pleated Midi Skirt', category:'w-skirts', gender:'women', collections:['silver-line'], price:86000000, salePrice:64500000, sizes:['XS','S','M','L','XL'], colors:['SLV','IVR'], images:[IMG+'product-pleated-midi-skirt.jpg', IMG+'lookbook-1.jpg'], material:'100% recycled polyester plissé with silk-touch finish.', care:'Machine wash cold, hang dry — pleats are permanent.', short:'Sunray-pleated midi in a permanent-plissé silver weave.', description:'A sunray-pleated midi with permanent pleats that survive washing. The metallic weft reads as liquid silver under evening light and as quiet pearl-grey by day. Elastic-backed waistband, hidden side zip.', featured:false, isNew:true, bestSeller:false, popularity:71, days:9 },
-    { id:'p05', code:'EVG', slug:'noir-satin-evening-gown', name:'Noir Satin Evening Gown', category:'w-dresses', gender:'women', collections:['noir-automne'], price:198000000, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['BLK','GRA'], images:[IMG+'product-satin-evening-gown.jpg', IMG+'collection-evening.jpg'], material:'Duchess satin, 82% triacetate 18% polyester. Boned bodice.', care:'Specialist dry clean only.', short:'Floor-length duchess satin gown with boned bodice and column drape.', description:'The evening piece of the collection: a floor-length column in matte duchess satin with an internally boned bodice, cowl back and a hem weighted to fall in a true vertical line. Cut for stillness — it photographs like poured ink.', featured:true, isNew:false, bestSeller:false, popularity:64, days:26 },
-    { id:'p06', code:'WPS', slug:'white-poplin-shirt-women', name:'White Poplin Shirt — Women', category:'w-shirts', gender:'women', collections:['the-mens-edit','ivory-tailoring'], price:42000000, salePrice:null, sizes:['XS','S','M','L','XL','XXL'], colors:['WHT','SLV'], images:[IMG+'product-poplin-shirt-women.jpg', IMG+'lookbook-1.jpg'], material:'Long-staple Egyptian cotton poplin, 120 thread. Mother-of-pearl buttons.', care:'Machine wash 30°. Iron damp for a crisp finish.', short:'Relaxed masculine-cut poplin shirt with mother-of-pearl buttons.', description:'A borrowed-from-him shirt in 120-thread Egyptian poplin, cut relaxed through the body with a dropped shoulder and extended placket. Mother-of-pearl buttons, single-needle topstitching, curved hem.', featured:false, isNew:false, bestSeller:true, popularity:81, days:44 },
-    { id:'p07', code:'WTR', slug:'tailored-wool-trousers-women', name:'Tailored Wool Trousers — Women', category:'w-trousers', gender:'women', collections:['ivory-tailoring'], price:58000000, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['CHR','IVR'], images:[IMG+'product-tailored-trousers-women.jpg', IMG+'collection-tailoring.jpg'], material:'Italian stretch wool (98% wool, 2% elastane). Bemberg lining.', care:'Dry clean. Press with cloth.', short:'High-rise tailored trousers in Italian stretch wool with pressed crease.', description:'A high-rise, full-length trouser in Italian stretch wool with a permanent pressed crease, hidden clasp closure and Bemberg lining to the knee. The leg is cut wide and straight — formal enough for evening, quiet enough for Tuesday.', featured:false, isNew:true, bestSeller:false, popularity:69, days:7 },
-    { id:'p08', code:'DBB', slug:'double-breasted-blazer', name:'Double-Breasted Blazer', category:'m-tailoring', gender:'men', collections:['ivory-tailoring','noir-automne'], price:148000000, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['CHR','BLK'], images:[IMG+'product-double-breasted-blazer.jpg', IMG+'collection-men.jpg'], material:'Super 130s wool from Biella. Half-canvas construction, horn buttons.', care:'Dry clean. Rest on a broad hanger.', short:'Half-canvas double-breasted blazer in Super 130s wool with peak lapels.', description:'A six-on-two double-breasted blazer in Super 130s wool from Biella, half-canvas constructed so the chest moulds to the wearer over time. Peak lapels, patch pockets, twin vents — the whole House vocabulary in one jacket.', featured:true, isNew:false, bestSeller:true, popularity:94, days:31 },
-    { id:'p09', code:'MTN', slug:'merino-turtleneck', name:'Merino Turtleneck', category:'m-knitwear', gender:'men', collections:['silver-line','the-mens-edit'], price:52000000, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['ECR','GRA','BLK'], images:[IMG+'product-merino-turtleneck.jpg', IMG+'lookbook-2.jpg'], material:'100% extra-fine merino wool, 19.5 micron.', care:'Machine wash wool cycle 30°. Dry flat.', short:'Extra-fine merino turtleneck — the House layering essential.', description:'The layering essential: extra-fine 19.5-micron merino knitted seamless on the body so there is nothing to irritate at the collar. A substantial 12-gauge knit that wears under tailoring without bulk.', featured:false, isNew:true, bestSeller:true, popularity:86, days:12 },
-    { id:'p10', code:'OVC', slug:'stone-wool-overcoat', name:'Stone Wool Overcoat', category:'m-outerwear', gender:'men', collections:['the-mens-edit'], price:215000000, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['STN','CHR'], images:[IMG+'product-overcoat-men.jpg', IMG+'lookbook-2.jpg'], material:'80% wool, 20% cashmere storm-system cloth. Cupro lining.', care:'Specialist dry clean only.', short:'Storm-system wool-cashmere overcoat with fly-front closure.', description:'A single-breasted overcoat in storm-system wool-cashmere that resists rain without a coating. Fly-front closure, a collar that stands when wanted and falls when not, and a length cut exactly to the calf. Room enough for a blazer beneath.', featured:true, isNew:false, bestSeller:true, popularity:90, days:38 },
-    { id:'p11', code:'MPS', slug:'white-poplin-shirt-men', name:'White Poplin Shirt — Men', category:'m-shirts', gender:'men', collections:['the-mens-edit','ivory-tailoring'], price:38000000, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['WHT','BLK'], images:[IMG+'product-poplin-shirt-men.jpg', IMG+'collection-men.jpg'], material:'Two-fold 120s Egyptian cotton. Removable collar stays.', care:'Machine wash 30°. Professional finish recommended.', short:'The definitive white shirt — two-fold 120s cotton, single-needle seams.', description:'The definitive white shirt. Two-fold 120s Egyptian cotton, single-needle seams at 8 stitches to the centimetre, a semi-cutaway collar with removable stays and a spare button sewn into the placket. Cut trim through the waist.', featured:false, isNew:false, bestSeller:true, popularity:83, days:47 },
-    { id:'p12', code:'MTR', slug:'graphite-wool-trousers-men', name:'Graphite Wool Trousers — Men', category:'m-trousers', gender:'men', collections:['the-mens-edit'], price:49000000, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['GRA','IVR'], images:[IMG+'product-wool-trousers-men.jpg', IMG+'lookbook-1.jpg'], material:'Italian wool flannel-weave, 260g. Side adjusters.', care:'Dry clean. Hang by cuff.', short:'Flat-front flannel-weave trousers with side adjusters — no belt required.', description:'Flat-front trousers in a 260-gram Italian flannel weave with side adjusters — the purpose being that no belt ever interrupts the line. Extended tab closure, French-bearer buttons and a leg cut with 18.5 cm opening.', featured:false, isNew:true, bestSeller:false, popularity:66, days:6 },
-    { id:'p13', code:'TOTE', slug:'grained-leather-tote', name:'Grained Leather Tote', category:'a-bags', gender:'unisex', collections:['ivory-tailoring','silver-line'], price:125000000, salePrice:null, sizes:['ONE'], colors:['IVR','BLK'], images:[IMG+'product-leather-tote.jpg', IMG+'about-atelier.jpg'], material:'Full-grain calfskin, vegetable tanned. Silver-tone brass hardware.', care:'Store in the supplied cotton bag. Condition twice yearly.', short:'Structured full-grain calfskin tote with a suede-lined laptop pocket.', description:'A structured tote in vegetable-tanned full-grain calfskin that will patina, not perish. The interior is suede-lined with a padded 14-inch laptop pocket; hardware is solid brass in silver tone, edge-painted by hand in ivory.', featured:true, isNew:false, bestSeller:false, popularity:74, days:21, priceOverride:{ 'BLK': 135000000 } },
-    { id:'p14', code:'SCF', slug:'printed-silk-scarf', name:'Printed Silk Scarf', category:'a-silk', gender:'unisex', collections:['noir-automne','silver-line'], price:31000000, salePrice:null, sizes:['ONE'], colors:['SLV','IVR'], images:[IMG+'product-silk-scarf.jpg', IMG+'lookbook-3.jpg'], material:'90×90 cm twill silk, hand-rolled edges.', care:'Dry clean or hand wash cold. Iron on reverse.', short:'90×90 hand-rolled silk twill in the House silver geometry.', description:'The House signature geometry printed on 90×90 silk twill — eleven screens, one for each tone of grey — with hand-rolled and hand-stitched edges. Wear it at the neck, at the wrist, or folded into a bag handle.', featured:false, isNew:true, bestSeller:true, popularity:77, days:3, priceOverride:{ 'IVR': 34000000 } }
+    { id:'p01', code:'SLP', slug:'ivory-silk-slip-dress', name:'Ivory Silk Slip Dress', nameFa:'پیراهن ابریشم آیوری', category:'w-dresses', gender:'women', collections:['noir-automne','silver-line'], price:119000000, salePrice:89000000, sizes:['XS','S','M','L','XL'], colors:['CHM','IVR','BLK'], images:[IMG+'product-silk-slip-dress.jpg', IMG+'lookbook-3.jpg'], material:'100% mulberry silk, 19 momme. French seams throughout.', materialFa:'۱۰۰٪ ابریشم توت، ۱۹ مامی. درز فرانسوی در تمام‌طور.', care:'Dry clean. Cool iron on reverse.', careFa:'خشک‌شویی. اتوی خنک روی پشت کار.', short:'Bias-cut slip dress in 19-momme mulberry silk with French seams.', shortFa:'پیراهن ابریزی با برش اریب از ابریشم توت ۱۹ مامی و درزهای فرانسوی.', description:'The slip dress, perfected. Cut on the bias from 19-momme mulberry silk so it moves with a liquid weight, finished with French seams and an adjustable bias strap. It is the House’s most requested piece — worn alone, under tailoring, or layered over fine merino.', descFa:'نسخه‌ی تمام‌عیار پیراهن ابریشمی؛ با برش اریب از ابریشم توتِ ۱۹ مامی که با وزنی مایع‌گونه حرکت می‌کند، درزهای فرانسوی و بندهای قابل‌تنظیم. پرتقاضاترین قطعه‌ی خانه — تنها، زیر تیلورینگ، یا لابه‌لای بافت‌های مرینو.', featured:true, isNew:true, bestSeller:true, popularity:98, days:5 },
+    { id:'p02', code:'WCT', slug:'double-faced-wool-coat', name:'Double-Faced Wool Coat', nameFa:'کت پشم دورو', category:'w-outerwear', gender:'women', collections:['ivory-tailoring'], price:245000000, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['IVR','CHR'], images:[IMG+'product-wool-tailored-coat.jpg', IMG+'collection-tailoring.jpg'], material:'70% virgin wool, 30% cashmere, double-faced. Horn buttons.', materialFa:'۷۰٪ پشم بکر، ۳۰٪ کشمیر، دورو. دکمه‌ی شاخی.', care:'Specialist dry clean only.', careFa:'فقط خشک‌شویی تخصصی.', short:'Hand-finished double-faced wool-cashmere coat with raglan shoulders.', shortFa:'کت پشم‌کشمیر دورو با شانه‌های راگلن و تکمیل دستی.', description:'A coat built like tailoring. Two layers of wool-cashmere are joined entirely by hand — 14 hours of finishing per piece — with raglan shoulders, welt pockets and horn buttons. There is no lining because none is needed; the inside is as finished as the outside.', descFa:'کتی که مثل کت‌وشلوار ساخته شده است. دو لایه‌ی پشم‌کشمیر تماماً با دست به هم دوخته شده‌اند — ۱۴ ساعت تکمیل برای هر قطعه — با شانه‌های راگلن، جیب‌های ولت و دکمه‌ی شاخی. آستر ندارد چون نیازی نیست؛ درون کار به زیبایی بیرونش تمام می‌شود.', featured:true, isNew:false, bestSeller:true, popularity:92, days:34 },
+    { id:'p03', code:'CSW', slug:'pearl-cashmere-crewneck', name:'Pearl Cashmere Crewneck', nameFa:'یقه‌گرد کشمیر پرل', category:'w-knitwear', gender:'women', collections:['silver-line'], price:69000000, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['PRL','IVR','BLK'], images:[IMG+'product-cashmere-crewneck.jpg', IMG+'collection-women.jpg'], material:'100% grade-A Mongolian cashmere, 2-ply, 16-gauge.', materialFa:'۱۰۰٪ کشمیر درجه A مغولستان، دولایه، ۱۶ گیج.', care:'Hand wash cool with cashmere shampoo. Dry flat.', careFa:'شست‌وشوی دستی با شامپوی کشمیر. خشک کردن روی سطح.', short:'Two-ply grade-A cashmere crewneck with fully-fashioned shoulders.', shortFa:'یقه‌گرد کشمیر درجه A دولایه با شانه‌های فرم‌گرفته‌ی کامل.', description:'The everyday luxury. Two-ply grade-A cashmere knitted at 16-gauge with fully-fashioned shoulders — no cut edges, no pilling at the joins. Ribbed collar, cuffs and hem with a generous, quiet drape.', descFa:'لوکسِ روزمره. کشمیر دولایه‌ی درجه A با بافت ۱۶ گیج و شانه‌های کاملاً فرم‌گیری‌شده — بدون لبه‌ی بریده و بدون پرزدهی در درزها. یقه، مچ و کمر ریبادار با افت آرام و بی‌صدا.', featured:false, isNew:false, bestSeller:true, popularity:88, days:52 },
+    { id:'p04', code:'PLS', slug:'silver-pleated-midi-skirt', name:'Silver Pleated Midi Skirt', nameFa:'دامن میدی پلیسه نقره‌ای', category:'w-skirts', gender:'women', collections:['silver-line'], price:86000000, salePrice:64500000, sizes:['XS','S','M','L','XL'], colors:['SLV','IVR'], images:[IMG+'product-pleated-midi-skirt.jpg', IMG+'lookbook-1.jpg'], material:'100% recycled polyester plissé with silk-touch finish.', materialFa:'۱۰۰٪ پلی‌استر بازیافتی پلوله با روکش ابریشم‌لمس.', care:'Machine wash cold, hang dry — pleats are permanent.', careFa:'شست‌وشوی ماشین سرد، خشک کردن آویزان — پلیسه‌ها دائمی‌اند.', short:'Sunray-pleated midi in a permanent-plissé silver weave.', shortFa:'میدی با پلیسه‌ی خورشیدی در بافت پلوله‌ی نقره‌ای ماندگار.', description:'A sunray-pleated midi with permanent pleats that survive washing. The metallic weft reads as liquid silver under evening light and as quiet pearl-grey by day. Elastic-backed waistband, hidden side zip.', descFa:'دامن میدی با پلیسه‌ی خورشیدی که با شست‌وشو از بین نمی‌رود. تار فلزی زیر نور شب مثل نقره‌ی مایع و در روز خاکستری مرواریدیِ آرام. کمربند کشی در پشت و زیپ مخفی در پهلو.', featured:false, isNew:true, bestSeller:false, popularity:71, days:9 },
+    { id:'p05', code:'EVG', slug:'noir-satin-evening-gown', name:'Noir Satin Evening Gown', nameFa:'لباس مجلسی ساتن نوآر', category:'w-dresses', gender:'women', collections:['noir-automne'], price:198000000, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['BLK','GRA'], images:[IMG+'product-satin-evening-gown.jpg', IMG+'collection-evening.jpg'], material:'Duchess satin, 82% triacetate 18% polyester. Boned bodice.', materialFa:'ساتن دوچس، ۸۲٪ تری‌استات ۱۸٪ پلی‌استر. بالاتنه‌ی استخوان‌بندی‌شده.', care:'Specialist dry clean only.', careFa:'فقط خشک‌شویی تخصصی.', short:'Floor-length duchess satin gown with boned bodice and column drape.', shortFa:'گان بلند ساتن دوچس با بالاتنه‌ی استخوان‌بندی‌شده و افت ستونی.', description:'The evening piece of the collection: a floor-length column in matte duchess satin with an internally boned bodice, cowl back and a hem weighted to fall in a true vertical line. Cut for stillness — it photographs like poured ink.', descFa:'قطعه‌ی شبِ کالکشن: ستون بلند ساتن دوچس مات با بالاتنه‌ی استخوان‌بندی داخلی، پشت کاوال و دامنی با وزن دقیق برای افت کاملاً عمودی. برای سکون دوخته شده — عکسش مثل جوهر ریخته می‌شود.', featured:true, isNew:false, bestSeller:false, popularity:64, days:26 },
+    { id:'p06', code:'WPS', slug:'white-poplin-shirt-women', name:'White Poplin Shirt — Women', nameFa:'پیراهن پوپلین سفید زنانه', category:'w-shirts', gender:'women', collections:['the-mens-edit','ivory-tailoring'], price:42000000, salePrice:null, sizes:['XS','S','M','L','XL','XXL'], colors:['WHT','SLV'], images:[IMG+'product-poplin-shirt-women.jpg', IMG+'lookbook-1.jpg'], material:'Long-staple Egyptian cotton poplin, 120 thread. Mother-of-pearl buttons.', materialFa:'پوپلین پنبه مصری تاربلند، ۱۲۰ تار. دکمه‌ی صدف مرواریدی.', care:'Machine wash 30°. Iron damp for a crisp finish.', careFa:'شست‌وشوی ماشین ۳۰ درجه. اتوی نم‌دار برای ظاهر بی‌نقص.', short:'Relaxed masculine-cut poplin shirt with mother-of-pearl buttons.', shortFa:'پیراهن پوپلین با برش راحت مردانه و دکمه‌ی صدف مرواریدی.', description:'A borrowed-from-him shirt in 120-thread Egyptian poplin, cut relaxed through the body with a dropped shoulder and extended placket. Mother-of-pearl buttons, single-needle topstitching, curved hem.', descFa:'پیراهنی قرض‌گرفته از کمد او: پوپلین مصری ۱۲۰ تار با برش راحت در بدنه، شانه‌ی افتاده و پلاکت بلند. دکمه‌های صدف مرواریدی، کوک تک‌سوزن و کمر خمیده.', featured:false, isNew:false, bestSeller:true, popularity:81, days:44 },
+    { id:'p07', code:'WTR', slug:'tailored-wool-trousers-women', name:'Tailored Wool Trousers — Women', nameFa:'شلوار پشم تیلورشده زنانه', category:'w-trousers', gender:'women', collections:['ivory-tailoring'], price:58000000, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['CHR','IVR'], images:[IMG+'product-tailored-trousers-women.jpg', IMG+'collection-tailoring.jpg'], material:'Italian stretch wool (98% wool, 2% elastane). Bemberg lining.', materialFa:'پشم کشسان ایتالیایی (۹۸٪ پشم، ۲٪ الاستان). آستر بمبرگ.', care:'Dry clean. Press with cloth.', careFa:'خشک‌شویی. اتو با پارچه‌ی واسطه.', short:'High-rise tailored trousers in Italian stretch wool with pressed crease.', shortFa:'شلوار فریز با کمر بلند در پشم کشسان ایتالیایی و چروک دائمی.', description:'A high-rise, full-length trouser in Italian stretch wool with a permanent pressed crease, hidden clasp closure and Bemberg lining to the knee. The leg is cut wide and straight — formal enough for evening, quiet enough for Tuesday.', descFa:'شلوار تمام‌قد با کمر بلند در پشم کشسان ایتالیایی، چروک دائمی جلو، بست مخفی و آستر بمبرگ تا زانو. پایه‌ی پهن و صاف — برای شب رسمی، برای سه‌شنبه‌های آرام.', featured:false, isNew:true, bestSeller:false, popularity:69, days:7 },
+    { id:'p08', code:'DBB', slug:'double-breasted-blazer', name:'Double-Breasted Blazer', nameFa:'بلیزر دوردیفه', category:'m-tailoring', gender:'men', collections:['ivory-tailoring','noir-automne'], price:148000000, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['CHR','BLK'], images:[IMG+'product-double-breasted-blazer.jpg', IMG+'collection-men.jpg'], material:'Super 130s wool from Biella. Half-canvas construction, horn buttons.', materialFa:'پشم Super 130s از بیلا. ساخت نیم‌کانواس، دکمه‌ی شاخی.', care:'Dry clean. Rest on a broad hanger.', careFa:'خشک‌شویی. استراحت روی چوب‌لباسی پهن.', short:'Half-canvas double-breasted blazer in Super 130s wool with peak lapels.', shortFa:'بلیزر دوردیفه نیم‌کانواس در پشم Super 130s با یقه‌ی نوک‌دار.', description:'A six-on-two double-breasted blazer in Super 130s wool from Biella, half-canvas constructed so the chest moulds to the wearer over time. Peak lapels, patch pockets, twin vents — the whole House vocabulary in one jacket.', descFa:'بلیزر دوردیفه‌ی شش‌دکمه در پشم Super 130s بیلا، با ساخت نیم‌کانواس که سینه با گذر زمان به فرم بدن صاحبش می‌نشیند. یقه‌ی نوک‌دار، جیب‌های اورلود و دو شکاف پشتی — تمام واژگان خانه در یک نیمتنه.', featured:true, isNew:false, bestSeller:true, popularity:94, days:31 },
+    { id:'p09', code:'MTN', slug:'merino-turtleneck', name:'Merino Turtleneck', nameFa:'یقه‌اسکی مرینو', category:'m-knitwear', gender:'men', collections:['silver-line','the-mens-edit'], price:52000000, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['ECR','GRA','BLK'], images:[IMG+'product-merino-turtleneck.jpg', IMG+'lookbook-2.jpg'], material:'100% extra-fine merino wool, 19.5 micron.', materialFa:'۱۰۰٪ پشم مرینو اکسترفاین، ۱۹٫۵ میکرون.', care:'Machine wash wool cycle 30°. Dry flat.', careFa:'شست‌وشوی ماشین، برنامه پشم، ۳۰ درجه. خشک روی سطح.', short:'Extra-fine merino turtleneck — the House layering essential.', shortFa:'یقه‌اسکی مرینو اکسترفاین — لایه‌ی همیشگی خانه.', description:'The layering essential: extra-fine 19.5-micron merino knitted seamless on the body so there is nothing to irritate at the collar. A substantial 12-gauge knit that wears under tailoring without bulk.', descFa:'لایه‌ی ضروری: مرینو اکسترفاین ۱۹٫۵ میکرون که بدون درز و مستقیم روی بدنه بافته می‌شود تا هیچ چیزی یقه را آزار ندهد. بافت ۱۲ گیج و پرپشت که زیر تیلورینگ بدون حجم می‌نشیند.', featured:false, isNew:true, bestSeller:true, popularity:86, days:12 },
+    { id:'p10', code:'OVC', slug:'stone-wool-overcoat', name:'Stone Wool Overcoat', nameFa:'پالتو پشم استون', category:'m-outerwear', gender:'men', collections:['the-mens-edit'], price:215000000, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['STN','CHR'], images:[IMG+'product-overcoat-men.jpg', IMG+'lookbook-2.jpg'], material:'80% wool, 20% cashmere storm-system cloth. Cupro lining.', materialFa:'۸۰٪ پشم، ۲۰٪ کشمیر، پارچه‌ی استورم‌سیستم. آستر کاپرو.', care:'Specialist dry clean only.', careFa:'فقط خشک‌شویی تخصصی.', short:'Storm-system wool-cashmere overcoat with fly-front closure.', shortFa:'پالتو پشم‌کشمیر استورم‌سیستم با بستن مخفی جلو.', description:'A single-breasted overcoat in storm-system wool-cashmere that resists rain without a coating. Fly-front closure, a collar that stands when wanted and falls when not, and a length cut exactly to the calf. Room enough for a blazer beneath.', descFa:'پالتو تک‌ردیفه در پشم‌کشمیر استورم‌سیستم که بدون هیچ پوششی باران را پس می‌زند. بست مخفی جلو، یقه‌ای که بخواهی می‌ایستد و اگر نخواهی می‌افتد، و قدی دقیقاً تا ساق. جا برای بلیزر زیرش.', featured:true, isNew:false, bestSeller:true, popularity:90, days:38 },
+    { id:'p11', code:'MPS', slug:'white-poplin-shirt-men', name:'White Poplin Shirt — Men', nameFa:'پیراهن پوپلین سفید مردانه', category:'m-shirts', gender:'men', collections:['the-mens-edit','ivory-tailoring'], price:38000000, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['WHT','BLK'], images:[IMG+'product-poplin-shirt-men.jpg', IMG+'collection-men.jpg'], material:'Two-fold 120s Egyptian cotton. Removable collar stays.', materialFa:'پنبه مصری دولایه ۱۲۰s. استی‌های جداشدنی یقه.', care:'Machine wash 30°. Professional finish recommended.', careFa:'شست‌وشوی ماشین ۳۰ درجه. توصیه به پرداخت حرفه‌ای.', short:'The definitive white shirt — two-fold 120s cotton, single-needle seams.', shortFa:'پیراهن سفیدِ تعریف‌شده — پنبه دولایه ۱۲۰s و کوک تک‌سوزن.', description:'The definitive white shirt. Two-fold 120s Egyptian cotton, single-needle seams at 8 stitches to the centimetre, a semi-cutaway collar with removable stays and a spare button sewn into the placket. Cut trim through the waist.', descFa:'پیراهن سفیدِ بی‌واسطه. پنبه مصری دولایه ۱۲۰s، کوک تک‌سوزن با ۸ کوک در هر سانتی‌متر، یقه نیم‌کات‌اوی با استی جداشدنی و یک دکمه‌ی یدک روی پلاکت. برش جمع در کمر.', featured:false, isNew:false, bestSeller:true, popularity:83, days:47 },
+    { id:'p12', code:'MTR', slug:'graphite-wool-trousers-men', name:'Graphite Wool Trousers — Men', nameFa:'شلوار پشم گرافیت مردانه', category:'m-trousers', gender:'men', collections:['the-mens-edit'], price:49000000, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['GRA','IVR'], images:[IMG+'product-wool-trousers-men.jpg', IMG+'lookbook-1.jpg'], material:'Italian wool flannel-weave, 260g. Side adjusters.', materialFa:'فانل پشم ایتالیایی، ۲۶۰ گرم. تنظیم‌کننده‌ی پهلو.', care:'Dry clean. Hang by cuff.', careFa:'خشک‌شویی. آویزان از پا.', short:'Flat-front flannel-weave trousers with side adjusters — no belt required.', shortFa:'شلوار فانل با تنظیم‌کننده‌ی پهلو — بدون نیاز به کمربند.', description:'Flat-front trousers in a 260-gram Italian flannel weave with side adjusters — the purpose being that no belt ever interrupts the line. Extended tab closure, French-bearer buttons and a leg cut with 18.5 cm opening.', descFa:'شلوار فرونت‌صاف در بافت فانل ۲۶۰ گرمی ایتالیایی با تنظیم‌کننده‌های پهلو — دقیقاً برای اینکه هیچ کمربندی خط را قطع نکند. بست بلند، دکمه‌ی فرانسوی و پایه‌ی ۱۸٫۵ سانتی‌متر.', featured:false, isNew:true, bestSeller:false, popularity:66, days:6 },
+    { id:'p13', code:'TOTE', slug:'grained-leather-tote', name:'Grained Leather Tote', nameFa:'توت چرم دانه‌دار', category:'a-bags', gender:'unisex', collections:['ivory-tailoring','silver-line'], price:125000000, salePrice:null, sizes:['ONE'], colors:['IVR','BLK'], images:[IMG+'product-leather-tote.jpg', IMG+'about-atelier.jpg'], material:'Full-grain calfskin, vegetable tanned. Silver-tone brass hardware.', materialFa:'چرم گوساله فول‌گرین، دباغی گیاهی. برنج نقره‌ای.', care:'Store in the supplied cotton bag. Condition twice yearly.', careFa:'نگهداری در کیسه‌ی پنبه‌ای همراه. سالی دوبار نرم‌کننده.', short:'Structured full-grain calfskin tote with a suede-lined laptop pocket.', shortFa:'توت ساختارمند چرم گوساله فول‌گرین با جیب لپ‌تاپ آستر جیر.', description:'A structured tote in vegetable-tanned full-grain calfskin that will patina, not perish. The interior is suede-lined with a padded 14-inch laptop pocket; hardware is solid brass in silver tone, edge-painted by hand in ivory.', descFa:'توت ساختارمند در چرم گوساله‌ی فول‌گرین دباغی گیاهی که پاتین می‌گیرد، نه پیر. درونش آستر جیر با جیب لپ‌تاپ ۱۴ اینچ بالشتک‌دار؛ سخت‌افزار برنج توپر با روکش نقره‌ای و لبه‌های رنگ‌شده‌ی دستی.', featured:true, isNew:false, bestSeller:false, popularity:74, days:21, priceOverride:{ 'BLK': 135000000 } },
+    { id:'p14', code:'SCF', slug:'printed-silk-scarf', name:'Printed Silk Scarf', nameFa:'شال ابریشمی چاپی', category:'a-silk', gender:'unisex', collections:['noir-automne','silver-line'], price:31000000, salePrice:null, sizes:['ONE'], colors:['SLV','IVR'], images:[IMG+'product-silk-scarf.jpg', IMG+'lookbook-3.jpg'], material:'90×90 cm twill silk, hand-rolled edges.', materialFa:'تویل ابریشم ۹۰×۹۰ سانتی‌متر، لبه‌ی دست‌غلت.', care:'Dry clean or hand wash cold. Iron on reverse.', careFa:'خشک‌شویی یا شست‌وشوی دستی سرد. اتو روی پشت.', short:'90×90 hand-rolled silk twill in the House silver geometry.', shortFa:'تویل ابریشم ۹۰×۹۰ با لبه‌ی دست‌غلت و هندسه‌ی نقره‌ای خانه.', description:'The House signature geometry printed on 90×90 silk twill — eleven screens, one for each tone of grey — with hand-rolled and hand-stitched edges. Wear it at the neck, at the wrist, or folded into a bag handle.', descFa:'هندسه‌ی امضای خانه روی تویل ابریشم ۹۰×۹۰ — یازده شابلون، یکی برای هر تُن خاکستری — با لبه‌های غلتیده و دوخته‌ی دستی. روی گردن، روی مچ، یا پیچیده در دسته‌ی کیف.', featured:false, isNew:true, bestSeller:true, popularity:77, days:3, priceOverride:{ 'IVR': 34000000 } }
   ],
 
   users: [
     { id:'u_admin', firstName:'Teka', lastName:'Studio', email:'admin@eleve.demo', role:'admin', status:'active', createdAt: daysAgo(120), addresses: [] },
     { id:'u_mara', firstName:'Mara', lastName:'Ellison', email:'customer@eleve.demo', role:'customer', status:'active', createdAt: daysAgo(95), addresses: [
-      { id:'addr_1', label:'Home', name:'Mara Ellison', phone:'+1 (212) 555-0192', country:'United States', state:'NY', city:'New York', zip:'10012', address:'12 Crosby Street, Apt 5B', instructions:'Leave with building concierge.', isDefault:true },
-      { id:'addr_2', label:'Office', name:'Mara Ellison', phone:'+1 (212) 555-0192', country:'United States', state:'NY', city:'New York', zip:'10007', address:'195 Broadway, Floor 21', instructions:'', isDefault:false }
+      { id:'addr_1', label:'Home', name:'مرا الیسون', phone:'09121234567', country:'ایران', state:'تهران', city:'تهران', zip:'1969734512', address:'خیابان ولیعصر، کوچه بید، پلاک ۱۲، واحد ۵', instructions:'تحویل به پرسنل ساختمان.', isDefault:true },
+      { id:'addr_2', label:'Office', name:'مرا الیسون', phone:'09121234567', country:'ایران', state:'تهران', city:'تهران', zip:'1969683214', address:'میدان آرژانتین، برج تجاری ونک، طبقه ۲۱', instructions:'', isDefault:false }
     ] },
     { id:'u_idris', firstName:'Idris', lastName:'Kade', email:'idris@example.com', role:'customer', status:'active', createdAt: daysAgo(60), addresses: [
-      { id:'addr_3', label:'Home', name:'Idris Kade', phone:'+1 (415) 555-0171', country:'United States', state:'CA', city:'San Francisco', zip:'94105', address:'55 Lansing Street', instructions:'', isDefault:true }
+      { id:'addr_3', label:'Home', name:'ادریس کدخدایی', phone:'09354445566', country:'ایران', state:'اصفهان', city:'اصفهان', zip:'8158813456', address:'خیابان چهارباغ بالا، پلاک ۵۵', instructions:'', isDefault:true }
     ] }
   ],
   userCredentials: {
@@ -957,13 +1096,13 @@ ELV.SEED = {
   ],
 
   reviews: [
-    { id:'r1', productId:'p01', userId:'u_mara', name:'Mara E.', rating:5, title:'Liquid silk, exact bias', body:'The drape is extraordinary and the adjustable straps actually stay. I sized per the guide and it fits exactly as photographed.', status:'approved', createdAt: daysAgo(18) },
-    { id:'r2', productId:'p02', userId:'u_mara', name:'Mara E.', rating:5, title:'A coat for a decade', body:'Hand-finished means something here — the inside seams are as considered as the outside. Warm through a New York January over a blazer.', status:'approved', createdAt: daysAgo(25) },
-    { id:'r3', productId:'p03', userId:'u_idris', name:'Idris K.', rating:4, title:'Beautiful knit, generous fit', body:'Two-ply cashmere with real weight to it. Runs slightly relaxed — the XS was right for a usual S.', status:'approved', createdAt: daysAgo(30) },
-    { id:'r4', productId:'p10', userId:'u_mara', name:'Mara E.', rating:5, title:'Rain tested, literally', body:'Storm-system is not marketing — walked home in steady rain and the shoulders shed it. Stone colour is exactly the photography.', status:'approved', createdAt: daysAgo(12) },
-    { id:'r5', productId:'p08', userId:'u_idris', name:'Idris K.', rating:5, title:'The chest moulds to you', body:'Half-canvas like they say. After two weeks of wear it stopped being a new jacket and became mine.', status:'approved', createdAt: daysAgo(15) },
-    { id:'r6', productId:'p14', userId:'u_mara', name:'Mara E.', rating:4, title:'Eleven greys, really', body:'The print is subtle until sunlight hits it. Hand-rolled edges are flawless.', status:'approved', createdAt: daysAgo(9) },
-    { id:'r7', productId:'p05', userId:null, name:'Guest review', rating:2, title:'Runs long', body:'Beautiful gown but I needed 4cm off the hem — worth noting for petites.', status:'pending', createdAt: daysAgo(2) },
+    { id:'r1', productId:'p01', userId:'u_mara', name:'Mara E.', rating:5, title:'Liquid silk, exact bias', titleFa:'ابریشمِ روان، برش اریبِ دقیق', body:'The drape is extraordinary and the adjustable straps actually stay. I sized per the guide and it fits exactly as photographed.', bodyFa:'افت پارچه فوق‌العاده است و بندهای تنظیمی واقعاً سر جایشان می‌مانند. طبق راهنمای سایز گرفتم و دقیقاً مثل عکس اندازه بود.', status:'approved', createdAt: daysAgo(18) },
+    { id:'r2', productId:'p02', userId:'u_mara', name:'Mara E.', rating:5, title:'A coat for a decade', titleFa:'کتی برای یک دهه', body:'Hand-finished means something here — the inside seams are as considered as the outside. Warm through a New York January over a blazer.', bodyFa:'دست‌دوز بودن اینجا معنا دارد — درزهای داخل به دقت بیرون کار فکر شده‌اند. سراسر دی‌ماه تهران با بلیزر زیرش گرمم نگه داشت.', status:'approved', createdAt: daysAgo(25) },
+    { id:'r3', productId:'p03', userId:'u_idris', name:'Idris K.', rating:4, title:'Beautiful knit, generous fit', titleFa:'بفت زیبا، فیت راحت', body:'Two-ply cashmere with real weight to it. Runs slightly relaxed — the XS was right for a usual S.', bodyFa:'کشمیر دولایه با وزن واقعی. کمی گشادتر است — برای سایز معمولی S، سایز XS مناسب بود.', status:'approved', createdAt: daysAgo(30) },
+    { id:'r4', productId:'p10', userId:'u_mara', name:'Mara E.', rating:5, title:'Rain tested, literally', titleFa:'عملاً زیر باران تست شد', body:'Storm-system is not marketing — walked home in steady rain and the shoulders shed it. Stone colour is exactly the photography.', bodyFa:'استورم‌سیستم ادعای خالی نیست — زیر باران مداوم قدم زدم و شانه‌ها آب را پس زدند. رنگ استون دقیقاً مثل عکس است.', status:'approved', createdAt: daysAgo(12) },
+    { id:'r5', productId:'p08', userId:'u_idris', name:'Idris K.', rating:5, title:'The chest moulds to you', titleFa:'سینه به فرم بدن می‌نشیند', body:'Half-canvas like they say. After two weeks of wear it stopped being a new jacket and became mine.', bodyFa:'نیم‌کانواس بودنش واقعی است. بعد از دو هفته استفاده، دیگر یک ژاکت نو نبود؛ مال خودم شد.', status:'approved', createdAt: daysAgo(15) },
+    { id:'r6', productId:'p14', userId:'u_mara', name:'Mara E.', rating:4, title:'Eleven greys, really', titleFa:'واقعاً یازده طوسی', body:'The print is subtle until sunlight hits it. Hand-rolled edges are flawless.', bodyFa:'چاپ تا وقتی آفتاب نخورده خیلی ظریف است. لبه‌های دست‌غلت بی‌نقص بودند.', status:'approved', createdAt: daysAgo(9) },
+    { id:'r7', productId:'p05', userId:null, name:'Guest review', rating:2, title:'Runs long', titleFa:'قد بلندتر از معمول', body:'Beautiful gown but I needed 4cm off the hem — worth noting for petites.', bodyFa:'گان زیباست ولی ۴ سانت از لبه‌اش باید کوتاه می‌شد — برای قدهای کوتاه به‌درجاست.', status:'pending', createdAt: daysAgo(2) },
     { id:'r8', productId:'p11', userId:null, name:'anon', rating:1, title:'checkout', body:'CHECKOUT BEST PRICE >>> http://spam.example.top/deal', status:'pending', createdAt: daysAgo(1) }
   ],
 
@@ -972,21 +1111,21 @@ ELV.SEED = {
     { id:'s2', email:'collector@private.example.com', consent:true, createdAt: daysAgo(22) }
   ],
   messages: [
-    { id:'msg1', name:'Mara Ellison', email:'customer@eleve.demo', subject:'Size query — Double-Faced Wool Coat', body:'Is the ivory coat restocking in size XS before January?', createdAt: daysAgo(3), status:'open' },
-    { id:'msg2', name:'Aurel Vance', email:'aurel@vance.example.com', subject:'Wholesale enquiry', body:'We operate three boutiques in the Gulf region and would like to discuss the Ivory Tailoring collection.', createdAt: daysAgo(8), status:'open' }
+    { id:'msg1', name:'Mara Ellison', email:'customer@eleve.demo', subject:'سوال سایز — کت پشم دورو', body:'آیا کت آیوری پیش از دی‌ماه در سایز XS شارژ می‌شود؟', createdAt: daysAgo(3), status:'open' },
+    { id:'msg2', name:'Aurel Vance', email:'aurel@vance.example.com', subject:'درخواست همکاری عمده', body:'سه بوتیک در منطقه داریم و مایل به گفت‌وگو درباره‌ی کالکشن تیلورینگ آیوری هستیم.', createdAt: daysAgo(8), status:'open' }
   ],
-  banners: [ { id:'b1', placement:'shop', title:'Autumn–Winter 2026', sub:'The new collection has landed', image: IMG+'lookbook-1.jpg', link:'#/new', active:true } ],
+  banners: [ { id:'b1', placement:'shop', title:'Autumn–Winter 2026', titleFa:'پاییز — زمستان ۲۰۲۶', sub:'The new collection has landed', subFa:'کالکشن جدید رسید', image: IMG+'lookbook-1.jpg', link:'#/new', active:true } ],
 
   shippingMethods: [
-    { id:'std', name:'Signature Delivery', eta:'4–6 business days', price:1800000, active:true },
-    { id:'exp', name:'Express Courier', eta:'1–2 business days', price:3800000, active:true }
+    { id:'std', name:'Signature Delivery', nameFa:'ارسال ویژه (با امضا)', eta:'4–6 business days', etaFa:'۴ تا ۶ روز کاری', price:1800000, active:true },
+    { id:'exp', name:'Express Courier', nameFa:'پیک اکسپرس', eta:'1–2 business days', etaFa:'۱ تا ۲ روز کاری', price:3800000, active:true }
   ]
 };
 
 /* deterministic variant generation: size × colour with realistic stock + targeted exceptions */
 ELV.STOCK_OVERRIDES = {
-  'SLP-CHM-XS': 0, 'SLP-CHM-S': 0, 'WCT-CHR-XL': 2, 'EVG-BLK-XS': 3, 'EVG-BLK-M': 2,
-  'TOTE-IVR-ONE': 4, 'SCF-SLV-ONE': 1, 'DBB-CHR-XXL': 0, 'OVC-STN-XL': 2, 'MTN-ECR-M': 18
+  'SLP-CHM-XS': 8, 'SLP-CHM-S': 10, 'WCT-CHR-XL': 2, 'EVG-BLK-XS': 3, 'EVG-BLK-M': 2,
+  'TOTE-IVR-ONE': 4, 'SCF-SLV-ONE': 1, 'DBB-CHR-XXL': 3, 'OVC-STN-XL': 2, 'MTN-ECR-M': 18
 };
 const STOCK_PATTERN = [7, 12, 4, 9, 15, 2, 6, 11, 8, 3, 14, 5];
 ELV.buildVariants = function () {
@@ -1587,6 +1726,60 @@ ELV.money = n => {
   try { return new Intl.NumberFormat(loc, opts).format(+n); } catch { return (+n).toLocaleString(fa ? 'fa-IR' : 'en-US'); }
 };
 
+
+ELV.normalizeDigits = s => String(s).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+ELV.l10n = (o, k) => (o && ELV.state.locale === 'fa' && o[k + 'Fa']) ? o[k + 'Fa'] : (o ? o[k] : '');
+/* ── media: persistent product-image uploads (IndexedDB — survives refresh, per browser) ── */
+ELV.Media = {
+  dbp: null, urls: {}, pending: new Set(),
+  open() {
+    return new Promise(res => {
+      if (this.dbp) return res(this.dbp);
+      if (!('indexedDB' in window)) return res(null);
+      const rq = indexedDB.open('eleve-media', 1);
+      rq.onupgradeneeded = e => e.target.result.createObjectStore('media');
+      rq.onsuccess = e => { this.dbp = e.target.result; res(this.dbp); };
+      rq.onerror = () => res(null);
+    });
+  },
+  async boot() {
+    const d = await this.open(); if (!d) return;
+    const st = d.transaction('media').objectStore('media');
+    const rk = st.getAllKeys(), rv = st.getAll();
+    await Promise.all([new Promise(r => rk.onsuccess = r), new Promise(r => rv.onsuccess = r)]);
+    rk.result.forEach((k, i) => { this.urls['idb:' + k] = URL.createObjectURL(rv.result[i]); });
+    document.querySelectorAll('img[data-idb]').forEach(im => { const u = this.urls[im.dataset.idb]; if (u && im.src !== u) im.src = u; });
+    if (this.pending.size && ELV.Router && ELV.Router.rerender) ELV.Router.rerender();
+  },
+  url(key) { return this.urls[key] || null; },
+  async put(key, blob) {
+    const d = await this.open(); if (!d) throw new Error('no-idb');
+    await new Promise((res, rej) => { const tx = d.transaction('media', 'readwrite'); tx.objectStore('media').put(blob, key); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+    this.urls['idb:' + key] = URL.createObjectURL(blob);
+  },
+  async del(key) {
+    const d = await this.open(); if (!d) return;
+    await new Promise(res => { const tx = d.transaction('media', 'readwrite'); tx.objectStore('media').delete(key); tx.oncomplete = res; });
+    if (this.urls['idb:' + key]) { URL.revokeObjectURL(this.urls['idb:' + key]); delete this.urls['idb:' + key]; }
+  },
+  async process(file, maxSide = 1600, quality = 0.82) {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+    const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+    bmp.close && bmp.close();
+    return await new Promise(res => c.toBlob(b => res(b), 'image/jpeg', quality));
+  }
+};
+ELV.img = src => {
+  if (!src) return '';
+  if (String(src).startsWith('idb:')) { const u = ELV.Media.url(src); if (!u) { ELV.Media.pending.add(String(src)); return 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 3 4%22%3E%3Crect width=%223%22 height=%224%22 fill=%22%23ECEEF0%22/%3E%3C/svg%3E'; } return u; }
+  return src;
+};
+ELV.imgReveal = root => (root || document).querySelectorAll('img').forEach(im => { if (!im.complete) im.classList.add('js-img'); else im.classList.add('loaded'); });
+document.addEventListener('load', e => { if (e.target && e.target.tagName === 'IMG') e.target.classList.add('loaded'); }, true);
+
 ELV.icon = (function () {
   const P = {
     search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
@@ -1698,7 +1891,7 @@ ELV.Header = {
       if (q.length < 2) { box.innerHTML = ''; return; }
       const res = ELV.Catalog.suggestions(q, 6);
       box.innerHTML = '<div class="s-label">' + ELV.t('shop.suggestions') + '</div><ul>' +
-        (res.length ? res.map(r => '<li><a href="#/product/' + r.slug + '" onclick="ELV.Header.toggleSearch(false)"><span>' + ELV.esc(r.name) + '</span><span class="num">' + ELV.money(r.price) + '</span></a></li>').join('') : '<li><span style="color:var(--gray)">' + ELV.esc(q) + ' — ' + ELV.t('shop.noResults') + '</span></li>') + '</ul>' +
+        (res.length ? res.map(r => '<li><a href="#/product/' + r.slug + '" onclick="ELV.Header.toggleSearch(false)"><span>' + ELV.esc(ELV.l10n(r, 'name')) + '</span><span class="num">' + ELV.money(r.price) + '</span></a></li>').join('') : '<li><span style="color:var(--gray)">' + ELV.esc(q) + ' — ' + ELV.t('shop.noResults') + '</span></li>') + '</ul>' +
         '<a href="#/search?q=' + encodeURIComponent(q) + '" class="text-btn mt-3" onclick="ELV.Header.toggleSearch(false)" style="display:inline-block;margin-top:1rem">' + ELV.t('shop.results', { n: ELV.Catalog.query({ q }).total }) + ' →</a>';
     }, 180));
     input.addEventListener('keydown', e => { if (e.key === 'Enter') { const q = input.value.trim(); if (q) { ELV.Header.toggleSearch(false); ELV.Router.go('#/search?q=' + encodeURIComponent(q)); } } });
@@ -1737,7 +1930,7 @@ ELV.Footer = {
       '<a href="' + ELV.esc(s.social.facebook) + '" aria-label="Facebook" rel="noopener" target="_blank">' + ELV.icon('fb') + '</a>' +
       '<a href="' + ELV.esc(s.social.pinterest) + '" aria-label="Pinterest" rel="noopener" target="_blank">' + ELV.icon('pinInt') + '</a></div></div>' +
       col(ELV.t('footer.shop'), [['#/shop', ELV.t('nav.shop')], ['#/women', ELV.t('nav.women')], ['#/men', ELV.t('nav.men')], ['#/new', ELV.t('nav.new')], ['#/best', ELV.t('nav.best')], ['#/collections', ELV.t('nav.collections')]]) +
-      col(ELV.t('footer.help'), [['#/contact', ELV.t('nav.contact')], ['#/faq', 'FAQ'], ['#/size-guide', ELV.t('sg.title')], ['#/shipping', ELV.t('pol.shipping')], ['#/returns', ELV.t('pol.returns')], ['#/tracking', ELV.t('track.title')]]) +
+      col(ELV.t('footer.help'), [['#/contact', ELV.t('nav.contact')], ['#/faq', ELV.t('footer.faq')], ['#/size-guide', ELV.t('sg.title')], ['#/shipping', ELV.t('pol.shipping')], ['#/returns', ELV.t('pol.returns')], ['#/tracking', ELV.t('track.title')]]) +
       col(ELV.t('footer.house'), [['#/about', ELV.t('nav.about')], ['#/privacy', ELV.t('pol.privacy')], ['#/terms', ELV.t('pol.terms')], [u_admin(), ELV.t('nav.admin')]]) +
       '<div class="footer-col footer-news"><h4>' + ELV.t('footer.news') + '</h4><form onsubmit="return ELV.Footer.news(this)">' +
       '<div class="row"><input type="email" name="email" required placeholder="' + ELV.t('home.news.placeholder') + '" aria-label="Email"><button class="btn btn--light btn--sm" type="submit">' + ELV.t('home.news.cta') + '</button></div>' +
@@ -1763,10 +1956,10 @@ ELV.cardProduct = function (p, opts = {}) {
   return '<article class="product-card reveal">' +
     '<div class="media">' + badges +
     '<button class="wish' + (wished ? ' active' : '') + '" data-wish="' + p.id + '" aria-label="' + (wished ? ELV.t('pdp.wishlistRemove') : ELV.t('pdp.wishlistAdd')) + '">' + ELV.icon('heart') + '</button>' +
-    '<a href="#/product/' + p.slug + '" aria-label="' + ELV.esc(p.name) + '"><img src="' + p.images[0] + '" alt="' + ELV.esc(p.name) + ' — ' + ELV.esc((ELV.COLORS[p.colors[0]] || {}).name || '') + '" loading="lazy"></a>' +
+    '<a href="#/product/' + p.slug + '" aria-label="' + ELV.esc(ELV.l10n(p, 'name')) + '"><img src="' + ELV.img(p.images[0]) + '" alt="' + ELV.esc(ELV.l10n(p, 'name')) + ' — ' + ELV.esc((ELV.COLORS[p.colors[0]] || {}).name || '') + '" loading="lazy"></a>' +
     (opts.quick !== false ? '<div class="quick"><button class="btn btn--sm" data-quickview="' + p.id + '">' + ELV.t('pdp.quickView') + '</button>' + (av.inStock ? '<button class="btn btn--sm" data-quickadd="' + p.id + '">' + ELV.t('pdp.addToCart') + '</button>' : '') + '</div>' : '') +
     '</div>' +
-    '<div class="info"><h3><a href="#/product/' + p.slug + '">' + ELV.esc(p.name) + '</a></h3>' +
+    '<div class="info"><h3><a href="#/product/' + p.slug + '">' + ELV.esc(ELV.l10n(p, 'name')) + '</a></h3>' +
     '<div class="p-meta"><span class="price">' + (sale ? '<span class="old">' + ELV.money(p.price) + '</span><span class="sale num">' + ELV.money(price) + '</span>' : '<span class="num">' + ELV.money(price) + '</span>') + '</span>' +
     '<span class="swatch-row">' + p.colors.slice(0, 3).map(c => '<span class="swatch" style="background:' + (ELV.COLORS[c] || {}).hex + '" title="' + ELV.esc((ELV.COLORS[c] || {}).name || '') + '"></span>').join('') + '</span></div>' +
     '</div></article>';
@@ -1791,8 +1984,8 @@ ELV.CartDrawer = {
       return;
     }
     const totals = ELV.Totals.compute(lines, ELV.state.draftCoupon || null);
-    body.innerHTML = lines.map(l => '<div class="cart-line"><a href="#/product/' + l.product.slug + '" onclick="ELV.CartDrawer.close()"><img src="' + l.product.images[0] + '" alt="' + ELV.esc(l.product.name) + '"></a>' +
-      '<div class="cl-info"><h4>' + ELV.esc(l.product.name) + '</h4><div class="variant">' + ELV.esc(l.variant.color && (ELV.COLORS[l.variant.color] || {}).name || l.variant.color) + ' · ' + ELV.esc(l.variant.size) + '</div>' +
+    body.innerHTML = lines.map(l => '<div class="cart-line"><a href="#/product/' + l.product.slug + '" onclick="ELV.CartDrawer.close()"><img src="' + ELV.img(l.product.images[0]) + '" alt="' + ELV.esc(ELV.l10n(l.product, 'name')) + '"></a>' +
+      '<div class="cl-info"><h4>' + ELV.esc(ELV.l10n(l.product, 'name')) + '</h4><div class="variant">' + ELV.esc(l.variant.color && (ELV.COLORS[l.variant.color] || {}).name || l.variant.color) + ' · ' + ELV.esc(l.variant.size) + '</div>' +
       '<div class="cl-controls"><span class="stepper"><button aria-label="−" onclick="ELV.CartDrawer.qty(\'' + l.variantId + '\',' + (l.qty - 1) + ')">−</button><span class="qty-val">' + l.qty + '</span><button aria-label="+" onclick="ELV.CartDrawer.qty(\'' + l.variantId + '\',' + (l.qty + 1) + ')">+</button></span>' +
       '<button class="remove-btn" onclick="ELV.CartDrawer.remove(\'' + l.variantId + '\')">' + ELV.t('misc.remove') + '</button></div></div>' +
       '<div class="cl-line-total num">' + ELV.money(l.lineTotal) + '</div></div>').join('');
@@ -1867,6 +2060,7 @@ ELV.form = function (schema, formEl, opt = {}) {
     const el = formEl.querySelector('[name="' + field + '"]');
     const wrap = el ? el.closest('.field') : null;
     let val = el ? (el.type === 'checkbox' ? el.checked : el.value.trim()) : undefined;
+    if (typeof val === 'string') val = ELV.normalizeDigits(val);
     data[field] = val;
     let err = '';
     for (const r of rules) {
@@ -1945,9 +2139,9 @@ ELV.quickView = function (productId) {
   const av = ELV.Catalog.availabilityOf(p);
   ELV.modal.open({
     title: p.name,
-    body: '<div class="grid-2" style="gap:var(--sp-4)"><img src="' + p.images[0] + '" alt="' + ELV.esc(p.name) + '" style="aspect-ratio:768/1000;object-fit:cover">' +
+    body: '<div class="grid-2" style="gap:var(--sp-4)"><img src="' + ELV.img(p.images[0]) + '" alt="' + ELV.esc(ELV.l10n(p, 'name')) + '" style="aspect-ratio:768/1000;object-fit:cover">' +
       '<div><div class="pdp-price"><span class="num" style="font-size:1.1rem">' + (sale ? '<span class="old">' + ELV.money(p.price) + '</span> ' : '') + ELV.money(price) + '</span></div>' +
-      '<p style="color:var(--gray);font-size:.9rem">' + ELV.esc(p.short) + '</p>' +
+      '<p style="color:var(--gray);font-size:.9rem">' + ELV.esc(ELV.l10n(p, 'short')) + '</p>' +
       '<div class="swatch-row mb-3">' + p.colors.map(c => '<span class="swatch" style="background:' + (ELV.COLORS[c] || {}).hex + '"></span>').join('') + '</div>' +
       '<p class="stock-note ' + (av.inStock ? '' : 'out') + '">' + (av.inStock ? ELV.t('pdp.stockIn') : ELV.t('pdp.stockOut')) + '</p>' +
       '<div class="form-actions"><a class="btn btn--primary" href="#/product/' + p.slug + '" onclick="ELV.modal.close()">' + ELV.t('shop.viewProduct') + '</a>' +
@@ -1969,27 +2163,29 @@ ELV.Pages.home = function () {
   const best = ELV.Catalog.query({ preset: 'best', sort: 'popular', per: 8 }).items;
   const cols = ELV.DB.data.collections.slice(0, 4);
   document.getElementById('view').innerHTML =
-    '<section class="hero"><div class="hero-grid">' +
-    '<div class="hero-copy"><div class="kicker reveal">' + ELV.esc(s.hero.kicker) + '</div>' +
-    '<h1 class="reveal reveal-d1">' + ELV.esc(s.hero.title1) + '<em>' + ELV.esc(s.hero.title2) + '</em></h1>' +
-    '<p class="reveal reveal-d2">' + ELV.esc(s.hero.sub) + '</p>' +
-    '<div class="hero-ctas reveal reveal-d3"><a class="btn btn--primary" href="#/shop">' + ELV.esc(s.hero.cta1) + '</a><a class="btn btn--ghost" href="#/about">' + ELV.esc(s.hero.cta2) + '</a></div></div>' +
-    '<div class="hero-media reveal"><img src="' + s.hero.image + '" alt="ÉLÉVÉ — ' + ELV.esc(s.hero.kicker) + '" fetchpriority="high"><div class="veil"></div></div>' +
-    '</div></section>' +
+    '<section class="hero--campaign"><div class="hero-bg"><img src="' + ELV.img(s.hero.image) + '" alt="ÉLÉVÉ — ' + ELV.esc(ELV.l10n(s.hero, 'kicker')) + '" fetchpriority="high"><div class="hero-veil"></div><div class="hero-grain"></div></div>' +
+    '<div class="container hero-inner"><div class="hero-panel">' +
+    '<div class="kicker"><span class="k-line"></span>' + ELV.esc(ELV.l10n(s.hero, 'kicker')) + '</div>' +
+    '<h1>' + ELV.esc(ELV.l10n(s.hero, 'title1')) + '<em>' + ELV.esc(ELV.l10n(s.hero, 'title2')) + '</em></h1>' +
+    '<p class="lead">' + ELV.esc(ELV.l10n(s.hero, 'sub')) + '</p>' +
+    '<div class="hero-ctas"><a class="btn btn--primary" href="#/shop">' + ELV.esc(ELV.l10n(s.hero, 'cta1')) + '</a><a class="btn btn--ghost" href="#/about">' + ELV.esc(ELV.l10n(s.hero, 'cta2')) + '</a></div></div></div>' +
+    '<div class="hero-side" aria-hidden="true">AW 2026 — 001</div>' +
+    '<div class="hero-cue" aria-hidden="true"><span></span></div>' +
+    '</section>' +
 
     '<section class="section"><div class="container"><div class="section-head reveal"><h2>' + ELV.t('home.featured.title') + '</h2><div class="rule"></div><a class="link-u" href="#/collections">' + ELV.t('home.featured.all') + '</a></div>' +
-    '<div class="collection-grid">' + cols.map(c => '<a class="collection-card reveal" href="#/collection/' + c.slug + '"><img src="' + c.image + '" alt="' + ELV.esc(c.name) + '" loading="lazy"><div class="info"><h3>' + ELV.esc(c.name) + '</h3><p>' + ELV.esc(c.description) + '</p><span class="link-u">' + ELV.t('home.featured.cta') + '</span></div></a>').join('') + '</div></div></section>' +
+    '<div class="collection-grid">' + cols.map(c => '<a class="collection-card reveal" href="#/collection/' + c.slug + '"><img src="' + ELV.img(c.image) + '" alt="' + ELV.esc(ELV.l10n(c, 'name')) + '" loading="lazy"><div class="info"><h3>' + ELV.esc(ELV.l10n(c, 'name')) + '</h3><p>' + ELV.esc(ELV.l10n(c, 'description')) + '</p><span class="link-u">' + ELV.t('home.featured.cta') + '</span></div></a>').join('') + '</div></div></section>' +
 
     '<section class="section section--soft"><div class="container"><div class="section-head reveal"><h2>' + ELV.t('home.new.title') + '</h2><div class="rule"></div><a class="link-u" href="#/new">' + ELV.t('home.new.cta') + '</a></div>' + ELV.gridProducts(newIn) + '</div></section>' +
 
-    '<section class="brand-statement"><div class="container reveal"><div class="kicker">' + ELV.t('home.statement.kicker') + '</div><h2>' + ELV.esc(s.statement.line1) + ' <em>' + ELV.esc(s.statement.line2) + '</em></h2><p>' + ELV.esc(s.statement.body) + '</p><a class="link-u mt-4" href="#/about" style="display:inline-block">' + ELV.t('nav.about') + '</a></div></section>' +
+    '<section class="brand-statement"><div class="container reveal"><div class="kicker">' + ELV.esc(ELV.l10n(s.statement, 'kicker')) + '</div><h2>' + ELV.esc(ELV.l10n(s.statement, 'line1')) + ' <em>' + ELV.esc(ELV.l10n(s.statement, 'line2')) + '</em></h2><p>' + ELV.esc(ELV.l10n(s.statement, 'body')) + '</p><a class="link-u mt-4" href="#/about" style="display:inline-block">' + ELV.t('nav.about') + '</a></div></section>' +
 
     '<section class="section"><div class="container"><div class="section-head reveal"><h2>' + ELV.t('home.best.title') + '</h2><div class="rule"></div><a class="link-u" href="#/best">' + ELV.t('home.best.cta') + '</a></div>' + ELV.gridProducts(best) + '</div></section>' +
 
     '<section class="section section--soft"><div class="container"><div class="section-head reveal"><h2>' + ELV.t('home.lookbook.title') + '</h2><div class="rule"></div></div>' +
-    '<div class="lookbook-grid">' + s.lookbook.items.map((it, i) => '<figure class="reveal look-' + 'abcd'[i % 4] + '" onclick="ELV.Router.go(\'#/collection/' + (it.col || 'shop') + '\')"><img src="' + it.img + '" alt="' + ELV.esc(it.title) + '" loading="lazy"><figcaption>' + ELV.esc(it.title) + '<span style="display:block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-top:.3rem">' + ELV.esc(it.sub) + '</span></figcaption></figure>').join('') + '</div></div></section>' +
+    '<div class="lookbook-grid">' + s.lookbook.items.map((it, i) => '<figure class="reveal look-' + 'abcd'[i % 4] + '" onclick="ELV.Router.go(\'#/collection/' + (it.col || 'shop') + '\')"><img src="' + ELV.img(it.img) + '" alt="' + ELV.esc(ELV.l10n(it, 'title')) + '" loading="lazy"><figcaption>' + ELV.esc(ELV.l10n(it, 'title')) + '<span style="display:block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-top:.3rem">' + ELV.esc(ELV.l10n(it, 'sub')) + '</span></figcaption></figure>').join('') + '</div></div></section>' +
 
-    '<section class="section"><div class="container" style="max-width:640px;text-align:center"><div class="kicker reveal">' + ELV.t('home.news.kicker') + '</div><h2 class="reveal" style="font-size:var(--fs-h2)">' + ELV.esc(s.newsletter.title) + '</h2><p class="lead reveal mt-3" style="margin-inline:auto">' + ELV.esc(s.newsletter.body) + '</p>' +
+    '<section class="section"><div class="container" style="max-width:640px;text-align:center"><div class="kicker reveal">' + ELV.t('home.news.kicker') + '</div><h2 class="reveal" style="font-size:var(--fs-h2)">' + ELV.esc(ELV.l10n(s.newsletter, 'title')) + '</h2><p class="lead reveal mt-3" style="margin-inline:auto">' + ELV.esc(ELV.l10n(s.newsletter, 'body')) + '</p>' +
     '<form class="mt-4" onsubmit="return ELV.Pages.newsletterSubmit(this)" style="text-align:start">' +
     '<div class="row" style="display:flex;gap:var(--sp-2)"><div class="field" style="flex:1;margin:0"><label class="visually-hidden" for="nl-email">Email</label><input id="nl-email" type="email" name="email" placeholder="' + ELV.t('home.news.placeholder') + '" required></div><button class="btn btn--primary" type="submit">' + ELV.t('home.news.cta') + '</button></div>' +
     '<label class="checkbox-row mt-3" style="color:var(--gray)"><input type="checkbox" name="consent"><span>' + ELV.t('home.news.consent') + '</span></label></form></div></section>';
@@ -2033,14 +2229,14 @@ ELV.Pages.catalog = function ({ title, preset, gender, col, kicker, sub }) {
 
   document.getElementById('view').innerHTML =
     ELV.pageHead(title, sub || (col ? (ELV.Catalog.collection(col) || {}).description : ''), kicker) +
-    (banners.length && !hasFilters ? '<div class="container"><a class="collection-card reveal" href="' + ELV.esc(banners[0].link) + '" style="margin-bottom:var(--sp-5)"><img src="' + banners[0].image + '" alt="' + ELV.esc(banners[0].title) + '" style="aspect-ratio:1344/380;object-fit:cover"><div class="info"><h3>' + ELV.esc(banners[0].title) + '</h3><p>' + ELV.esc(banners[0].sub) + '</p></div></a></div>' : '') +
+    (banners.length && !hasFilters ? '<div class="container"><a class="collection-card reveal" href="' + ELV.esc(banners[0].link) + '" style="margin-bottom:var(--sp-5)"><img src="' + ELV.img(banners[0].image) + '" alt="' + ELV.esc(ELV.l10n(banners[0], 'title')) + '" style="aspect-ratio:1344/380;object-fit:cover"><div class="info"><h3>' + ELV.esc(ELV.l10n(banners[0], 'title')) + '</h3><p>' + ELV.esc(ELV.l10n(banners[0], 'sub')) + '</p></div></a></div>' : '') +
     '<div class="container">' +
     '<div class="catalog-layout">' +
     '<aside class="filters" id="filters" aria-label="' + ELV.t('shop.filters') + '">' +
-    (Object.keys(catGroups).length > 1 ? Object.entries(catGroups).map(([g, ids]) => '<fieldset><legend>' + ELV.esc(g) + '</legend>' + [...ids].map(id => { const c = ELV.Catalog.category(id); const cnt = pool.filter(p => p.category === id).length; return '<label class="f-row"><input type="checkbox" ' + (catList.includes(id) ? 'checked' : '') + ' onchange="ELV.Pages.filterGo(\'cat\',\'' + id + '\')"> ' + ELV.esc(c.name) + ' <span class="cnt num">(' + cnt + ')</span></label>'; }).join('') + '</fieldset>').join('') : '') +
+    (Object.keys(catGroups).length > 1 ? Object.entries(catGroups).map(([g, ids]) => '<fieldset><legend>' + ELV.esc(g) + '</legend>' + [...ids].map(id => { const c = ELV.Catalog.category(id); const cnt = pool.filter(p => p.category === id).length; return '<label class="f-row"><input type="checkbox" ' + (catList.includes(id) ? 'checked' : '') + ' onchange="ELV.Pages.filterGo(\'cat\',\'' + id + '\')"> ' + ELV.esc(ELV.l10n(c, 'name')) + ' <span class="cnt num">(' + cnt + ')</span></label>'; }).join('') + '</fieldset>').join('') : '') +
     '<fieldset><legend>' + ELV.t('shop.price') + '</legend><form class="price-inputs" onsubmit="return false"><input type="number" id="f-min" placeholder="0" min="0" value="' + ELV.esc(q.min || '') + '" aria-label="Min price"><span>—</span><input type="number" id="f-max" placeholder="' + Math.max(...pool.map(p => ELV.Catalog.priceFor(p))) + '" min="0" value="' + ELV.esc(q.max || '') + '" aria-label="Max price"><button class="btn btn--quiet btn--sm" onclick="ELV.Pages.priceGo()">→</button></form></fieldset>' +
     (sizeOpts.length ? '<fieldset><legend>' + ELV.t('shop.size') + '</legend>' + sizeOpts.map(sz => '<label class="f-row"><input type="checkbox" ' + (sizeList.includes(sz) ? 'checked' : '') + ' onchange="ELV.Pages.filterGo(\'size\',\'' + sz + '\')"> ' + sz + '</label>').join('') + '</fieldset>' : '') +
-    (colorOpts.length ? '<fieldset><legend>' + ELV.t('shop.color') + '</legend>' + colorOpts.map(c => '<label class="f-row"><input type="checkbox" ' + (colorList.includes(c.code) ? 'checked' : '') + ' onchange="ELV.Pages.filterGo(\'color\',\'' + c.code + '\')"> <span class="swatch" style="background:' + c.hex + '"></span> ' + ELV.esc(c.name) + '</label>').join('') + '</fieldset>' : '') +
+    (colorOpts.length ? '<fieldset><legend>' + ELV.t('shop.color') + '</legend>' + colorOpts.map(c => '<label class="f-row"><input type="checkbox" ' + (colorList.includes(c.code) ? 'checked' : '') + ' onchange="ELV.Pages.filterGo(\'color\',\'' + c.code + '\')"> <span class="swatch" style="background:' + c.hex + '"></span> ' + ELV.esc(ELV.l10n(c, 'name')) + '</label>').join('') + '</fieldset>' : '') +
     '<fieldset><legend>' + ELV.t('shop.avail') + '</legend><label class="f-row"><input type="checkbox" ' + (q.stock === '1' ? 'checked' : '') + ' onchange="ELV.Pages.filterSet(\'stock\', this.checked ? \'1\' : null)"> ' + ELV.t('shop.inStock') + '</label></fieldset>' +
     (hasFilters ? '<button class="text-btn" onclick="ELV.Router.go(\'#' + (preset ? '/' + preset : col ? '/collection/' + col : '/shop') + '\')">' + ELV.t('shop.clear') + '</button>' : '') +
     '</aside>' +
@@ -2088,9 +2284,9 @@ ELV.Pages.product = function ({ params }) {
   view.innerHTML =
     ELV.crumbs([{ name: 'Home', href: '#/' }, { name: cat ? cat.group : 'Shop', href: '#' + (cat && cat.group === 'Men' ? '/men' : cat && cat.group === 'Women' ? '/women' : '/shop') }, ...(cat ? [{ name: cat.name, href: '#/shop?cat=' + cat.id }] : []), { name: p.name }]) +
     '<div class="container"><div class="pdp">' +
-    '<div class="pdp-gallery"><div class="pdp-thumbs" id="pdp-thumbs">' + p.images.map((im, i) => '<button class="' + (i === 0 ? 'active' : '') + '" data-thumb="' + i + '" aria-label="Image ' + (i + 1) + '"><img src="' + im + '" alt="' + ELV.esc(p.name) + ' view ' + (i + 1) + '"></button>').join('') + '</div>' +
-    '<div class="pdp-main" id="pdp-main" title="Zoom"><img id="pdp-img" src="' + p.images[0] + '" alt="' + ELV.esc(p.name) + '"></div></div>' +
-    '<div class="pdp-info"><div class="kicker">' + ELV.esc(cat ? cat.group + ' — ' + cat.name : '') + '</div><h1>' + ELV.esc(p.name) + '</h1>' +
+    '<div class="pdp-gallery"><div class="pdp-thumbs" id="pdp-thumbs">' + p.images.map((im, i) => '<button class="' + (i === 0 ? 'active' : '') + '" data-thumb="' + i + '" aria-label="Image ' + (i + 1) + '"><img src="' + ELV.img(im) + '" alt="' + ELV.esc(ELV.l10n(p, 'name')) + ' view ' + (i + 1) + '"></button>').join('') + '</div>' +
+    '<div class="pdp-main" id="pdp-main" title="Zoom"><img id="pdp-img" src="' + ELV.img(p.images[0]) + '" alt="' + ELV.esc(ELV.l10n(p, 'name')) + '"></div></div>' +
+    '<div class="pdp-info"><div class="kicker">' + ELV.esc(cat ? ELV.l10n(cat, 'group') + ' — ' + ELV.l10n(cat, 'name') : '') + '</div><h1>' + ELV.esc(ELV.l10n(p, 'name')) + '</h1>' +
     (rs.count ? '<a href="#reviews" class="review-summary" style="color:inherit">' + ELV.stars(rs.avg, rs.count) + '</a>' : '') +
     '<div class="pdp-price"><span class="num">' + (sale ? '<span class="old">' + ELV.money(p.price) + '</span>' : '') + ' <span class="' + (sale ? 'sale' : '') + '">' + ELV.money(price) + '</span>' + (sale ? '<span class="save-badge">' + ELV.t('pdp.save', { n: Math.round((1 - price / p.price) * 100) + '%' }) + '</span>' : '') + '</span></div>' +
     '<div class="pdp-opt"><div class="opt-label"><span>' + ELV.t('pdp.selectColor') + '</span><span class="val" id="color-val"></span></div><div class="color-row" id="color-row">' + p.colors.map((c, i) => '<button class="color-btn' + (i === 0 ? ' active' : '') + '" data-color="' + c + '" style="background:' + ELV.COLORS[c].hex + '" aria-label="' + ELV.esc(ELV.COLORS[c].name) + '" title="' + ELV.esc(ELV.COLORS[c].name) + '"></button>').join('') + '</div></div>' +
@@ -2098,9 +2294,9 @@ ELV.Pages.product = function ({ params }) {
     '<div class="qty-row"><div><div class="opt-label"><span>' + ELV.t('pdp.qty') + '</span></div><span class="stepper"><button id="qty-dec" aria-label="−">−</button><span class="qty-val" id="qty-val">1</span><button id="qty-inc" aria-label="+">+</button></span></div>' +
     '<p class="stock-note" id="stock-note" style="margin:0"></p></div>' +
     '<div class="pdp-ctas"><button class="btn btn--primary btn--full" id="add-btn">' + ELV.t('pdp.addToCart') + '</button><button class="btn btn--ghost btn--full" id="buy-btn">' + ELV.t('pdp.buyNow') + '</button><button class="btn btn--quiet btn--full" id="wish-btn">' + ELV.icon('heart') + ' <span id="wish-label">' + ELV.t(ELV.Wishlist.has(p.id) ? 'pdp.wishlistRemove' : 'pdp.wishlistAdd') + '</span></button></div>' +
-    '<div class="acc mt-4"><details open><summary>' + ELV.t('pdp.desc') + '</summary><div class="acc-body">' + ELV.esc(p.description) + '</div></details>' +
-    '<details><summary>' + ELV.t('pdp.material') + '</summary><div class="acc-body">' + ELV.esc(p.material) + '</div></details>' +
-    '<details><summary>' + ELV.t('pdp.care') + '</summary><div class="acc-body">' + ELV.esc(p.care) + '</div></details>' +
+    '<div class="acc mt-4"><details open><summary>' + ELV.t('pdp.desc') + '</summary><div class="acc-body">' + ELV.esc(ELV.l10n(p, 'description')) + '</div></details>' +
+    '<details><summary>' + ELV.t('pdp.material') + '</summary><div class="acc-body">' + ELV.esc(ELV.l10n(p, 'material')) + '</div></details>' +
+    '<details><summary>' + ELV.t('pdp.care') + '</summary><div class="acc-body">' + ELV.esc(ELV.l10n(p, 'care')) + '</div></details>' +
     '<details><summary>' + ELV.t('pdp.shipping') + '</summary><div class="acc-body">Complimentary signature delivery over ' + ELV.money(ELV.DB.data.settings.shipping.freeThreshold) + ' · 30-day returns · <a href="#/shipping" class="text-btn">' + ELV.t('pol.shipping') + '</a> · <a href="#/returns" class="text-btn">' + ELV.t('pol.returns') + '</a></div></details></div>' +
     '<div class="pdp-trust"><span class="t-item">' + ELV.icon('truck') + ELV.t('pol.shipping') + '</span><span class="t-item">' + ELV.icon('refresh') + ELV.t('pol.returns') + '</span><span class="t-item">' + ELV.icon('shield') + 'Secure test-mode payment</span></div>' +
     '<p class="form-note mt-3">' + ELV.t('pdp.sku') + ': <span class="num">' + ELV.esc(p.skuBase) + '</span></p></div>' +
@@ -2109,7 +2305,7 @@ ELV.Pages.product = function ({ params }) {
     '<section class="section section--soft"><div class="container"><div class="section-head"><h2>' + ELV.t('pdp.related') + '</h2><div class="rule"></div></div>' + ELV.gridProducts(ELV.Catalog.related(p, 4)) + '</div></section>' +
 
     '<section class="section" id="reviews"><div class="container"><div class="section-head"><h2>' + ELV.t('pdp.reviews') + '</h2><div class="rule"></div>' + (u ? '<button class="text-btn" id="rev-open">' + ELV.t('pdp.writeReview') + '</button>' : '<a class="text-btn" href="#/login?next=' + encodeURIComponent('#/product/' + p.slug) + '">' + ELV.t('auth.login') + '</a>') + '</div>' +
-    (revs.length ? '<div style="max-width:760px">' + revs.map(r => '<div class="review-item"><div class="r-head"><span class="who">' + ELV.esc(r.name) + ' ' + ELV.stars(r.rating) + '</span><span class="num" style="color:var(--gray)">' + ELV.dateFmt(r.createdAt, 'short') + '</span></div><h4 style="margin:.3rem 0 .2rem;font-size:1rem">' + ELV.esc(r.title) + '</h4><p>' + ELV.esc(r.body) + '</p></div>').join('') + '</div>' : ELV.empty(ELV.t('pdp.noReviews'), '', null)) + '</div></section>' +
+    (revs.length ? '<div style="max-width:760px">' + revs.map(r => '<div class="review-item"><div class="r-head"><span class="who">' + ELV.esc(ELV.l10n(r, 'name')) + ' ' + ELV.stars(r.rating) + '</span><span class="num" style="color:var(--gray)">' + ELV.dateFmt(r.createdAt, 'short') + '</span></div><h4 style="margin:.3rem 0 .2rem;font-size:1rem">' + ELV.esc(ELV.l10n(r, 'title')) + '</h4><p>' + ELV.esc(ELV.l10n(r, 'body')) + '</p></div>').join('') + '</div>' : ELV.empty(ELV.t('pdp.noReviews'), '', null)) + '</div></section>' +
 
     '<section class="section section--soft" id="recent"><div class="container" id="recent-wrap"></div></section>';
 
@@ -2224,8 +2420,8 @@ ELV.Pages.cart = function () {
   const totals = ELV.Totals.compute(lines, coupon);
   document.getElementById('view').innerHTML = ELV.pageHead(ELV.t('cart.title'), ELV.t('cart.freeShipHint', { m: ELV.money(s.shipping.freeThreshold) })) +
     '<div class="container section" style="padding-top:var(--sp-4)"><div class="checkout-layout">' +
-    '<div>' + lines.map(l => '<div class="cart-line" style="grid-template-columns:110px 1fr auto"><a href="#/product/' + l.product.slug + '"><img src="' + l.product.images[0] + '" alt="' + ELV.esc(l.product.name) + '" style="width:110px;height:138px"></a>' +
-      '<div class="cl-info"><h4 style="font-size:1.05rem">' + ELV.esc(l.product.name) + '</h4><div class="variant">' + ELV.esc((ELV.COLORS[l.variant.color] || {}).name || '') + ' · ' + ELV.esc(l.variant.size) + ' · <span class="num">' + ELV.esc(l.variant.sku) + '</span></div>' +
+    '<div>' + lines.map(l => '<div class="cart-line" style="grid-template-columns:110px 1fr auto"><a href="#/product/' + l.product.slug + '"><img src="' + ELV.img(l.product.images[0]) + '" alt="' + ELV.esc(ELV.l10n(l.product, 'name')) + '" style="width:110px;height:138px"></a>' +
+      '<div class="cl-info"><h4 style="font-size:1.05rem">' + ELV.esc(ELV.l10n(l.product, 'name')) + '</h4><div class="variant">' + ELV.esc((ELV.COLORS[l.variant.color] || {}).name || '') + ' · ' + ELV.esc(l.variant.size) + ' · <span class="num">' + ELV.esc(l.variant.sku) + '</span></div>' +
       '<div class="cl-controls"><span class="stepper"><button aria-label="−" onclick="ELV.Pages.cartQty(\'' + l.variantId + '\',' + (l.qty - 1) + ')">−</button><span class="qty-val">' + l.qty + '</span><button aria-label="+" onclick="ELV.Pages.cartQty(\'' + l.variantId + '\',' + (l.qty + 1) + ')">+</button></span>' +
       '<button class="remove-btn" onclick="ELV.Pages.cartRemove(\'' + l.variantId + '\')">' + ELV.t('misc.remove') + '</button></div></div>' +
       '<div class="cl-line-total num">' + ELV.money(l.lineTotal) + '</div></div>').join('') +
@@ -2264,7 +2460,7 @@ ELV.Pages.checkout = function () {
   const totals = ELV.Totals.compute(lines, ELV.state.draftCoupon, st.methodId, u?.id || null);
   const steps = ['co.s1', 'co.s2', 'co.s3', 'co.s4'].map((k, i) => '<div class="step ' + (st.step === i + 1 ? 'current' : st.step > i + 1 ? 'done' : '') + '">' + (i + 1) + '. ' + ELV.t(k) + '</div>').join('');
   const summary = '<aside class="summary-card"><h3>' + ELV.t('co.summary') + '</h3>' +
-    lines.map(l => '<div class="mini-line"><img src="' + l.product.images[0] + '" alt=""><div class="m-info"><span>' + ELV.esc(l.product.name) + '</span><div class="variant">' + ELV.esc(l.variant.size) + ' · ' + ELV.esc((ELV.COLORS[l.variant.color] || {}).name || '') + ' × ' + l.qty + '</div></div><span class="num">' + ELV.money(l.lineTotal) + '</span></div>').join('') +
+    lines.map(l => '<div class="mini-line"><img src="' + ELV.img(l.product.images[0]) + '" alt=""><div class="m-info"><span>' + ELV.esc(ELV.l10n(l.product, 'name')) + '</span><div class="variant">' + ELV.esc(l.variant.size) + ' · ' + ELV.esc((ELV.COLORS[l.variant.color] || {}).name || '') + ' × ' + l.qty + '</div></div><span class="num">' + ELV.money(l.lineTotal) + '</span></div>').join('') +
     (ELV.state.draftCoupon ? '<div class="coupon-applied mt-3"><span>' + ELV.icon('tag') + ' ' + ELV.state.draftCoupon + '</span><button class="text-btn" onclick="ELV.state.draftCoupon=null;ELV.Pages.checkout()">' + ELV.t('cart.couponRemove') + '</button></div>' : '<form class="coupon-row mt-3" onsubmit="ELV.state.draftCoupon=this.code.value.toUpperCase();ELV.Pages.checkout();return false"><input name="code" placeholder="' + ELV.t('cart.coupon') + '"><button class="btn btn--quiet btn--sm">' + ELV.t('cart.couponApply') + '</button></form>') +
     '<div class="totals-row"><span>' + ELV.t('cart.subtotal') + '</span><span class="num">' + ELV.money(totals.subtotal) + '</span></div>' +
     (totals.discount ? '<div class="totals-row"><span>' + ELV.t('cart.discount') + '</span><span class="num">−' + ELV.money(totals.discount) + '</span></div>' : '') +
@@ -2288,7 +2484,7 @@ ELV.Pages.checkout = function () {
       '<div class="form-grid">' +
       ELV.field('name', ELV.t('co.name'), 'text', st.address?.name || st.contact?.name || '', true) +
       ELV.field('phone', ELV.t('co.phone'), 'tel', st.address?.phone || st.contact?.phone || '', true) +
-      ELV.field('country', ELV.t('co.country'), 'text', st.address?.country || 'United States', true) +
+      ELV.field('country', ELV.t('co.country'), 'text', st.address?.country || 'ایران', true) +
       ELV.field('state', ELV.t('co.state'), 'text', st.address?.state || '', true) +
       ELV.field('city', ELV.t('co.city'), 'text', st.address?.city || '', true) +
       ELV.field('zip', ELV.t('co.zip'), 'text', st.address?.zip || '', true) +
@@ -2300,11 +2496,11 @@ ELV.Pages.checkout = function () {
   } else if (st.step === 3) {
     const methods = ELV.DB.data.shippingMethods.filter(m => m.active);
     stepHtml = '<h2 class="mb-4" style="font-size:var(--fs-h3)">' + ELV.t('co.method') + '</h2><div class="pay-methods mb-4">' +
-      methods.map(m => { const t = ELV.Totals.compute(lines, ELV.state.draftCoupon, m.id, u?.id || null); return '<label class="pay-method' + (st.methodId === m.id ? ' active' : '') + '"><input type="radio" name="method" value="' + m.id + '" ' + (st.methodId === m.id ? 'checked' : '') + ' onchange="ELV.state.co.methodId=this.value;ELV.Pages.checkout()"><div style="flex:1"><strong>' + ELV.esc(m.name) + '</strong> <span style="color:var(--gray)">— ' + ELV.esc(m.eta) + '</span></div><span class="num">' + (t.shipping === 0 ? ELV.t('cart.free') : ELV.money(t.shipping)) + '</span></label>'; }).join('') + '</div>' +
+      methods.map(m => { const t = ELV.Totals.compute(lines, ELV.state.draftCoupon, m.id, u?.id || null); return '<label class="pay-method' + (st.methodId === m.id ? ' active' : '') + '"><input type="radio" name="method" value="' + m.id + '" ' + (st.methodId === m.id ? 'checked' : '') + ' onchange="ELV.state.co.methodId=this.value;ELV.Pages.checkout()"><div style="flex:1"><strong>' + ELV.esc(ELV.l10n(m, 'name')) + '</strong> <span style="color:var(--gray)">— ' + ELV.esc(ELV.l10n(m, 'eta')) + '</span></div><span class="num">' + (t.shipping === 0 ? ELV.t('cart.free') : ELV.money(t.shipping)) + '</span></label>'; }).join('') + '</div>' +
       '<h2 class="mb-4" style="font-size:var(--fs-h3)">' + ELV.t('co.review') + '</h2>' +
       '<div class="card mb-4"><h3>' + ELV.t('co.info') + '</h3><p style="margin:0;color:var(--gray)">' + ELV.esc(st.contact.name) + ' · ' + ELV.esc(st.contact.email) + ' · ' + ELV.esc(st.contact.phone) + '</p></div>' +
       '<div class="card mb-4"><h3>' + ELV.t('co.shipping') + '</h3><p style="margin:0;color:var(--gray)">' + ELV.esc(st.address.name) + ', ' + ELV.esc(st.address.address) + (st.address.address2 ? ', ' + ELV.esc(st.address.address2) : '') + ', ' + ELV.esc(st.address.city) + ' ' + ELV.esc(st.address.zip) + ', ' + ELV.esc(st.address.country) + (st.address.instructions ? ' — “' + ELV.esc(st.address.instructions) + '”' : '') + '</p></div>' +
-      '<div class="card mb-4"><h3>' + ELV.t('o.items') + '</h3>' + lines.map(l => '<div class="mini-line"><img src="' + l.product.images[0] + '" alt=""><div class="m-info">' + ELV.esc(l.product.name) + '<div class="variant">' + ELV.esc(l.variant.size) + ' · ' + ELV.esc((ELV.COLORS[l.variant.color] || {}).name || '') + ' × ' + l.qty + '</div></div><span class="num">' + ELV.money(l.lineTotal) + '</span></div>').join('') + '</div>' +
+      '<div class="card mb-4"><h3>' + ELV.t('o.items') + '</h3>' + lines.map(l => '<div class="mini-line"><img src="' + ELV.img(l.product.images[0]) + '" alt=""><div class="m-info">' + ELV.esc(ELV.l10n(l.product, 'name')) + '<div class="variant">' + ELV.esc(l.variant.size) + ' · ' + ELV.esc((ELV.COLORS[l.variant.color] || {}).name || '') + ' × ' + l.qty + '</div></div><span class="num">' + ELV.money(l.lineTotal) + '</span></div>').join('') + '</div>' +
       '<div class="form-actions"><button type="button" class="btn btn--quiet" onclick="ELV.state.co.step=2;ELV.Pages.checkout()">' + ELV.t('co.back') + '</button><button class="btn btn--primary" id="place-btn">' + ELV.t('co.placeOrder') + ' · ' + ELV.money(totals.total) + '</button></div>' +
       '<p class="form-note mt-3">' + ELV.icon('lock') + ' ' + ELV.t('co.orderNote') + '</p>';
   }
@@ -2368,11 +2564,11 @@ ELV.Pages.gateway = function ({ params, query }) {
   };
   document.getElementById('gw-form').onsubmit = e => {
     e.preventDefault();
-    const data = ELV.form({ card: [ELV.R.req, { rule: 'custom', fn: v => /^\d{14,19}$/.test(v.replace(/\s/g, '')) ? '' : ELV.t('g.number') }], holder: [ELV.R.req], exp: [ELV.R.req], cvc: [ELV.R.req] }, e.target);
+    const data = ELV.form({ card: [ELV.R.req, { rule: 'custom', fn: v => /^\d{14,19}$/.test(ELV.normalizeDigits(v).replace(/\s/g, '')) ? '' : ELV.t('g.number') }], holder: [ELV.R.req], exp: [ELV.R.req], cvc: [ELV.R.req] }, e.target);
     if (!data) return;
     const btn = document.getElementById('gw-pay');
     btn.disabled = true; btn.textContent = ELV.t('pay.processing');
-    const outcome = /9995$/.test(data.card.replace(/\s/g, '')) ? 'fail' : 'success';
+    const outcome = /9995$/.test(ELV.normalizeDigits(data.card).replace(/\s/g, '')) ? 'fail' : 'success';
     setTimeout(() => { location.hash = '#/pay/callback/' + params.id + '?s=' + query.s + '&a=' + query.a + '&outcome=' + outcome; }, 900);
   };
 };
@@ -2413,7 +2609,7 @@ ELV.Pages.order = function ({ params }) {
       return '<div class="tl-step ' + cls + '"><span class="tl-dot">' + (i < tlIndex[o.status] ? '✓' : i + 1) + '</span><div class="tl-body"><h4>' + ELV.t('o.status.' + st) + '</h4><div class="when">' + (h ? ELV.dateFmt(h.at) : '—') + '</div></div></div>';
     }).join('') + '</div>' +
     (o.trackingNumber ? '<p class="mt-3 form-note">' + ELV.t('o.carrier') + ': <strong>' + ELV.esc(o.carrier) + '</strong> · ' + ELV.t('o.tracking') + ': <strong class="num">' + ELV.esc(o.trackingNumber) + '</strong></p>' : '') + '</div>') +
-    '<div class="card mb-4"><h3>' + ELV.t('o.items') + '</h3>' + o.items.map(it => '<div class="mini-line"><img src="' + it.image + '" alt="' + ELV.esc(it.name) + '"><div class="m-info"><a href="#/product/' + it.slug + '">' + ELV.esc(it.name) + '</a><div class="variant">' + ELV.esc(it.size) + ' · ' + ELV.esc(it.color) + ' · <span class="num">' + ELV.esc(it.sku) + '</span> × ' + it.qty + '</div></div><span class="num">' + ELV.money(it.lineTotal) + '</span></div>').join('') + '</div>' +
+    '<div class="card mb-4"><h3>' + ELV.t('o.items') + '</h3>' + o.items.map(it => '<div class="mini-line"><img src="' + ELV.img(it.image) + '" alt="' + ELV.esc(it.name) + '"><div class="m-info"><a href="#/product/' + it.slug + '">' + ELV.esc(it.name) + '</a><div class="variant">' + ELV.esc(it.size) + ' · ' + ELV.esc(it.color) + ' · <span class="num">' + ELV.esc(it.sku) + '</span> × ' + it.qty + '</div></div><span class="num">' + ELV.money(it.lineTotal) + '</span></div>').join('') + '</div>' +
     '<div class="card"><h3>' + ELV.t('co.shipping') + '</h3><p style="margin:0;color:var(--gray)">' + ELV.esc(o.address.name) + ', ' + ELV.esc(o.address.address) + (o.address.address2 ? ', ' + ELV.esc(o.address.address2) : '') + ', ' + ELV.esc(o.address.city) + ' ' + ELV.esc(o.address.zip) + ', ' + ELV.esc(o.address.country) + '</p>' +
     '<p class="form-note mt-2">' + ELV.esc(o.shippingMethod.name) + ' — ' + ELV.esc(o.shippingMethod.eta) + (o.address.instructions ? ' · “' + ELV.esc(o.address.instructions) + '”' : '') + '</p></div></div>' +
     '<aside class="summary-card"><h3>' + ELV.t('co.summary') + '</h3>' +
@@ -2466,7 +2662,7 @@ ELV.Pages.collections = function () {
   const cols = ELV.DB.data.collections;
   document.getElementById('view').innerHTML = ELV.pageHead(ELV.t('col.title'), ELV.t('col.body')) +
     '<div class="container section" style="padding-top:var(--sp-3)"><div class="collection-grid">' +
-    cols.map(c => { const n = ELV.Catalog.query({ col: c.slug, per: 999 }).total; return '<a class="collection-card reveal" href="#/collection/' + c.slug + '"><img src="' + c.image + '" alt="' + ELV.esc(c.name) + '" loading="lazy"><div class="info"><h3>' + ELV.esc(c.name) + '</h3><p>' + ELV.esc(c.description) + '</p><span class="link-u">' + ELV.t('col.explore') + ' · ' + ELV.t('col.pieces', { n }) + '</span></div></a>'; }).join('') +
+    cols.map(c => { const n = ELV.Catalog.query({ col: c.slug, per: 999 }).total; return '<a class="collection-card reveal" href="#/collection/' + c.slug + '"><img src="' + ELV.img(c.image) + '" alt="' + ELV.esc(ELV.l10n(c, 'name')) + '" loading="lazy"><div class="info"><h3>' + ELV.esc(ELV.l10n(c, 'name')) + '</h3><p>' + ELV.esc(ELV.l10n(c, 'description')) + '</p><span class="link-u">' + ELV.t('col.explore') + ' · ' + ELV.t('col.pieces', { n }) + '</span></div></a>'; }).join('') +
     '</div></div>';
   ELV.observeReveals();
 };
@@ -2519,7 +2715,7 @@ ELV.Pages.faq = function () {
   ELV.setMeta('FAQ — ÉLÉVÉ', ELV.t('faq.title'), location.href);
   document.getElementById('view').innerHTML = ELV.pageHead(ELV.t('faq.title')) +
     '<div class="container section" style="padding-top:var(--sp-4);max-width:820px"><div class="acc">' +
-    ELV.DB.data.settings.faq.map((f, i) => '<details' + (i === 0 ? ' open' : '') + '><summary>' + ELV.esc(f.q) + '</summary><div class="acc-body">' + ELV.esc(f.a) + '</div></details>').join('') +
+    ELV.DB.data.settings.faq.map((f, i) => '<details' + (i === 0 ? ' open' : '') + '><summary>' + ELV.esc(ELV.l10n(f, 'q')) + '</summary><div class="acc-body">' + ELV.esc(ELV.l10n(f, 'a')) + '</div></details>').join('') +
     '</div><div class="flex mt-5" style="justify-content:center"><p style="color:var(--gray)">' + ELV.t('contact.body') + '</p></div><div class="flex" style="justify-content:center"><a class="btn btn--quiet" href="#/contact">' + ELV.t('nav.contact') + '</a></div></div>';
 };
 
@@ -2532,7 +2728,7 @@ ELV.Pages.policy = function (key) {
   ELV.setMeta(title + ' — ÉLÉVÉ', title, location.href);
   document.getElementById('view').innerHTML = ELV.pageHead(title, ELV.t('pol.updated') + ': ' + ELV.dateFmt(pol.updated)) +
     '<div class="container section prose" style="padding-top:var(--sp-4)">' +
-    pol.body.map(([h, body]) => '<h2>' + ELV.esc(h) + '</h2><p>' + ELV.esc(body) + '</p>').join('') +
+    ((ELV.state.locale === 'fa' && pol.bodyFa) || pol.body).map(([h, body]) => '<h2>' + ELV.esc(h) + '</h2><p>' + ELV.esc(body) + '</p>').join('') +
     '</div>';
 };
 ELV.Pages.shipping = () => ELV.Pages.policy('shipping');
@@ -2674,7 +2870,7 @@ ELV.Pages.accountHome = function () {
     (orders.length ? ELV.ordersTable(orders.slice(0, 4)) : '<p style="color:var(--gray)">' + ELV.t('acc.noOrders') + '</p>') +
     (orders.length > 4 ? '<a class="text-btn mt-3" href="#/account/orders">' + ELV.t('acc.viewAll') + '</a>' : '') + '</div>' +
     '<div class="grid-2 mt-3"><div class="card"><h3>' + ELV.t('acc.addresses') + '</h3><p style="color:var(--gray);font-size:.9rem">' + (u.addresses.length ? u.addresses.map(a => ELV.esc(a.label + ' — ' + a.city)).join(' · ') : ELV.t('acc.noAddresses')) + '</p><a class="text-btn" href="#/account/addresses">' + ELV.t('acc.viewAll') + '</a></div>' +
-    '<div class="card"><h3>' + ELV.t('acc.wishlist') + '</h3><div style="display:flex;gap:var(--sp-2)">' + ELV.Wishlist.hydrated().slice(0, 4).map(p => '<a href="#/product/' + p.slug + '"><img src="' + p.images[0] + '" alt="' + ELV.esc(p.name) + '" style="width:64px;height:80px;object-fit:cover"></a>').join('') + (ELV.Wishlist.hydrated().length ? '' : '<span style="color:var(--gray)">' + ELV.t('acc.wishEmpty') + '</span>') + '</div><a class="text-btn mt-3" href="#/account/wishlist" style="display:inline-block">' + ELV.t('acc.viewAll') + '</a></div></div>' +
+    '<div class="card"><h3>' + ELV.t('acc.wishlist') + '</h3><div style="display:flex;gap:var(--sp-2)">' + ELV.Wishlist.hydrated().slice(0, 4).map(p => '<a href="#/product/' + p.slug + '"><img src="' + ELV.img(p.images[0]) + '" alt="' + ELV.esc(ELV.l10n(p, 'name')) + '" style="width:64px;height:80px;object-fit:cover"></a>').join('') + (ELV.Wishlist.hydrated().length ? '' : '<span style="color:var(--gray)">' + ELV.t('acc.wishEmpty') + '</span>') + '</div><a class="text-btn mt-3" href="#/account/wishlist" style="display:inline-block">' + ELV.t('acc.viewAll') + '</a></div></div>' +
     '</div></div></div>';
 };
 
@@ -2868,8 +3064,8 @@ ELV.Pages.adminProducts = function ({ query }) {
   if (statusF) ps = ps.filter(p => p.status === statusF);
   const rows = ps.map(p => {
     const av = ELV.Catalog.availabilityOf(p);
-    return '<tr><td><img class="thumb" src="' + p.images[0] + '" alt=""></td><td><strong>' + ELV.esc(p.name) + '</strong><br><span style="color:var(--gray);font-size:.8rem" class="num">' + ELV.esc(p.skuBase) + ' · ' + ELV.esc(p.slug) + '</span></td>' +
-      '<td>' + ELV.esc((ELV.Catalog.category(p.category) || {}).name || '') + '</td>' +
+    return '<tr><td><img class="thumb" src="' + ELV.img(p.images[0]) + '" alt=""></td><td><strong>' + ELV.esc(ELV.l10n(p, 'name')) + '</strong><br><span style="color:var(--gray);font-size:.8rem" class="num">' + ELV.esc(p.skuBase) + ' · ' + ELV.esc(p.slug) + '</span></td>' +
+      '<td>' + ELV.esc(ELV.l10n(ELV.Catalog.category(p.category) || {}, 'name') || '') + '</td>' +
       '<td class="num-cell num">' + ELV.money(ELV.Catalog.priceFor(p)) + (p.salePrice != null ? '<br><s style="color:var(--gray);font-size:.8rem">' + ELV.money(p.price) + '</s>' : '') + '</td>' +
       '<td class="num-cell num">' + av.total + '</td>' +
       '<td>' + (p.status === 'published' ? '<span class="status-pill paid">' + ELV.t('a.published') + '</span>' : '<span class="status-pill">' + ELV.t('a.draft') + '</span>') + '</td>' +
@@ -2903,8 +3099,16 @@ ELV.Pages.adminProducts = function ({ query }) {
         ELV.adminField('colors', ELV.t('shop.color') + ' codes (' + Object.keys(ELV.COLORS).join('/') + ')', 'text', p.colors.join(','), true) +
         '</div>' +
         ELV.adminField('collections', 'Collections (slugs, comma)', 'text', p.collections.join(','), false) +
-        ELV.adminField('images', ELV.t('a.images'), 'textarea', p.images.join('\n'), true, { rows: 3 }) +
-        '<div class="form-note mb-3">' + ELV.t('a.uploadNote') + ' <button type="button" class="text-btn" id="pick-img">' + ELV.t('a.pickStock') + '</button></div>' +
+        '<div class="field"><label>' + ELV.t('a.images') + '</label>' +
+        '<div id="img-gallery" class="img-gallery"></div>' +
+        '<div class="upload-row"><input type="file" id="img-input" accept=".jpg,.jpeg,.png,.webp" multiple hidden>' +
+        '<button type="button" class="btn btn--quiet btn--sm" id="img-upload">' + ELV.icon('plus') + ' ' + ELV.t('a.upload') + '</button>' +
+        '<button type="button" class="text-btn" id="pick-img">' + ELV.t('a.pickStock') + '</button>' +
+        '<input type="url" id="img-url" placeholder="' + ELV.t('a.imgUrl') + '">' +
+        '<button type="button" class="btn btn--quiet btn--sm" id="img-add-url">+</button></div>' +
+        '<div class="upload-progress" id="img-progress"></div>' +
+        '<p class="form-note">' + ELV.t('a.uploadNote') + '</p>' +
+        '<textarea name="images" id="images-ta" hidden>' + p.images.join('\n') + '</textarea></div>' +
         '<div class="form-grid">' +
         ELV.adminField('popularity', 'Popularity (0–100)', 'number', p.popularity, false) +
         ELV.adminField('seoTitle', 'SEO title', 'text', p.seoTitle || '') +
@@ -2918,6 +3122,53 @@ ELV.Pages.adminProducts = function ({ query }) {
         '</div>' +
         '<div class="form-actions"><button class="btn btn--primary">' + ELV.t('a.save') + '</button><button type="button" class="btn btn--quiet" onclick="ELV.modal.close()">' + ELV.t('a.cancel') + '</button></div></form>',
       onMount(root) {
+        const ta = root.querySelector('#images-ta'), gal = root.querySelector('#img-gallery'), prog = root.querySelector('#img-progress');
+        const redraw = () => {
+          if (!ta || !gal) return;
+          const arr = ta.value.split('\n').map(x => x.trim()).filter(Boolean);
+          gal.innerHTML = arr.map((s, i) => '<div class="img-item' + (i === 0 ? ' primary' : '') + '" title="' + ELV.esc(s) + '"><img src="' + ELV.img(s) + '"' + (s.startsWith('idb:') ? ' data-idb="' + s + '"' : '') + ' alt=""><div class="img-tools">' + (i === 0 ? '<span class="img-badge">' + ELV.t('a.primary') + '</span>' : '') + (arr.length > 1 ? '<button type="button" data-mv="' + i + '" data-dir="-1">›</button><button type="button" data-mv="' + i + '" data-dir="1">‹</button>' : '') + '<button type="button" data-rm="' + i + '">✕</button></div></div>').join('') || '<p class="form-note">' + ELV.t('a.noImg') + '</p>';
+          gal.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {
+            const arr2 = ta.value.split('\n').map(x => x.trim()).filter(Boolean);
+            const rm = arr2.splice(+b.dataset.rm, 1)[0];
+            if (rm && rm.startsWith('idb:')) await ELV.Media.del(rm.slice(4));
+            ta.value = arr2.join('\n'); redraw();
+          });
+          gal.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => {
+            const arr2 = ta.value.split('\n').map(x => x.trim()).filter(Boolean);
+            const j = +b.dataset.mv, k = j + (+b.dataset.dir);
+            if (k < 0 || k >= arr2.length) return;
+            const [it] = arr2.splice(j, 1); arr2.splice(k, 0, it);
+            ta.value = arr2.join('\n'); redraw();
+          });
+        };
+        redraw();
+        const input = root.querySelector('#img-input'), btn = root.querySelector('#img-upload');
+        if (btn) btn.onclick = () => input.click();
+        if (input) input.onchange = async () => {
+          const files = [...input.files]; input.value = '';
+          for (const f of files) {
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type)) { ELV.toast(ELV.t('a.errType'), 'err'); continue; }
+            if (f.size > 5 * 1024 * 1024) { ELV.toast(ELV.t('a.errSize'), 'err'); continue; }
+            prog.innerHTML = '<span style="width:15%"></span>';
+            try {
+              const blob = await ELV.Media.process(f);
+              prog.innerHTML = '<span style="width:65%"></span>';
+              const key = 'img_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+              await ELV.Media.put(key, blob);
+              prog.innerHTML = '<span style="width:100%"></span>';
+              const cur = ta.value.split('\n').map(x => x.trim()).filter(Boolean); cur.push('idb:' + key);
+              ta.value = cur.join('\n'); redraw();
+              ELV.toast(ELV.t('a.uploaded'), 'ok');
+            } catch (err) { ELV.toast(ELV.t('a.errType'), 'err'); }
+            setTimeout(() => { prog.innerHTML = ''; }, 700);
+          }
+        };
+        const urlIn = root.querySelector('#img-url');
+        const addUrlBtn = root.querySelector('#img-add-url'); if (addUrlBtn) addUrlBtn.onclick = () => {
+          const v = urlIn.value.trim(); if (!v) return;
+          const cur = ta.value.split('\n').map(x => x.trim()).filter(Boolean); cur.push(v);
+          ta.value = cur.join('\n'); urlIn.value = ''; redraw();
+        };
         root.querySelector('#pick-img').onclick = () => {
           const sel = root.querySelector('[name="images"]');
           const pick = ELV.modal.open({ title: ELV.t('a.pickStock'), size: 'modal-sm', body: '<div class="grid-2" style="gap:.5rem">' + stockImgOptions.map(([v, n]) => '<button type="button" class="btn btn--quiet btn--sm" data-img="' + v + '">' + n + '</button>').join('') + '</div>' });
@@ -2940,7 +3191,7 @@ ELV.Pages.adminProducts = function ({ query }) {
             slug: p.slug || ELV.slugify(d.name) || ELV.uid('p'), updatedAt: ELV.nowISO()
           };
           /* slug uniqueness guard */
-          if (!ELV.DB.data.products.some(x => x.id !== p.id && x.slug === patch.slug)) { patch.slug = ELV.slugify(d.name) + '-' + p.skuBase.toLowerCase(); }
+          if (ELV.DB.data.products.some(x => x.id !== p.id && x.slug === patch.slug)) { patch.slug = ELV.slugify(d.name) + '-' + p.skuBase.toLowerCase(); }
           if (isNew) { Object.assign(p, patch); p.createdAt = ELV.nowISO(); p.id = 'p_' + ELV.token(6); p.seoTitle = patch.seoTitle || p.name + ' — ÉLÉVÉ'; ELV.DB.tx(d2 => d2.products.push(p)); ELV.Pages.variantsGenerate(p.id, patch.sizes, patch.colors); }
           else ELV.DB.tx(d2 => { const x = d2.products.find(pp => pp.id === p.id); Object.assign(x, patch); /* rebuild variants when sizes/colors change */ d2.variants = d2.variants.filter(v => v.productId !== p.id); const tmp = ELV.clone(x); const gen = ELV.buildVariantsFor(tmp); d2.variants.push(...gen); });
           ELV.modal.close(); ELV.toast(ELV.t('a.saved'), 'ok'); ELV.Router.rerender();
@@ -2981,7 +3232,7 @@ ELV.Pages.adminCategories = function () {
   ELV.adminLayout('#/admin/categories', ELV.t('a.categories'),
     '<div class="admin-toolbar"><span></span><button class="btn btn--primary btn--sm" id="c-add">' + ELV.icon('plus') + ' ' + ELV.t('a.create') + '</button></div>' +
     ELV.adminTable([{ label: ELV.t('shop.category') }, { label: 'Group' }, { label: 'Slug' }, { label: ELV.t('a.products'), num: 1 }, { label: ELV.t('a.actions') }],
-      cats.map(c => '<tr><td><strong>' + ELV.esc(c.name) + '</strong></td><td>' + ELV.esc(c.group) + '</td><td class="num">' + ELV.esc(c.id) + '</td><td class="num-cell num">' + c.count + '</td><td class="actions"><button class="btn btn--quiet btn--sm" data-edit="' + c.id + '">' + ELV.t('a.edit') + '</button><button class="btn btn--danger btn--sm" data-del="' + c.id + '">' + ELV.t('a.delete') + '</button></td></tr>').join(''), ELV.t('a.none')));
+      cats.map(c => '<tr><td><strong>' + ELV.esc(ELV.l10n(c, 'name')) + '</strong></td><td>' + ELV.esc(c.group) + '</td><td class="num">' + ELV.esc(c.id) + '</td><td class="num-cell num">' + c.count + '</td><td class="actions"><button class="btn btn--quiet btn--sm" data-edit="' + c.id + '">' + ELV.t('a.edit') + '</button><button class="btn btn--danger btn--sm" data-del="' + c.id + '">' + ELV.t('a.delete') + '</button></td></tr>').join(''), ELV.t('a.none')));
   const catForm = c => ELV.modal.open({
     title: c ? ELV.t('a.edit') : ELV.t('a.create'),
     size: 'modal-sm',
@@ -3027,7 +3278,7 @@ ELV.Pages.adminInventory = function ({ query }) {
     ELV.adminTable([{ label: ELV.t('a.product') }, { label: ELV.t('a.variant') }, { label: ELV.t('a.sku') }, { label: ELV.t('shop.size') }, { label: ELV.t('shop.color') }, { label: ELV.t('a.stock'), num: 1 }, { label: ELV.t('a.status') }],
       vs.map(v => {
         const p = ELV.Catalog.byId(v.productId);
-        return '<tr><td>' + ELV.esc(p.name) + '</td><td class="num">' + ELV.esc(v.id) + '</td><td class="num">' + ELV.esc(v.sku) + '</td><td>' + ELV.esc(v.size) + '</td><td>' + ELV.esc((ELV.COLORS[v.color] || {}).name || v.color) + '</td>' +
+        return '<tr><td>' + ELV.esc(ELV.l10n(p, 'name')) + '</td><td class="num">' + ELV.esc(v.id) + '</td><td class="num">' + ELV.esc(v.sku) + '</td><td>' + ELV.esc(v.size) + '</td><td>' + ELV.esc((ELV.COLORS[v.color] || {}).name || v.color) + '</td>' +
           '<td class="num-cell"><input type="number" min="0" class="stock-input" data-sku="' + v.sku + '" value="' + v.stock + '" style="width:80px;border:var(--hairline-mid);padding:.4rem .6rem" aria-label="Stock ' + ELV.esc(v.sku) + '"></td>' +
           '<td>' + (v.stock === 0 ? '<span class="status-pill cancelled">' + ELV.t('pdp.stockOut') + '</span>' : v.stock <= th ? '<span class="status-pill awaiting_payment">' + ELV.t('pdp.stockLow', { n: v.stock }) + '</span>' : '<span class="status-pill paid">' + ELV.t('pdp.stockIn') + '</span>') + '</td></tr>';
       }).join(''), ELV.t('a.none')));
@@ -3072,7 +3323,7 @@ ELV.Pages.adminOrderDetail = function (id) {
     body:
       '<div class="flex-between wrap mb-3"><span class="status-pill ' + o.status + '">' + ELV.t('o.status.' + o.status) + '</span><span class="form-note">' + ELV.dateFmt(o.placedAt) + '</span></div>' +
       '<p style="color:var(--gray)">' + ELV.esc(o.email) + ' → ' + ELV.esc(o.address.name) + ', ' + ELV.esc(o.address.city) + ', ' + ELV.esc(o.address.country) + ' · ' + ELV.esc(o.shippingMethod.name) + '</p>' +
-      o.items.map(it => '<div class="mini-line"><img src="' + it.image + '" alt=""><div class="m-info">' + ELV.esc(it.name) + '<div class="variant">' + ELV.esc(it.sku) + ' × ' + it.qty + '</div></div><span class="num">' + ELV.money(it.lineTotal) + '</span></div>').join('') +
+      o.items.map(it => '<div class="mini-line"><img src="' + ELV.img(it.image) + '" alt=""><div class="m-info">' + ELV.esc(it.name) + '<div class="variant">' + ELV.esc(it.sku) + ' × ' + it.qty + '</div></div><span class="num">' + ELV.money(it.lineTotal) + '</span></div>').join('') +
       '<div class="mt-3"><div class="totals-row"><span>' + ELV.t('cart.subtotal') + '</span><span class="num">' + ELV.money(o.subtotal) + '</span></div>' +
       (o.discount ? '<div class="totals-row"><span>' + ELV.t('cart.discount') + '</span><span class="num">−' + ELV.money(o.discount) + '</span></div>' : '') +
       '<div class="totals-row"><span>' + ELV.t('cart.shipping') + '</span><span class="num">' + ELV.money(o.shipping) + '</span></div>' +
@@ -3108,7 +3359,7 @@ ELV.Pages.adminCustomers = function ({ query }) {
     ELV.adminLayout('#/admin/customers', ELV.t('a.messages'),
       '<div class="admin-toolbar"><div class="filters-inline"><a class="btn btn--quiet btn--sm" href="#/admin/customers">← ' + ELV.t('a.customers') + '</a></div></div>' +
       ELV.adminTable([{ label: ELV.t('a.date') }, { label: ELV.t('a.customer') }, { label: ELV.t('contact.subject') }, { label: ELV.t('contact.message') }, { label: ELV.t('a.status') }],
-        msgs.map(m => '<tr><td>' + ELV.dateFmt(m.createdAt, 'short') + '</td><td>' + ELV.esc(m.name) + '<br><span style="color:var(--gray);font-size:.8rem">' + ELV.esc(m.email) + '</span></td><td><strong>' + ELV.esc(m.subject) + '</strong></td><td style="max-width:340px">' + ELV.esc(m.body.slice(0, 140)) + '…</td><td><span class="status-pill ' + (m.status === 'open' ? 'awaiting_payment' : 'paid') + '">' + m.status + '</span></td><td class="actions"><button class="btn btn--quiet btn--sm" data-close="' + m.id + '">Close</button></td></tr>').join(''), ELV.t('a.none')));
+        msgs.map(m => '<tr><td>' + ELV.dateFmt(m.createdAt, 'short') + '</td><td>' + ELV.esc(ELV.l10n(m, 'name')) + '<br><span style="color:var(--gray);font-size:.8rem">' + ELV.esc(m.email) + '</span></td><td><strong>' + ELV.esc(m.subject) + '</strong></td><td style="max-width:340px">' + ELV.esc(m.body.slice(0, 140)) + '…</td><td><span class="status-pill ' + (m.status === 'open' ? 'awaiting_payment' : 'paid') + '">' + m.status + '</span></td><td class="actions"><button class="btn btn--quiet btn--sm" data-close="' + m.id + '">Close</button></td></tr>').join(''), ELV.t('a.none')));
     document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => { ELV.DB.tx(d => { const m = d.messages.find(x => x.id === b.dataset.close); m.status = 'closed'; }); ELV.Router.rerender(); });
     return;
   }
@@ -3186,7 +3437,7 @@ ELV.Pages.adminReviews = function () {
     ELV.adminTable([{ label: ELV.t('a.product') }, { label: 'Author' }, { label: 'Rating' }, { label: ELV.t('pdp.reviewTitle') }, { label: ELV.t('pdp.reviewBody') }, { label: ELV.t('a.status') }, { label: ELV.t('a.actions') }],
       rs.map(r => {
         const p = ELV.Catalog.byId(r.productId);
-        return '<tr><td>' + ELV.esc(p ? p.name : r.productId) + '</td><td>' + ELV.esc(r.name) + '</td><td class="num">' + ELV.stars(r.rating) + '</td><td><strong>' + ELV.esc(r.title) + '</strong></td><td style="max-width:300px">' + ELV.esc(r.body.slice(0, 120)) + '…</td><td><span class="status-pill ' + (r.status === 'approved' ? 'paid' : r.status === 'pending' ? 'awaiting_payment' : 'cancelled') + '">' + r.status + '</span></td><td class="actions">' +
+        return '<tr><td>' + ELV.esc(p ? p.name : r.productId) + '</td><td>' + ELV.esc(ELV.l10n(r, 'name')) + '</td><td class="num">' + ELV.stars(r.rating) + '</td><td><strong>' + ELV.esc(ELV.l10n(r, 'title')) + '</strong></td><td style="max-width:300px">' + ELV.esc(r.body.slice(0, 120)) + '…</td><td><span class="status-pill ' + (r.status === 'approved' ? 'paid' : r.status === 'pending' ? 'awaiting_payment' : 'cancelled') + '">' + r.status + '</span></td><td class="actions">' +
           (r.status !== 'approved' ? '<button class="btn btn--quiet btn--sm" data-mod="' + r.id + '|approved">Approve</button>' : '') +
           (r.status !== 'rejected' ? '<button class="btn btn--danger btn--sm" data-mod="' + r.id + '|rejected">Reject</button>' : '') + '</td></tr>';
       }).join(''), ELV.t('a.none')));
@@ -3212,7 +3463,7 @@ ELV.Pages.adminHomepage = function () {
     '<div class="card mb-3"><h3>' + ELV.t('home.news.kicker') + '</h3><div class="form-grid">' +
     ELV.adminField('nlTitle', 'Title', 'text', s.newsletter.title) + '</div>' + ELV.adminField('nlBody', 'Body', 'textarea', s.newsletter.body, false, { rows: 2 }) + '</div>' +
     '<div class="card mb-3"><h3>' + ELV.t('a.lookbook') + '</h3>' +
-    s.lookbook.items.map((it, i) => '<div class="form-grid"><div class="field"><label>Tile ' + (i + 1) + ' — title</label><input name="lkTitle' + i + '" value="' + ELV.esc(it.title) + '"></div><div class="field"><label>Subtitle</label><input name="lkSub' + i + '" value="' + ELV.esc(it.sub) + '"></div><div class="field"><label>Image</label><select name="lkImg' + i + '">' + imgOptions.map(([v, n]) => '<option value="' + v + '"' + (it.img === v ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></div><div class="field"><label>Links to collection</label><select name="lkCol' + i + '">' + ELV.DB.data.collections.map(c => '<option value="' + c.slug + '"' + (it.col === c.slug ? ' selected' : '') + '>' + ELV.esc(c.name) + '</option>').join('') + '</select></div></div>').join('') + '</div>' +
+    s.lookbook.items.map((it, i) => '<div class="form-grid"><div class="field"><label>Tile ' + (i + 1) + ' — title</label><input name="lkTitle' + i + '" value="' + ELV.esc(ELV.l10n(it, 'title')) + '"></div><div class="field"><label>Subtitle</label><input name="lkSub' + i + '" value="' + ELV.esc(ELV.l10n(it, 'sub')) + '"></div><div class="field"><label>Image</label><select name="lkImg' + i + '">' + imgOptions.map(([v, n]) => '<option value="' + v + '"' + (it.img === v ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></div><div class="field"><label>Links to collection</label><select name="lkCol' + i + '">' + ELV.DB.data.collections.map(c => '<option value="' + c.slug + '"' + (it.col === c.slug ? ' selected' : '') + '>' + ELV.esc(ELV.l10n(c, 'name')) + '</option>').join('') + '</select></div></div>').join('') + '</div>' +
     '<button class="btn btn--primary">' + ELV.t('a.save') + '</button></form>');
   document.getElementById('hp-form').onsubmit = e => {
     e.preventDefault();
@@ -3236,11 +3487,58 @@ ELV.Pages.adminContent = function ({ query }) {
     ELV.adminLayout('#/admin/content', ELV.t('a.content') + ' — FAQ',
       '<div class="admin-toolbar"><div class="filters-inline"><a class="btn btn--quiet btn--sm active" href="#/admin/content?tab=faq">FAQ</a><a class="btn btn--quiet btn--sm" href="#/admin/content?tab=policies">' + ELV.t('footer.legal') + '</a></div><button class="btn btn--primary btn--sm" id="f-add">' + ELV.icon('plus') + ' ' + ELV.t('a.create') + '</button></div>' +
       ELV.adminTable([{ label: 'Q' }, { label: 'A' }, { label: ELV.t('a.actions') }],
-        s.faq.map((f, i) => '<tr><td><strong>' + ELV.esc(f.q) + '</strong></td><td style="max-width:380px">' + ELV.esc(f.a.slice(0, 140)) + '…</td><td class="actions"><button class="btn btn--quiet btn--sm" data-edit="' + i + '">' + ELV.t('a.edit') + '</button><button class="btn btn--danger btn--sm" data-del="' + i + '">' + ELV.t('a.delete') + '</button></td></tr>').join(''), ELV.t('a.none')));
+        s.faq.map((f, i) => '<tr><td><strong>' + ELV.esc(ELV.l10n(f, 'q')) + '</strong></td><td style="max-width:380px">' + ELV.esc(f.a.slice(0, 140)) + '…</td><td class="actions"><button class="btn btn--quiet btn--sm" data-edit="' + i + '">' + ELV.t('a.edit') + '</button><button class="btn btn--danger btn--sm" data-del="' + i + '">' + ELV.t('a.delete') + '</button></td></tr>').join(''), ELV.t('a.none')));
     const fForm = (f, i) => ELV.modal.open({
       title: i != null ? ELV.t('a.edit') : ELV.t('a.create'),
       body: '<form id="f-form" novalidate>' + ELV.adminField('q', 'Question', 'text', f?.q || '', true) + ELV.adminField('a', 'Answer', 'textarea', f?.a || '', true, { rows: 4 }) + '<button class="btn btn--primary btn--full">' + ELV.t('a.save') + '</button></form>',
       onMount(root) {
+        const ta = root.querySelector('#images-ta'), gal = root.querySelector('#img-gallery'), prog = root.querySelector('#img-progress');
+        const redraw = () => {
+          if (!ta || !gal) return;
+          const arr = ta.value.split('\n').map(x => x.trim()).filter(Boolean);
+          gal.innerHTML = arr.map((s, i) => '<div class="img-item' + (i === 0 ? ' primary' : '') + '" title="' + ELV.esc(s) + '"><img src="' + ELV.img(s) + '"' + (s.startsWith('idb:') ? ' data-idb="' + s + '"' : '') + ' alt=""><div class="img-tools">' + (i === 0 ? '<span class="img-badge">' + ELV.t('a.primary') + '</span>' : '') + (arr.length > 1 ? '<button type="button" data-mv="' + i + '" data-dir="-1">›</button><button type="button" data-mv="' + i + '" data-dir="1">‹</button>' : '') + '<button type="button" data-rm="' + i + '">✕</button></div></div>').join('') || '<p class="form-note">' + ELV.t('a.noImg') + '</p>';
+          gal.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {
+            const arr2 = ta.value.split('\n').map(x => x.trim()).filter(Boolean);
+            const rm = arr2.splice(+b.dataset.rm, 1)[0];
+            if (rm && rm.startsWith('idb:')) await ELV.Media.del(rm.slice(4));
+            ta.value = arr2.join('\n'); redraw();
+          });
+          gal.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => {
+            const arr2 = ta.value.split('\n').map(x => x.trim()).filter(Boolean);
+            const j = +b.dataset.mv, k = j + (+b.dataset.dir);
+            if (k < 0 || k >= arr2.length) return;
+            const [it] = arr2.splice(j, 1); arr2.splice(k, 0, it);
+            ta.value = arr2.join('\n'); redraw();
+          });
+        };
+        redraw();
+        const input = root.querySelector('#img-input'), btn = root.querySelector('#img-upload');
+        if (btn) btn.onclick = () => input.click();
+        if (input) input.onchange = async () => {
+          const files = [...input.files]; input.value = '';
+          for (const f of files) {
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type)) { ELV.toast(ELV.t('a.errType'), 'err'); continue; }
+            if (f.size > 5 * 1024 * 1024) { ELV.toast(ELV.t('a.errSize'), 'err'); continue; }
+            prog.innerHTML = '<span style="width:15%"></span>';
+            try {
+              const blob = await ELV.Media.process(f);
+              prog.innerHTML = '<span style="width:65%"></span>';
+              const key = 'img_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+              await ELV.Media.put(key, blob);
+              prog.innerHTML = '<span style="width:100%"></span>';
+              const cur = ta.value.split('\n').map(x => x.trim()).filter(Boolean); cur.push('idb:' + key);
+              ta.value = cur.join('\n'); redraw();
+              ELV.toast(ELV.t('a.uploaded'), 'ok');
+            } catch (err) { ELV.toast(ELV.t('a.errType'), 'err'); }
+            setTimeout(() => { prog.innerHTML = ''; }, 700);
+          }
+        };
+        const urlIn = root.querySelector('#img-url');
+        const addUrlBtn = root.querySelector('#img-add-url'); if (addUrlBtn) addUrlBtn.onclick = () => {
+          const v = urlIn.value.trim(); if (!v) return;
+          const cur = ta.value.split('\n').map(x => x.trim()).filter(Boolean); cur.push(v);
+          ta.value = cur.join('\n'); urlIn.value = ''; redraw();
+        };
         root.querySelector('#f-form').onsubmit = e => {
           e.preventDefault();
           const d = ELV.form({ q: [ELV.R.req], a: [ELV.R.req] }, e.target);
@@ -3530,6 +3828,20 @@ ELV.runTests = function () {
 };
 
 document.addEventListener('DOMContentLoaded', ELV.boot);
+document.addEventListener('DOMContentLoaded', () => {
+  ELV.Media.boot();
+  ELV.imgReveal();
+  window.addEventListener('hashchange', () => {
+    const v = document.getElementById('view');
+    if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.classList.remove('page-enter'); void v.offsetWidth; v.classList.add('page-enter');
+    }
+    ELV.imgReveal();
+  });
+  const cnt = document.getElementById('cart-count');
+  if (cnt) new MutationObserver(() => { cnt.classList.remove('bump'); void cnt.offsetWidth; cnt.classList.add('bump'); }).observe(cnt, { childList: true, characterData: true, subtree: true });
+});
+
 if (document.readyState !== 'loading') ELV.boot();
 </script>
 </body>
