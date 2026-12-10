@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /#/admin
+
+# Sitemap: this is a hash-routed single-page application.
+# In production deployment (server-routed build) list canonical URLs here:
+Sitemap: /sitemap.xml
