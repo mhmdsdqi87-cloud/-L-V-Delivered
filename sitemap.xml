@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ÉLÉVÉ sitemap. The demonstration build is a hash-routed SPA (single crawlable
+     document). The production deployment is server-routed — replace the comment
+     below with one <url> entry per public route (/shop, /men, /women, /new,
+     /best, /collections, /product/{slug}, /about, /contact, /faq, /size-guide,
+     /shipping, /returns, /privacy, /terms). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>./</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
