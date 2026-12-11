@@ -1,5 +1,3 @@
-
-
 # ÉLÉVÉ — Premium Luxury Fashion E-Commerce Platform
 
 **The Art of Modern Dressing** · Designed & Developed by TEKA
@@ -13,7 +11,7 @@
 ```
 eleve/
 ├── index.html            ← the complete application (single self-contained file)
-├── assets/img/           ← 23 art-directed editorial photographs (AI-generated, rights-clean)
+├── assets/img/           ← 26 art-directed editorial photographs (AI-generated, rights-clean)
 ├── robots.txt / sitemap.xml
 ├── docs/
 │   ├── architecture.md   ← system design & data flow
@@ -24,7 +22,8 @@ eleve/
 │   └── DEVELOPMENT_LOG.md← phase-by-phase build log with test results
 └── tests/
     ├── e2e.js            ← 43-check end-to-end suite (headless Chromium)
-    └── qa-shots.sh       ← visual screenshot suite
+    ├── qa-shots.sh       ← visual screenshot suite
+    └── qa/               ← captured QA screenshots (Maison Navy release)
 ```
 
 ## 2. Quick start
