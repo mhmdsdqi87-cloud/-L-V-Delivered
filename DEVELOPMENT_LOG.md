@@ -1,3 +1,4 @@
+
 # ÉLÉVÉ — Development Log
 
 Maintained per the project's execution rules (phase summaries, files, test results, remaining work). All timestamps 2026-12-10.
@@ -60,3 +61,21 @@ sha256 RFC vector · HMAC RFC vector · XSS escaping · sale-price & variant-ove
 - Real payment provider credentials and webhook endpoint wiring (interface ready, test mode clearly labelled).
 - Email delivery (verification/reset mails) — reset codes are displayed in-app for the demo, documented.
 - Optional roadmap: React/Vite rebuild of the presentation layer against the same API contract; per-locale product content columns (schema specified).
+
+
+## Phase 7 — Maison Navy art direction + RTL drawer/menu bug fix (2026-12-11)
+
+**Bug 12 — Cart drawer & mobile menu invisible in RTL (critical):** the closed-state selector `html[dir="rtl"] .drawer .panel` (specificity 0,3,1) outranked the open-state `.drawer.open .panel` (0,3,0), so in Persian the cart drawer and the mobile nav panel stayed translated off-screen — tapping the bag icon dimmed the page but showed no drawer. Fixed by raising the open-state specificity (`html[dir="rtl"] .drawer.open .panel{transform:none}` and the same for `.mobile-nav.open .panel`). Re-verified in FA: drawer opens with line items, totals, coupon row; mobile nav opens from the inline-start edge.
+
+**Bug 13 — Routes with `title:false` never scrolled to top** on in-app navigation; the scroll call was nested inside the page-head branch. Moved to route-level guard (`!route.opts.noScroll`).
+
+**Art direction:** full visual transformation to a matte-navy equestrian identity (palette: midnight `#0A0F1C` → slate, pearl `#F2F0EA`, champagne `#C5A566`), original rights-clean artwork only:
+- Cinematic preloader: navy screen, self-drawing original equestrian crest (shield + horseshoe + laurel, stroke-dashoffset), letter-staggered wordmark, champagne progress line, ~1.9s release with hard cap, failsafe auto-hide at 4.4s, `prefers-reduced-motion` + same-session skip.
+- Homepage: full-bleed navy hero with generated equestrian campaign photograph, double champagne frame, rotating couture seal (circular textPath), giant É watermark, entrance choreography after preloader exit, scroll parallax (desktop, reduced-motion safe); original polo editorial band; navy marquee; midnight brand statement; navy news panel.
+- New original SVG glyphs (crest, horseshoe, crossed polo mallets, laurel, star4) in the sprite; crest in footer/hero.
+- Site-wide reskin: navy glass header (transparent-over-hero with −76px overlap), navy page-heads, champagne kickers/rule diamonds, gold CTA variant, admin sidebar navy with champagne active state, navy toasts/modals, product hover frames.
+- Typography evaluation: Estedad/Dana not available via reliable OFL CDN (404 on jsdelivr/unpkg); kept Vazirmatn (FA) + Cormorant Garamond/Jost (Latin) — documented decision.
+- Hero/statement/newsletter copy now locale-aware (`ELV.sf`): i18n keys by default, admin homepage editor overrides when saved (sets `custom:true`).
+- Generated editorial images (AI, rights-clean): hero-equestrian, editorial-polo, stable-portrait, equestrian-detail (latter two available as house stock in admin image picker).
+
+**Tests:** JS syntax check OK; embedded suite 25/25; e2e suite **43/43 PASS** (incl. fresh boot, PDP, coupon, 4-step checkout, HMAC gateway success + decline, tracking, registration, wishlist, admin flows, FA RTL, no horizontal overflow 360→1440). Cart drawer + mobile nav re-verified visually in FA at 390px and desktop.
