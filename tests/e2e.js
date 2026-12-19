@@ -25,11 +25,30 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   check('homepage hero renders', js("!!document.querySelector('.hero-media img')") === 'true');
   check('homepage product grids render', parseInt(js("document.querySelectorAll('.product-card').length")) >= 10);
   check('cart badge hidden when empty', js("document.getElementById('cart-count').hidden") === 'true');
+  check('cinema: hero WebGL canvas mounted', js("!!document.getElementById('hero-webgl')") === 'true');
+  check('cinema: chapter rail mounted on home', js("!!document.getElementById('chapter-rail')") === 'true');
+  check('life: weather canvas + night veil + Tehran clock', js("!!document.getElementById('wx-canvas') && !!document.getElementById('night-veil') && document.getElementById('tehran-clock').textContent.length > 4") === 'true');
+  jsRun("ELV.Cinema.life.night = true; ELV.Cinema.applyLife(); void 0");
+  check('life: forced night engages veil', js("document.body.classList.contains('is-night')") === 'true');
+  jsRun("ELV.Cinema.lampToggle(document.getElementById('lamp-btn')); void 0");
+  check('life: reading lamp lights the house', js("document.body.classList.contains('lamp-on')") === 'true');
+  jsRun("ELV.Cinema.life.night = false; ELV.Cinema.life.lamp = false; ELV.Cinema.applyLife(); void 0");
+  jsRun("ELV.Cinema.sound().set(true); void 0");
+  await sleep(900);
+  check('score: Persian vocalise asset decoded + looping', js("!!ELV.Cinema.sound().voiceBuf") === 'true');
+  jsRun("ELV.Cinema.sound().set(false); void 0");
+  check('fashion show: mannequins on the runway', js("document.querySelectorAll('.mannequin').length >= 3") === 'true');
+  check('billboard: announcement slides render', js("document.querySelectorAll('.bb-slide').length >= 2") === 'true');
+  jsRun("var f=document.getElementById('bb-form'); f.name.value='QA مهمان'; f.msg.value='بیلبورد خانه فوق‌العاده است'; f.dispatchEvent(new Event('submit',{cancelable:true}))");
+  await sleep(400);
+  check('billboard: visitor comment lights up', js("(ELV.DB.data.settings.board.comments||[]).length >= 2") === 'true');
+  check('editorial wall: real fashion photos mounted', js("document.querySelectorAll('.editorial-wall img').length >= 6") === 'true');
 
   /* ---------- product discovery ---------- */
   ab('open "' + BASE + '#/product/ivory-silk-slip-dress"');
   await sleep(800);
-  check('PDP renders with gallery + sale price', js("!!document.querySelector('.pdp-gallery') && document.body.textContent.includes('890')") === 'true');
+  check('PDP renders with gallery + sale price', js("!!document.querySelector('.pdp-gallery') && /890|۸۹۰/.test(document.body.textContent)") === 'true');
+  check('prices displayed in Toman', js("/تومان|Toman/.test(document.body.textContent)") === 'true');
   check('original price struck through', js("!!document.querySelector('.pdp-price .old')") === 'true');
   check('out-of-stock size disabled (XS champagne)', js("document.querySelectorAll('#size-row .size-btn')[0].disabled") === 'true');
   jsRun("Array.from(document.querySelectorAll('#size-row .size-btn')).find(b=>!b.disabled).click()");
@@ -47,8 +66,8 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   jsRun("const f=document.querySelector('.coupon-row'); f.code.value='WELCOME10'; ELV.Pages.cartCoupon('WELCOME10')");
   await sleep(500);
   check('coupon WELCOME10 applies', js("Array.from(document.querySelectorAll('.totals-row')).some(r=>r.textContent.includes('WELCOME10'))") === 'true');
-  check('discount row present', js("Array.from(document.querySelectorAll('.totals-row')).some(r=>r.textContent.toLowerCase().includes('discount'))") === 'true');
-  check('tax computed server-side (8%)', js("Array.from(document.querySelectorAll('.totals-row')).some(r=>r.textContent.includes('Tax'))") === 'true');
+  check('discount row present', js("Array.from(document.querySelectorAll('.totals-row')).some(r=>/discount|تخفیف/i.test(r.textContent))") === 'true');
+  check('tax computed server-side (8%)', js("Array.from(document.querySelectorAll('.totals-row')).some(r=>/tax|مالیات/i.test(r.textContent))") === 'true');
 
   /* ---------- checkout → test gateway → paid order ---------- */
   ab('open "' + BASE + '#/checkout"');
@@ -61,12 +80,12 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   check('review step shows place-order CTA', js("!!document.getElementById('place-btn')") === 'true');
   jsRun("document.getElementById('place-btn').click()");
   await sleep(900);
-  check('gateway page reached (test mode banner)', js("document.body.textContent.includes('TEST MODE')") === 'true');
+  check('gateway page reached (test mode banner)', js("/TEST MODE|حالت آزمایشی/.test(document.body.textContent)") === 'true');
   jsRun("const f=document.getElementById('gw-form'); f.querySelector('[name=card]').value='4242 4242 4242 4242'; f.querySelector('[name=holder]').value='QA Tester'; f.querySelector('[name=exp]').value='12/29'; f.querySelector('[name=cvc]').value='123'; f.dispatchEvent(new Event('submit',{cancelable:true}))");
   await sleep(1800);
   const onOrder = js("location.hash.startsWith('#/order/ELV-')");
   check('payment callback verified → confirmation page', onOrder === 'true', js("location.hash"));
-  check('order marked PAID after HMAC-verified callback', js("document.body.textContent.includes('Paid')") === 'true');
+  check('order marked PAID after HMAC-verified callback', js("/Paid|پرداخت/.test(document.body.textContent)") === 'true');
   const orderNo = js("location.hash.replace('#/order/','')");
   console.log('   order number: ' + orderNo);
 
@@ -78,7 +97,7 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   await sleep(800);
   jsRun("const f=document.getElementById('gw-form'); f.querySelector('[name=card]').value='4000 0000 0000 9995'; f.querySelector('[name=holder]').value='QA Tester'; f.querySelector('[name=exp]').value='12/29'; f.querySelector('[name=cvc]').value='123'; f.dispatchEvent(new Event('submit',{cancelable:true}))");
   await sleep(1600);
-  check('declined card → payment failed state shown', js("document.body.textContent.includes('declined') || document.body.textContent.includes('failed')") === 'true');
+  check('declined card → payment failed state shown', js("/declined|failed|رد شد|ناموفق/.test(document.body.textContent)") === 'true');
   check('order stays awaiting payment after decline', js("ELV.DB.data.orders.some(o=>o.status==='awaiting_payment' && o.paymentStatus==='failed')") === 'true');
 
   /* ---------- tracking ---------- */
@@ -128,13 +147,10 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   check('order status updated to Processing via admin', js("ELV.Orders.byNumber('" + orderNo + "').status") === 'processing');
 
   /* ---------- embedded engineering suite ---------- */
-  const diagRaw = js("JSON.stringify(ELV.runTests().cases.map(c=>[c[0],c[1],c[2]||''])) + '~' + ELV.runTests().passed + '/' + (ELV.runTests().passed + ELV.runTests().failed)");
+  const diagRaw = js("(function(){var r=ELV.runTests(); return r.cases.filter(c=>!c[1]).map(c=>c[0]+' :: '+(c[2]||'')).join(' | ') + '~' + r.passed + '/' + (r.passed + r.failed);})()");
   const m = /~(\d+)\/(\d+)$/.exec(diagRaw);
   check('embedded engineering suite passes', !!m && m[1] === m[2], diagRaw.slice(-40));
-  if (m && m[1] !== m[2]) {
-    const casesPart = diagRaw.slice(0, diagRaw.lastIndexOf('~'));
-    try { JSON.parse(casesPart).filter(c => !c[1]).forEach(c => console.log('   FAIL: ' + c[0] + ' — ' + c[2])); } catch {}
-  }
+  if (m && m[1] !== m[2]) console.log('   FAILING: ' + diagRaw.slice(0, diagRaw.lastIndexOf('~')));
 
   /* ---------- search + i18n ---------- */
   ab('open "' + BASE + '#/search?q=silk"');

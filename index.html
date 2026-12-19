@@ -663,7 +663,7 @@ html[dir="rtl"] .toggle input:checked+.track::after{transform:translateX(-18px)}
 }
 @media (max-width:640px){
   .icon-btn{width:36px;height:36px}
-  .icon-btn--sound{display:none}
+  .icon-btn--sound,.icon-btn--lamp{display:none}
   .header-actions{gap:0}
   .brand{font-size:1.3rem;letter-spacing:.28em;padding-inline-end:.28em}
   .header-inner{height:62px;gap:var(--sp-2)}
@@ -755,6 +755,155 @@ body.cur-on input,body.cur-on textarea,body.cur-on select{cursor:auto}
   #hero-webgl{opacity:.85;transition:none}
 }
 
+/* ---- preloader: curtain reveal, mirrored wordmark, glow, gold line ---- */
+.pl-curtain{position:absolute;top:0;bottom:0;width:50.25%;z-index:1;background:linear-gradient(180deg,#0D1526,#0A0F1C)}
+.pl-curtain--l{left:0;box-shadow:inset -1px 0 0 rgba(197,165,102,.4)}
+.pl-curtain--r{right:0;box-shadow:inset 1px 0 0 rgba(197,165,102,.4)}
+#preloader #pl-canvas{z-index:2}
+#preloader .pl-inner{z-index:3}
+#preloader.done .pl-curtain--l{transform:translateX(-101%);transition:transform 1.05s cubic-bezier(.76,0,.24,1) .16s}
+#preloader.done .pl-curtain--r{transform:translateX(101%);transition:transform 1.05s cubic-bezier(.76,0,.24,1) .16s}
+#preloader .pl-inner{transition:opacity .5s ease,transform .5s ease,filter .5s ease}
+#preloader.done .pl-inner{opacity:0;transform:scale(.94);filter:blur(6px)}
+.pl-emblem{position:relative}
+.pl-emblem::before{content:"";position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(circle,rgba(197,165,102,.22),transparent 62%);opacity:0;animation:pl-glow 2.6s ease-in-out .9s infinite alternate}
+@keyframes pl-glow{from{opacity:0;transform:scale(.85)}to{opacity:.9;transform:scale(1.07)}}
+.pl-word--mirror{transform:scaleY(-1);margin-top:.45rem;opacity:0;filter:blur(1px);animation:pl-mirror-in 1.3s 1.55s forwards;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 74%);mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 74%)}
+@keyframes pl-mirror-in{to{opacity:.18}}
+.pl-line{width:150px;height:1px;margin:var(--sp-3) auto 0;background:rgba(197,165,102,.22);overflow:hidden}
+.pl-line i{display:block;height:100%;background:linear-gradient(90deg,transparent,#E0CDA2,transparent);transform:translateX(-100%);animation:pl-line-run 2s 1.9s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes pl-line-run{to{transform:translateX(100%)}}
+
+/* ---- luxury houses marquee ---- */
+.brands-band{padding:var(--sp-5) 0 var(--sp-4);background:var(--navy-800);border-block:1px solid rgba(197,165,102,.14);overflow:hidden}
+.brands-kicker{text-align:center;font-family:'Estedad','Vazirmatn',sans-serif;font-size:.78rem;font-weight:300;letter-spacing:.4em;color:var(--silver);opacity:.8;margin-bottom:var(--sp-3)}
+.brands-track{display:flex;width:max-content;animation:brands-move 52s linear infinite}
+.brands-track span{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(1.25rem,2.4vw,1.9rem);letter-spacing:.24em;color:rgba(224,205,162,.5);white-space:nowrap}
+.brands-band:hover .brands-track{animation-play-state:paused}
+@keyframes brands-move{to{transform:translateX(-50%)}}
+[dir="rtl"] .brands-track{animation-name:brands-move-rtl}
+@keyframes brands-move-rtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* ---- 3D tilt cards + gold flight ---- */
+.product-card,.collection-card,.lookbook-grid figure{position:relative}
+.tilt-on{transition:transform .09s linear;z-index:2;will-change:transform}
+.product-card::after,.collection-card::after,.lookbook-grid figure::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(224,205,162,.16),transparent 62%)}
+.tilt-on::after{opacity:1}
+.cart-fly{position:fixed;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#E9DCC0,#C5A566 70%);box-shadow:0 0 14px rgba(197,165,102,.95);z-index:9998;pointer-events:none}
+
+/* ---- TEHRAN LIFE — night veil, reading lamp, weather, clock ---- */
+#night-veil{position:fixed;inset:0;z-index:110;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background:rgba(4,7,15,.76)}
+body.is-night #night-veil{opacity:1}
+body.is-night.lamp-on #night-veil{background:radial-gradient(560px circle at var(--lx,50vw) var(--ly,38vh),rgba(240,222,178,.14) 0%,rgba(4,7,15,.34) 48%,rgba(4,7,15,.93) 84%),rgba(4,7,15,.5)}
+body:not(.is-night) #night-veil{display:none}
+#wx-canvas{position:fixed;inset:0;z-index:112;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+body.wx-on #wx-canvas{opacity:1}
+.tehran-clock{position:fixed;bottom:14px;inset-inline-start:14px;z-index:108;font-family:'Estedad','Vazirmatn',sans-serif;font-size:.72rem;letter-spacing:.14em;color:var(--silver);background:rgba(10,15,28,.74);border:1px solid rgba(197,165,102,.28);padding:.42rem .85rem;border-radius:99px;backdrop-filter:blur(6px);opacity:.88;pointer-events:none;transition:color .8s,border-color .8s,box-shadow .8s}
+body.is-night .tehran-clock{color:#e6d0a0;border-color:rgba(224,205,162,.5);box-shadow:0 0 18px rgba(197,165,102,.28)}
+.icon-btn--lamp.is-on{color:var(--champagne);filter:drop-shadow(0 0 8px rgba(197,165,102,.8))}
+
+/* ---- fashion show — animated catwalk ---- */
+.fash-show{padding-top:0;background:var(--ivory)}
+.fs-stage{position:relative;height:min(46vw,420px);min-height:280px;background:radial-gradient(130% 95% at 50% 0%,#111b31 0%,#0A0F1C 72%);overflow:hidden;border-block:1px solid rgba(197,165,102,.16)}
+.fs-beam{position:absolute;top:0;left:50%;width:190px;height:100%;transform-origin:top center;background:linear-gradient(180deg,rgba(224,205,162,.17),transparent 80%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:beam-sway 9s ease-in-out infinite alternate;pointer-events:none}
+.fs-beam.b2{animation-delay:-4.5s;left:44%}
+@keyframes beam-sway{from{transform:translateX(-150%) rotate(-13deg)}to{transform:translateX(50%) rotate(13deg)}}
+.fs-runner{position:absolute;inset:0 0 30px}
+.fs-floor{position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(180deg,rgba(197,165,102,.12),transparent 90%),repeating-linear-gradient(90deg,rgba(197,165,102,.09) 0 1px,transparent 1px 46px)}
+.fs-flash{position:absolute;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(255,251,235,.85),transparent 62%);opacity:0;pointer-events:none}
+.fs-flash.f1{top:16%;inset-inline-start:12%;animation:flash-pop 7s infinite 1.2s}
+.fs-flash.f2{top:34%;inset-inline-end:16%;animation:flash-pop 7s infinite 3.3s}
+.fs-flash.f3{top:12%;inset-inline-end:38%;animation:flash-pop 7s infinite 5.1s}
+@keyframes flash-pop{0%,86%{opacity:0}88%{opacity:.85}90%{opacity:0}93%{opacity:.5}95%,100%{opacity:0}}
+.mannequin{position:absolute;bottom:34px;width:74px;cursor:pointer;opacity:0;animation:mq-walk 26s linear infinite;will-change:transform,opacity}
+.mannequin svg{width:100%;height:auto;transition:filter .35s}
+.mannequin:hover svg,.mannequin:focus-visible svg{filter:drop-shadow(0 0 14px rgba(197,165,102,.85))}
+.mq0{animation-delay:0s}
+.mq1{animation-delay:-13s;width:68px}
+.mq2{animation-delay:-6.5s;width:80px}
+.mq3{animation-delay:-19.5s;width:70px}
+@keyframes mq-walk{
+  0%{transform:translateX(-6%);opacity:0}
+  5%{opacity:1;transform:translateX(6%)}
+  45%{transform:translateX(92%);opacity:1}
+  50%{transform:translateX(92%) scaleX(-1)}
+  55%{transform:translateX(92%) scaleX(-1);opacity:1}
+  95%{transform:translateX(-6%) scaleX(-1);opacity:1}
+  100%{transform:translateX(-6%) scaleX(-1);opacity:0}
+}
+.mannequin .leg-a{transform-origin:29px 74px;animation:mq-legA 1.15s ease-in-out infinite alternate}
+.mannequin .leg-b{transform-origin:31px 74px;animation:mq-legB 1.15s ease-in-out infinite alternate}
+@keyframes mq-legA{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes mq-legB{from{transform:rotate(8deg)}to{transform:rotate(-10deg)}}
+.mq-shadow{position:absolute;left:12%;right:12%;bottom:-9px;height:7px;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(3px)}
+.fs-copy{text-align:center;padding:var(--sp-6) 0}
+.fs-copy h2{font-size:var(--fs-h2)}
+
+/* ---- house billboard ---- */
+.billboard-wrap{padding:var(--sp-7) 0 var(--sp-6);background:linear-gradient(180deg,var(--ivory),var(--paper))}
+.bb-head{text-align:center}
+.bb-head h2{font-size:var(--fs-h2)}
+.billboard{position:relative;max-width:920px;margin:var(--sp-5) auto 0;perspective:1300px}
+.bb-frame{position:relative;background:#0B1220;border:10px solid #1a2234;border-radius:14px;box-shadow:0 34px 80px rgba(10,14,26,.35),inset 0 0 0 1px rgba(197,165,102,.28);transform:rotateX(2.5deg);overflow:hidden;min-height:360px}
+.bb-frame::before,.bb-frame::after{content:"";position:absolute;inset:8px;border-radius:8px;pointer-events:none;background-image:radial-gradient(3px 3px at 12px 12px,rgba(230,208,160,.9) 45%,transparent 55%);background-size:34px 34px}
+.bb-frame::before{animation:bulbs-a 1.1s steps(1) infinite}
+.bb-frame::after{background-position:17px 17px;animation:bulbs-b 1.1s steps(1) infinite}
+@keyframes bulbs-a{0%,49%{opacity:.9}50%,100%{opacity:.3}}
+@keyframes bulbs-b{0%,49%{opacity:.3}50%,100%{opacity:.9}}
+.bb-logo{position:absolute;inset:0;display:grid;place-items:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:min(360px,64vw);line-height:1;color:rgba(224,205,162,.07);text-shadow:0 3px 6px rgba(0,0,0,.45);user-select:none;pointer-events:none}
+.bb-slides{position:absolute;inset:64px 44px 108px}
+.bb-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.65rem;opacity:0;transform:translateY(16px) scale(.985);transition:opacity .8s ease,transform .8s ease;color:var(--pearl);pointer-events:none}
+.bb-slide.active{opacity:1;transform:none;pointer-events:auto}
+.bb-tag{font-size:.72rem;letter-spacing:.42em;color:var(--champagne);text-transform:uppercase}
+.bb-slide h3{font-size:clamp(1.35rem,3vw,2.05rem);font-weight:600;margin:0}
+.bb-slide p{max-width:62ch;color:rgba(246,241,231,.82);line-height:1.95;margin:0}
+.bb-meta{font-size:.8rem;color:var(--silver);letter-spacing:.22em}
+.bb-dots{position:absolute;bottom:74px;left:0;right:0;display:flex;gap:.55rem;justify-content:center;z-index:2}
+.bb-dots i{width:7px;height:7px;border-radius:50%;background:rgba(224,205,162,.32);transition:all .3s}
+.bb-dots i.on{background:var(--champagne);box-shadow:0 0 8px rgba(197,165,102,.9)}
+.bb-spot{position:absolute;top:-50px;width:150px;height:135%;background:linear-gradient(180deg,rgba(224,205,162,.15),transparent 72%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);animation:spot-sway 7.5s ease-in-out infinite alternate;z-index:1;pointer-events:none}
+.bb-spot--l{inset-inline-start:5%}
+.bb-spot--r{inset-inline-end:5%;animation-delay:-3.7s}
+@keyframes spot-sway{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
+.bb-marquee{position:absolute;bottom:0;left:0;right:0;border-top:1px solid rgba(197,165,102,.22);background:rgba(7,11,20,.88);overflow:hidden;padding:.6rem 0}
+.bb-track{display:flex;width:max-content;animation:brands-move 36s linear infinite}
+.bb-track span{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.05rem;letter-spacing:.3em;color:rgba(224,205,162,.62);white-space:nowrap}
+[dir="rtl"] .bb-track{animation-name:brands-move-rtl}
+.flash-on .bb-frame{animation:bb-flash 1s ease}
+@keyframes bb-flash{0%,100%{filter:brightness(1)}22%{filter:brightness(1.8)}44%{filter:brightness(1.15)}64%{filter:brightness(1.5)}82%{filter:brightness(1.05)}}
+.bb-legs{position:relative;height:118px;max-width:780px;margin:0 auto}
+.bb-legs::before,.bb-legs::after{content:"";position:absolute;top:0;bottom:32%;width:26px;background:linear-gradient(180deg,#1a2234,#0d1424);border:1px solid rgba(197,165,102,.22);border-radius:0 0 4px 4px}
+.bb-legs::before{inset-inline-start:17%}
+.bb-legs::after{inset-inline-end:17%}
+.bb-base{height:14px;max-width:840px;margin:0 auto;background:linear-gradient(180deg,#1a2234,#0b1220);border-radius:3px;box-shadow:0 20px 44px rgba(8,12,24,.42)}
+.bb-form{max-width:920px;margin:var(--sp-4) auto 0}
+.bb-form .kicker{margin-bottom:.7rem}
+
+/* ---- editorial wall ---- */
+.editorial-wall{columns:4 220px;column-gap:var(--sp-3);margin-top:var(--sp-4)}
+.editorial-wall figure{break-inside:avoid;margin:0 0 var(--sp-3);position:relative;overflow:hidden;border:var(--hairline);background:var(--navy-800)}
+.editorial-wall img{width:100%;height:auto;display:block;filter:grayscale(.5) contrast(1.05);transition:filter .6s ease,transform .6s ease}
+.editorial-wall figure:hover img{filter:grayscale(0);transform:scale(1.03)}
+.editorial-wall figcaption{position:absolute;inset-inline:0;bottom:0;padding:.85rem 1rem;background:linear-gradient(transparent,rgba(7,11,20,.88));color:var(--pearl);font-family:var(--font-display);font-size:.92rem;transform:translateY(100%);transition:transform .45s ease}
+.editorial-wall figure:hover figcaption{transform:none}
+.editorial-wall figcaption span{display:block;font-size:.66rem;letter-spacing:.26em;color:var(--champagne);margin-top:.3rem;text-transform:uppercase}
+
+@media (max-width:640px){
+  .bb-slides{inset:56px 26px 104px}
+  .bb-frame{min-height:320px}
+  .bb-logo{font-size:72vw}
+}
+@media (prefers-reduced-motion:reduce){
+  .mannequin{opacity:.85;animation:none;position:static;margin:0 12px;display:inline-block}
+  .fs-runner{display:flex;align-items:flex-end;justify-content:center}
+  .mannequin .leg-a,.mannequin .leg-b{animation:none}
+  .fs-beam,.fs-flash,.bb-spot{animation:none;opacity:.5}
+  .bb-frame::before,.bb-frame::after{animation:none;opacity:.5}
+  .bb-track,.brands-track{animation:none;transform:none}
+  #night-veil,#wx-canvas{transition:none}
+  .bb-slide{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -780,13 +929,17 @@ body.cur-on input,body.cur-on textarea,body.cur-on select{cursor:auto}
       </g>
     </svg></div>
     <div class="pl-word" role="text" aria-label="ÉLÉVÉ"><span style="--pd:.9s">É</span><span style="--pd:1s">L</span><span style="--pd:1.1s">É</span><span style="--pd:1.2s">V</span><span style="--pd:1.3s">É</span></div>
+    <div class="pl-word pl-word--mirror" aria-hidden="true"><span style="--pd:1.15s">É</span><span style="--pd:1.25s">L</span><span style="--pd:1.35s">É</span><span style="--pd:1.45s">V</span><span style="--pd:1.55s">É</span></div>
     <div class="pl-sub">Maison de Couture · Est. 2026</div>
     <div class="pl-tag">هنرِ پوشیدنِ مدرن</div>
     <div class="pl-bless">خانه‌ای برای ظرافت</div>
+    <div class="pl-line"><i></i></div>
     <div class="pl-bar"><i></i></div>
   </div>
+  <div class="pl-curtain pl-curtain--l"></div>
+  <div class="pl-curtain pl-curtain--r"></div>
 </div>
-<a class="skip-link" href="#view" data-i18n-skip>Skip to content</a>
+<a class="skip-link" href="#view" data-i18n-skip>پرش به محتوا</a>
 <div id="announcement" hidden></div>
 <header id="site-header"></header>
 <div id="mobile-nav-root"></div>
@@ -795,7 +948,10 @@ body.cur-on input,body.cur-on textarea,body.cur-on select{cursor:auto}
 <div id="cart-drawer-root"></div>
 <div id="modal-root" class="modal-root" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
 <div id="toast-root" class="toast-root" aria-live="polite"></div>
-<noscript><div style="padding:3rem;text-align:center;font-family:serif">ÉLÉVÉ requires JavaScript for the boutique experience. Please enable JavaScript.</div></noscript>
+<div id="night-veil" aria-hidden="true"></div>
+<canvas id="wx-canvas" aria-hidden="true"></canvas>
+<div id="tehran-clock" class="tehran-clock" aria-hidden="true"></div>
+<noscript><div style="padding:3rem;text-align:center;font-family:serif">ÉLÉVÉ برای تجربهٔ بوتیک به جاوااسکریپت نیاز دارد. لطفاً آن را فعال کنید.</div></noscript>
 <script>
 
 'use strict';
@@ -895,7 +1051,13 @@ ELV.I18N = {
     'cin.explore':'EXPLORE','cin.view':'VIEW',
     'cin.soundOn':'Ambient sound on — mute any time from the header.','cin.soundOff':'Ambient sound muted.',
     'cin.soundStateOn':'Sound: On','cin.soundStateOff':'Sound: Off',
+    'unit.money':'Toman','home.brands.kicker':'In the company of the great houses',
+    'pdp.shipNote':'Complimentary signature delivery over {m} · 30-day returns',
     'ann.close':'Dismiss announcement',
+    'nav.lamp':'Reading lamp','life.day':'Day','life.night':'Night','life.nightHint':'The House has gone dark for the night — light the reading lamp to keep browsing.','life.wx.clear':'Clear','life.wx.rain':'Rain','life.wx.snow':'Snow','life.clock':'Tehran · {t} · {p} · {w}',
+    'fs.kicker':'The Live Catwalk','fs.title':'Fashion Show of the House','fs.sub':'Every hour, the House mannequins walk the runway — animated couture, always alive. Tap a silhouette to visit its collection.','fs.cta':'View the collections',
+    'bb.kicker':'The House Billboard','bb.title':'Neon of Tehran, voice of the House','bb.admin':'Announcements of the House','bb.people':'Voices of the people','bb.write':'Write on the billboard','bb.name':'Your name','bb.msg':'Your words (max 80 characters)','bb.send':'Light it up','bb.ok':'Your words are now lit on the House billboard.','bb.soon':'The billboard rotates House announcements and visitor voices.',
+    'wall.kicker':'Editorial','wall.title':'The Editorial Wall','wall.sub':'Frames from the great houses of fashion — the inspiration of the season.',
     'hero.kicker':'Autumn — Winter Collection','hero.title1':'The Art of','hero.title2':'Modern Dressing','hero.sub':'Contemporary silhouettes, honest materials and precise tailoring — designed for a wardrobe that outlives the season.','hero.cta1':'Explore Collection','hero.cta2':'Discover the Brand',
     'home.featured.kicker':'Featured Collections','home.featured.title':'Curated by the House','home.featured.cta':'Explore','home.featured.all':'View all collections',
     'home.new.kicker':'Just Landed','home.new.title':'New Arrivals','home.new.cta':'View all new arrivals',
@@ -936,7 +1098,13 @@ ELV.I18N = {
     'cin.explore':'کاوش','cin.view':'دیدن',
     'cin.soundOn':'صدای محیطی فعال شد — هر زمان از هدر قابل قطع است.','cin.soundOff':'صدای محیطی قطع شد.',
     'cin.soundStateOn':'صدا: روشن','cin.soundStateOff':'صدا: خاموش',
+    'unit.money':'تومان','home.brands.kicker':'در هم‌نشینی با خانه‌های بزرگِ مد',
+    'pdp.shipNote':'ارسال امضادار رایگان برای سفارش‌های بالای {m} · بازگشتِ ۳۰ روزه',
     'ann.close':'بستن اعلان',
+    'nav.lamp':'چراغ مطالعه','life.day':'روز','life.night':'شب','life.nightHint':'خانه برای شب خاموش شده — چراغ مطالعه را روشن کنید تا قدم بزنید.','life.wx.clear':'صاف','life.wx.rain':'بارانی','life.wx.snow':'برفی','life.clock':'تهران · {t} · {p} · {w}',
+    'fs.kicker':'کت‌واکِ زنده','fs.title':'فشن‌شوی خانه','fs.sub':'هر ساعت، مانکن‌های خانه در رانوی ویترین کت‌واک می‌روند — انیمیشنی، کوتور، همیشه زنده. روی هر سیلوئت بزنید تا کالکشنش را ببینید.','fs.cta':'دیدن کالکشن‌ها',
+    'bb.kicker':'بیلبورد خانه','bb.title':'نئونِ تهران، صدای خانه','bb.admin':'اعلان‌های خانه','bb.people':'صدای مردم','bb.write':'بر روی بیلبورد بنگارید','bb.name':'نام شما','bb.msg':'حرفِ شما (حداکثر ۸۰ نویسه)','bb.send':'بر افروز','bb.ok':'حرفِ شما بر بیلبورد خانه افروخته شد.','bb.soon':'بیلبورد، اعلان‌های خانه و صدای مردم را می‌چرخاند.',
+    'wall.kicker':'ادیتوریال','wall.title':'دیوار ادیتوریال','wall.sub':'قاب‌هایی از خانه‌های بزرگ مد — الهامِ فصل.',
     'hero.kicker':'کالکشن پاییز — زمستان','hero.title1':'هنر','hero.title2':'پوشیدنِ مدرن','hero.sub':'سیلوئت‌های معاصر، متریال صادقانه و دوختِ دقیق — طراحی‌شده برای گاردروبی که از فصل فراتر می‌رود.','hero.cta1':'مشاهده کالکشن','hero.cta2':'آشنایی با برند',
     'home.featured.kicker':'کالکشن‌های منتخب','home.featured.title':'انتخاب خانه','home.featured.cta':'مشاهده','home.featured.all':'همه کالکشن‌ها',
     'home.new.kicker':'تازه رسیده','home.new.title':'تازه‌ترین‌ها','home.new.cta':'مشاهده همه تازه‌ها',
@@ -1077,7 +1245,18 @@ ELV.Router = {
 /* ================================================================
    ÉLÉVÉ — seed data (realistic demonstration boutique)
    ================================================================ */
-ELV.COLORS = { CHM:{name:'Champagne',hex:'#E8DCC8'}, IVR:{name:'Ivory',hex:'#F6F1E7'}, BLK:{name:'Black',hex:'#111111'}, CHR:{name:'Charcoal',hex:'#202124'}, PRL:{name:'Pearl Grey',hex:'#D9DDE1'}, SLV:{name:'Silver',hex:'#C9CDD2'}, ECR:{name:'Ecru',hex:'#EFE7D8'}, GRA:{name:'Graphite',hex:'#3F4247'}, STN:{name:'Stone',hex:'#C9CBCF'}, WHT:{name:'White',hex:'#FFFFFF' } };
+ELV.COLORS = { CHM:{name:'شامپاینی',hex:'#E8DCC8'}, IVR:{name:'عاجی',hex:'#F6F1E7'}, BLK:{name:'مشکی',hex:'#111111'}, CHR:{name:'ذغالی',hex:'#202124'}, PRL:{name:'مرواریدی',hex:'#D9DDE1'}, SLV:{name:'نقره‌ای',hex:'#C9CDD2'}, ECR:{name:'اکرو',hex:'#EFE7D8'}, GRA:{name:'گرافیتی',hex:'#3F4247'}, STN:{name:'سنگی',hex:'#C9CBCF'}, WHT:{name:'سفید',hex:'#FFFFFF' } };
+/* editorial wall — real fashion photography (retrieved via image search; demo mock, sources credited) */
+ELV.EDITORIAL = [
+  { img:'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6adf811c2eca.png', cap:'رانوی کوتور — لحظهٔ طلایی', src:'HELLO! Magazine' },
+  { img:'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bc75d0c0bf46.jpg', cap:'هفتهٔ مد — کوتورِ زنده', src:'ELLE' },
+  { img:'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c35e50ad0df0.jpeg', cap:'ادیتوریال ساتن شب', src:'Modern Luxury' },
+  { img:'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d08fb4da36e4.jpg', cap:'قابِ سیاه‌وسفید خانه', src:'Town & Country' },
+  { img:'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/358aa3873362.jpg', cap:'سیلوئت در نورِ صحنه', src:'ELLE' },
+  { img:'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b6f639a59389.jpeg', cap:'لحظهٔ کت‌واک', src:'Town & Country' },
+  { img:'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/79e99029b163.jpg', cap:'ادیتوریال مونوکروم', src:'Pinterest' },
+  { img:'https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9404c929bfe4.jpg', cap:'مطالعهٔ فرم و پارچه', src:'Shutterstock' }
+];
 const IMG = 'assets/img/';
 const daysAgo = n => new Date(Date.now() - n * 86400000).toISOString();
 
@@ -1085,92 +1264,98 @@ ELV.SEED = {
   settings: {
     storeName: 'ÉLÉVÉ', tagline: 'هنرِ پوشیدنِ مدرن', currency: 'IRR', localeDefault: 'fa',
     announcement: { enabled: true, text: 'ارسالِ امضادارِ خانه برای سفارش‌های ممتاز · پاییز–زمستان ۱۴۰۵' },
-    hero: { custom: false, kicker: 'Autumn — Winter Collection', title1: 'The Art of', title2: 'Modern Dressing', sub: 'Contemporary silhouettes, honest materials and precise tailoring — designed for a wardrobe that outlives the season.', cta1: 'EXPLORE COLLECTION', cta2: 'DISCOVER THE BRAND', image: IMG + 'hero-equestrian.jpg' },
-    statement: { custom: false, kicker: 'Our Philosophy', line1: 'We believe elegance is', line2: 'restraint, not excess.', body: 'ÉLÉVÉ designs garments with disciplined silhouettes and enduring materials — pieces intended to be worn for a decade, not a season. Every seam is considered; nothing is decorative without purpose.' },
-    newsletter: { custom: false, title: 'Join the House list', body: 'Receive private previews, collection releases and editorial stories. No noise — only what matters.' },
-    lookbook: { title: 'The Autumn Lookbook', items: [ { img: IMG + 'lookbook-1.jpg', title: 'Morning Tailoring', sub: 'Look 01 — Ivory & Charcoal', col: 'ivory-tailoring' }, { img: IMG + 'collection-evening.jpg', title: 'After Dark', sub: 'Look 05 — Noir Satin', col: 'noir-automne' }, { img: IMG + 'lookbook-3.jpg', title: 'Silver Details', sub: 'Look 12 — Accessories', col: 'silver-line' }, { img: IMG + 'lookbook-2.jpg', title: 'The Long Walk', sub: 'Look 07 — Stone Overcoat', col: 'the-mens-edit' } ] },
-    shipping: { freeThreshold: 500, methods: [ { id: 'std', name: 'Signature Delivery', eta: '4–6 business days', price: 18 }, { id: 'exp', name: 'Express Courier', eta: '1–2 business days', price: 38 } ] },
+    hero: { custom: false, kicker: 'کالکشن پاییز — زمستان', title1: 'هنرِ', title2: 'پوشیدنِ مدرن', sub: 'سیلوئت‌های معاصر، متریال صادقانه و خیاطیِ دقیق — برای گاردروبی که از فصل فراتر می‌ماند.', cta1: 'کاوش کالکشن', cta2: 'درباره خانه', image: IMG + 'hero-equestrian.jpg' },
+    statement: { custom: false, kicker: 'فلسفهٔ ما', line1: 'زیبایی، در', line2: 'خویشتن‌داری است.', body: 'ÉLÉVÉ با سیلوئت‌های منضبط و متریال ماندگار طراحی می‌کند — قطعه‌هایی برای یک دهه، نه یک فصل. هر درز دیده و دوزیده شده؛ هیچ تزئینی بی‌غرض نیست.' },
+    newsletter: { custom: false, title: 'عضویت در فهرست خانه', body: 'پیش‌نمایش‌های خصوصی، انتشار کالکشن‌ها و روایت‌های ادیتوریال. بدون سروصدا — فقط آنچه اهمیت دارد.' },
+    lookbook: { title: 'لوک‌بوک پاییزِ خانه', items: [ { img: IMG + 'lookbook-1.jpg', title: 'خیاطیِ صبحگاهی', sub: 'نگاه ۰۱ — عاج و ذغال', col: 'ivory-tailoring' }, { img: IMG + 'collection-evening.jpg', title: 'پس از تاریکی', sub: 'نگاه ۰۵ — ساتنِ نوآر', col: 'noir-automne' }, { img: IMG + 'lookbook-3.jpg', title: 'جزئیاتِ نقره', sub: 'نگاه ۱۲ — اکسسوری', col: 'silver-line' }, { img: IMG + 'lookbook-2.jpg', title: 'قدمِ بلند', sub: 'نگاه ۰۷ — پالتوی سنگی', col: 'the-mens-edit' } ] },
+    shipping: { freeThreshold: 500, methods: [ { id: 'std', name: 'ارسال امضادار خانه', eta: '۴ تا ۶ روز کاری', price: 18 }, { id: 'exp', name: 'پیک اکسپرس', eta: '۱ تا ۲ روز کاری', price: 38 } ] },
     taxRate: 0.08,
     lowStockThreshold: 5,
+    board: { announcements: [
+      { id:'ba1', title:'کالکشن پاییز–زمستان روی رانوی خانه', body:'کت‌واکِ زندهٔ فصل افتتاح شد؛ هر ساعت، مانکن‌های خانه در ویترین اجرا دارند.', date:'۱۹ آذر ۱۴۰۵' },
+      { id:'ba2', title:'ارسالِ مهمانِ خانه', body:'برای سفارش‌های بالای آستانه، ارسال امضادار مهمانِ ماست — در تسویه محاسبه می‌شود.', date:'۱۲ آذر ۱۴۰۵' }
+    ], comments: [
+      { id:'bc1', name:'ماهک', text:'پریلودرِ خانه انگار پردهٔ تئاتر است؛ بیلبوردِ آخر صفحه هم عالی شد!', at:'۱۹ آذر' }
+    ] },
     payment: { provider: 'demo', testMode: true, secret: 'elv_demo_signing_key_2026' },
-    seo: { titlePattern: '%s — ÉLÉVÉ', defaultDescription: 'ÉLÉVÉ — contemporary luxury fashion. Refined tailoring, knitwear and evening pieces.' },
+    seo: { titlePattern: '%s — ÉLÉVÉ', defaultDescription: 'ÉLÉVÉ — خانه کوتور معاصر؛ خیاطیِ ظریف، بافت و قطعه‌های شب، با قیمت‌گذاری تومان.' },
     social: { instagram: 'https://instagram.com/eleve.demo', facebook: 'https://facebook.com/eleve.demo', pinterest: 'https://pinterest.com/eleve.demo' },
-    contact: { email: 'clientcare@eleve.demo', phone: '+1 (212) 555-0184', address: '12 Crosby Street, SoHo, New York, NY 10012', hours: 'Mon–Fri · 9:00–18:00 GMT' },
+    contact: { email: 'clientcare@eleve.demo', phone: '+1 (212) 555-0184', address: 'تهران، الهیه، خیابان مریم، پلاک ۱۲، طبقهٔ دوم', hours: 'شنبه تا پنجشنبه · ۹:۰۰ تا ۱۸:۰۰' },
     policies: {
       shipping: { updated: daysAgo(40), body: [
-        ['Dispatch', 'Orders confirmed before 14:00 GMT are prepared the same business day. Every parcel ships with a tracked, signature-required service and is insured for its full value.'],
-        ['Complimentary shipping', 'Signature Delivery is complimentary on all orders of $500 and above. Below that threshold, shipping is a flat $18 — calculated and validated at checkout, never on the client side.'],
-        ['Express service', 'Express Courier delivers within 1–2 business days to metropolitan destinations for a flat $38. Cut-off for same-day dispatch is 14:00 GMT.'],
-        ['International destinations', 'We currently ship worldwide from our New York atelier. Import duties and taxes for destinations outside the United States are the responsibility of the recipient and are collected by the carrier on delivery.'],
-        ['Tracking', 'A tracking reference is issued the moment your parcel leaves the atelier and appears in Order Tracking and in your account within one hour.']
+        ['ارسالِ روزِ تأیید', 'سفارش‌هایی که تا ساعت ۱۴:۰۰ تأیید شوند، همان روز کاری آماده می‌شوند. هر بسته با سرویسِ رهگیری‌دار و نیازمندِ امضا و با بیمهٔ کاملِ ارزش، راهی می‌شود.'],
+        ['ارسالِ مهمانِ خانه', 'برای سفارش‌های بالای آستانهٔ ارسالِ رایگان — که در تنظیمات فروشگاه تعیین می‌شود — ارسالِ امضادار، مهمانِ خانه است. مابقی، نرخِ ثابت دارد و در تسویه محاسبه و اعتبارسنجی می‌شود؛ هرگز سمتِ کاربر.'],
+        ['سرویسِ اکسپرس', 'پیک اکسپرس در ۱ تا ۲ روز کاری به شهرهای بزرگ می‌رسد؛ با نرخِ ثابت و مهلتِ ارسالِ همان‌روز تا ۱۴:۰۰.'],
+        ['مقاصد بین‌المللی', 'از آتلیهٔ تهران به سراسر جهان ارسال می‌کنیم. عوارض و مالیاتِ گمرکیِ مقاصدِ خارجی بر عهدهٔ گیرنده است و توسط شرکتِ حمل، هنگام تحویل دریافت می‌شود.'],
+        ['رهگیری', 'همان لحظه که بسته آتلیه را ترک می‌کند، کدِ رهگیری صادر و تا یک ساعت بعد در «رهگیری سفارش» و حسابِ کاربریِ شما می‌نشیند.']
       ]},
       returns: { updated: daysAgo(40), body: [
-        ['The 30-day window', 'Unworn pieces in original condition — tags attached, packaging intact — may be returned within 30 days of delivery for a refund to the original payment method.'],
-        ['How to return', 'Request a return from your account (Order Details → Return), or write to clientcare@eleve.demo quoting your order number. We issue a prepaid label for domestic returns.'],
-        ['Final-sale pieces', 'Garments marked Final Sale at the time of purchase, and personalised or altered pieces, are not eligible for return. This is stated on the product page before checkout.'],
-        ['Refund timing', 'Refunds are inspected within 2 business days of arrival and issued within 5 business days to the original payment method. Shipping fees are refunded when the return is the result of our error.'],
-        ['Exchanges', 'For a different size, order the replacement immediately and return the original — the size you need will be reserved from live inventory.']
+        ['پنجرهٔ ۳۰ روزه', 'قطعه‌های استفاده‌نشده در وضعیتِ اولیه — با برچسب و بسته‌بندیِ سالم — تا ۳۰ روز پس از تحویل، قابل بازگشت و بازگشتِ مبلغ به همان روشِ پرداخت‌اند.'],
+        ['روشِ بازگشت', 'از حسابِ کاربری (جزئیات سفارش ← بازگشت) درخواست بدهید یا با ذکرِ شمارهٔ سفارش به clientcare@eleve.demo بنویسید. برچسبِ پیش‌پرداخت‌شده صادر می‌کنیم.'],
+        ['قطعه‌های فروشِ نهایی', 'قطعه‌های نشان‌دارِ «فروش نهایی» و قطعه‌های شخصی‌سازی‌شده یا تغییرسایز داده‌شده، بازگشت‌پذیر نیستند؛ این موضوع پیش از تسویه، در صفحهٔ محصول نوشته شده است.'],
+        ['زمانِ بازپرداخت', 'بازگشت‌ها تا ۲ روز کاری پس از رسیدن بررسی و تا ۵ روز کاری به همان روشِ پرداخت برگردانده می‌شود. هزینهٔ ارسال، در بازگشتِ ناشی از خطای ما، پرداخت می‌شود.'],
+        ['تبدیل سایز', 'برای سایزِ دیگر، همین حالا قطعهٔ جایگزین را سفارش دهید و قطعهٔ اول را برگردانید — سایزِ موردنیاز از موجودیِ زنده برایتان رزرو می‌شود.']
       ]},
       privacy: { updated: daysAgo(40), body: [
-        ['What we collect', 'Account details (name, email, hashed password), shipping addresses, order history, and — where consented — newsletter preferences. Payment card data is handled exclusively by the payment gateway; ÉLÉVÉ never stores card numbers.'],
-        ['How we use it', 'Your data is used to fulfil orders, provide client care, prevent fraud and — only with explicit consent — send the House newsletter. We do not sell or rent personal data to third parties.'],
-        ['Security', 'Passwords are stored as salted, stretched hashes — never in plain text. In the production deployment, sessions are signed, transport is TLS-only, and administrative actions are logged with the acting user.'],
-        ['Your rights', 'You may access, correct or export your personal data at any time from Account → Personal Information, or request full erasure by writing to clientcare@eleve.demo.'],
-        ['Cookies & local storage', 'This demonstration stores your bag, wishlist and session in browser local storage only. Production deployments add strictly-necessary and consent-gated analytics cookies.']
+        ['چه داده‌هایی نگه می‌داریم', 'جزئیاتِ حساب (نام، ایمیل، رمزِ هش‌شده)، نشانی‌ها، تاریخچهٔ سفارش و — در صورت رضایت — ترجیحاتِ خبرنامه. دادهٔ کارت تنها نزد درگاهِ پرداخت است؛ ÉLÉVÉ هرگز شمارهٔ کارت ذخیره نمی‌کند.'],
+        ['چگونه استفاده می‌کنیم', 'داده‌ها برای انجامِ سفارش، پشتیبانیِ مشتریان، پیشگیری از تقلب و — فقط با رضایتِ صریح — خبرنامهٔ خانه به کار می‌رود. دادهٔ شخصی را به هیچ ثالثی نمی‌فروشیم و اجاره نمی‌دهیم.'],
+        ['امنیت', 'رمزها به‌شکل هشِ نمک‌زده و کش‌شده نگه‌داری می‌شوند — هرگز متنی. در نسخهٔ عملیاتی، نشست‌ها امضاشده، انتقال تنها TLS و اقدام‌های مدیریتی همراهِ هویتِ کاربر ثبت می‌شود.'],
+        ['حقوقِ شما', 'هر زمان می‌توانید از حساب ← اطلاعاتِ شخصی، داده‌هایتان را ببینید، ویرایش یا دریافت کنید؛ یا با نوشتن به clientcare@eleve.demo حذفِ کامل را بخواهید.'],
+        ['کوکی‌ها و ذخیرهٔ محلی', 'این نسخهٔ نمایشی سبد، علاقه‌مندی و نشستِ شما را فقط در حافظهٔ محلیِ مرورگر نگه می‌دارد. نسخهٔ عملیاتی، کوکی‌های ضروری و تحلیلیِ رضایت‌محور می‌افزاید.']
       ]},
       terms: { updated: daysAgo(40), body: [
-        ['The agreement', 'By placing an order with ÉLÉVÉ you accept these terms, the Shipping Policy and the Returns & Refunds Policy. Prices are quoted in the store currency and include the charges shown at checkout before you confirm payment.'],
-        ['Orders & acceptance', 'An order is an offer to purchase. A contract forms when payment is verified and the order is accepted — we reserve the right to decline orders in cases of pricing errors, stock unavailability or suspected fraud.'],
-        ['Pricing & taxes', 'Prices shown reflect the current collection. Applicable sales tax is calculated at checkout from the shipping destination. Promotional codes cannot be combined unless explicitly stated.'],
-        ['Intellectual property', 'All content on this site — photography, text, design and code — is the property of ÉLÉVÉ or its licensors and may not be reproduced without written permission.'],
-        ['Liability', 'Nothing in these terms limits liability where doing so would be unlawful. Otherwise our liability for any order is limited to the amount paid for that order.'],
-        ['Governing law', 'These terms are governed by the laws of the State of New York. Disputes are subject to the exclusive jurisdiction of the courts of New York County.']
+        ['توافق', 'با ثبتِ سفارش در ÉLÉVÉ، این شرایط و سیاست‌های ارسال و بازگشت را می‌پذیرید. قیمت‌ها به تومان است و همهٔ مبلغ‌های نمایش‌داده‌شده در تسویه، پیش از تأییدِ پرداخت دیده می‌شوند.'],
+        ['سفارش و پذیرش', 'سفارش، پیشنهادِ خرید است. قرارداد آنگاه بسته می‌شود که پرداخت تأیید و سفارش پذیرفته شود — در خطای قیمت، نبودِ موجودی یا ظنِ تقلب، حقِ ردِ سفارش محفوظ است.'],
+        ['قیمت و مالیات', 'قیمت‌های نمایش‌داده‌شده، کالکشنِ جاری است. مالیاتِ متعلقه در تسویه بر پایهٔ مقصدِ ارسال حساب می‌شود؛ کدهای تخفیف جز با اعلامِ صریح، جمع‌شدنی نیستند.'],
+        ['مالکیتِ معنوی', 'همهٔ محتوای این سایت — عکس، متن، طراحی و کد — متعلق به ÉLÉVÉ یا مجوزدهندگانش است و بدون اجازهٔ کتبی بازنشر نمی‌شود.'],
+        ['مسئولیت', 'هیچ بخشی از این شرایط، مسئولیت را آنجا که قانوناً نمی‌توان محدود کرد، محدود نمی‌کند. در غیر این صورت، مسئولیتِ ما برای هر سفارش تا مبلغِ پرداختیِ همان سفارش است.'],
+        ['قانونِ حاکم', 'این شرایط تابع قوانین ایران است و اختلاف‌ها در صلاحیتِ انحصاریِ دادگاه‌های تهران رسیدگی می‌شود.']
       ]}
     },
     faq: [
-      { q: 'How do ÉLÉVÉ sizes run?', a: 'Our tailoring is cut true to European sizing with a contemporary, regular fit. Each product page carries a detailed Size Guide with body measurements — if you are between sizes, we recommend taking the larger.' },
-      { q: 'Where are the garments made?', a: 'Pieces are produced in limited runs across our partner ateliers in Italy and Portugal. Every product page lists the material composition and the country of finishing.' },
-      { q: 'Can I change my order after paying?', a: 'We can amend an order while its status is Paid or Processing. After it is marked Shipped, the fastest route is to place a new order and return the original within 30 days.' },
-      { q: 'Do you offer gift wrapping?', a: 'Every order arrives in the House packaging — a charcoal box, tissue and a silver-foil seal — at no additional cost. A handwritten note can be added in the delivery instructions at checkout.' },
-      { q: 'How do I use a promotional code?', a: 'Enter the code in your bag or at checkout. Codes are validated server-side; usage limits, minimum order values and expiry dates apply per campaign.' },
-      { q: 'What payment methods do you accept?', a: 'The payment service is provider-independent — the demonstration build ships with a clearly-labelled test gateway, and production deployments connect a licensed acquirer of your choice (cards, wallets, bank transfers).' },
-      { q: 'Is my payment information stored?', a: 'No. Card data lives only with the payment provider. ÉLÉVÉ stores the transaction reference and status, never the card number.' },
-      { q: 'Can I track my order?', a: 'Yes — use Order Tracking with your order number and the email used at checkout, or follow it from your account dashboard in real time.' }
+      { q: 'سایزهای ÉLÉVÉ چگونه اندازه‌اند؟', a: 'خیاطیِ ما دقیقاً بر پایهٔ سایزِ اروپایی و با فرمِ مرتب و معاصر بریده می‌شود. هر صفحهٔ محصول، راهنمای سایزِ مفصل با اندازه‌های بدن دارد — اگر میانِ دو سایز هستید، بزرگ‌تر را پیشنهاد می‌کنیم.' },
+      { q: 'لباس‌ها کجا دوخته می‌شوند؟', a: 'قطعه‌ها در تیراژِ محدود، در آتلیه‌های همکارِ ما در ایتالیا و پرتغال تولید می‌شوند. هر صفحهٔ محصول، ترکیبِ متریال و کشورِ پرداخت را می‌نویسد.' },
+      { q: 'بعد از پرداخت می‌توانم سفارش را تغییر دهم؟', a: 'تا وقتی وضعیتِ سفارش «پرداخت‌شده» یا «در حال پردازش» است، قابل اصلاح است. پس از «ارسال‌شده»، سریع‌ترین راه سفارشِ جدید و بازگشتِ قطعهٔ قبلی در پنجرهٔ ۳۰ روزه است.' },
+      { q: 'بسته‌بندی هدیه دارید؟', a: 'هر سفارش در بسته‌بندیِ خانه می‌رسد — جعبهٔ ذغالی، پارچهٔ توری و مُهرِ فویلِ نقره — بدون هزینهٔ اضافه. یادداشتِ دست‌نویس را می‌توانید در توضیحاتِ ارسال، در تسویه بنویسید.' },
+      { q: 'کد تخفیف را چگونه استفاده کنم؟', a: 'کد را در سبد یا در تسویه وارد کنید. کدها سمتِ سرور اعتبارسنجی می‌شوند؛ سقفِ استفاده، حداقلِ سفارش و تاریخِ انقضا در هر کمپین اعمال است.' },
+      { q: 'چه روش‌های پرداختی می‌پذیرید؟', a: 'سرویسِ پرداخت مستقل از ارائه‌دهنده است — نسخهٔ نمایشی با درگاهِ آزمایشیِ برچسب‌دار می‌آید و نسخهٔ عملیاتی به درگاهِ دارای مجوزِ انتخاب شما (کارت، کیف پول، انتقال بانکی) وصل می‌شود.' },
+      { q: 'اطلاعاتِ پرداختم ذخیره می‌شود؟', a: 'نه. دادهٔ کارت فقط نزد ارائه‌دهندهٔ پرداخت است. ÉLÉVÉ تنها شناسهٔ تراکنش و وضعیت را نگه می‌دارد، هرگز شمارهٔ کارت را.' },
+      { q: 'سفارشم را چطور رهگیری کنم؟', a: 'بله — با شمارهٔ سفارش و ایمیلِ تسویه از «رهگیری سفارش» استفاده کنید یا از داشبوردِ حسابِ کاربری، لحظه‌به‌لحظه دنبالش کنید.' }
     ]
   },
 
   categories: [
-    { id:'w-dresses', name:'Dresses', group:'Women' }, { id:'w-outerwear', name:'Coats & Jackets', group:'Women' },
-    { id:'w-knitwear', name:'Knitwear', group:'Women' }, { id:'w-skirts', name:'Skirts', group:'Women' },
-    { id:'w-shirts', name:'Shirts & Blouses', group:'Women' }, { id:'w-trousers', name:'Trousers', group:'Women' },
-    { id:'m-tailoring', name:'Tailoring', group:'Men' }, { id:'m-outerwear', name:'Coats', group:'Men' },
-    { id:'m-knitwear', name:'Knitwear', group:'Men' }, { id:'m-shirts', name:'Shirts', group:'Men' },
+    { id:'w-dresses', name:'پیراهن', group:'زنانه' }, { id:'w-outerwear', name:'پالتو و کاپشن', group:'Women' },
+    { id:'w-knitwear', name:'بافت', group:'Women' }, { id:'w-skirts', name:'دامن', group:'Women' },
+    { id:'w-shirts', name:'پیراهن و بلوز', group:'Women' }, { id:'w-trousers', name:'شلوار', group:'Women' },
+    { id:'m-tailoring', name:'خیاطی', group:'مردانه' }, { id:'m-outerwear', name:'پالتو', group:'Men' },
+    { id:'m-knitwear', name:'Knitwear', group:'Men' }, { id:'m-shirts', name:'پیراهن', group:'Men' },
     { id:'m-trousers', name:'Trousers', group:'Men' },
-    { id:'a-bags', name:'Bags', group:'Accessories' }, { id:'a-silk', name:'Silk Accessories', group:'Accessories' }
+    { id:'a-bags', name:'کیف', group:'اکسسوری' }, { id:'a-silk', name:'اکسسوری ابریشم', group:'Accessories' }
   ],
 
   collections: [
-    { id:'ivory-tailoring', slug:'ivory-tailoring', name:'Ivory Tailoring', description:'A study in precision — double-faced wool, sharp shoulders and quiet silver hardware.', image: IMG + 'collection-tailoring.jpg' },
-    { id:'silver-line', slug:'silver-line', name:'Silver Line', description:'Knitwear and pleats in the House palette: pearl, silver and charcoal.', image: IMG + 'collection-women.jpg' },
-    { id:'noir-automne', slug:'noir-automne', name:'Noir Automne', description:'Evening pieces for the dark hours — satin, drape and restraint.', image: IMG + 'collection-evening.jpg' },
-    { id:'the-mens-edit', slug:'the-mens-edit', name:'The Men’s Edit', description:'The complete masculine wardrobe: tailoring, overcoats and merino essentials.', image: IMG + 'collection-men.jpg' }
+    { id:'ivory-tailoring', slug:'ivory-tailoring', name:'خیاطی عاج', description:'مطالعه‌ای در دقت — پشمِ دورو، شانه‌های ساختارمند و یراقِ نقره‌ایِ آرام.', image: IMG + 'collection-tailoring.jpg' },
+    { id:'silver-line', slug:'silver-line', name:'خط نقره', description:'بافت و پلیسه در پالتِ خانه: مروارید، نقره و ذغال.', image: IMG + 'collection-women.jpg' },
+    { id:'noir-automne', slug:'noir-automne', name:'پاییز نوآر', description:'قطعه‌های شب — ساتن، آویز و خویشتن‌داری.', image: IMG + 'collection-evening.jpg' },
+    { id:'the-mens-edit', slug:'the-mens-edit', name:'انتخاب مردانه', description:'گاردروبِ کاملِ مردانه: خیاطی، پالتو و ضروری‌های مرینو.', image: IMG + 'collection-men.jpg' }
   ],
 
   products: [
-    { id:'p01', code:'SLP', slug:'ivory-silk-slip-dress', name:'Ivory Silk Slip Dress', category:'w-dresses', gender:'women', collections:['noir-automne','silver-line'], price:1190, salePrice:890, sizes:['XS','S','M','L','XL'], colors:['CHM','IVR','BLK'], images:[IMG+'product-silk-slip-dress.jpg', IMG+'lookbook-3.jpg'], material:'100% mulberry silk, 19 momme. French seams throughout.', care:'Dry clean. Cool iron on reverse.', short:'Bias-cut slip dress in 19-momme mulberry silk with French seams.', description:'The slip dress, perfected. Cut on the bias from 19-momme mulberry silk so it moves with a liquid weight, finished with French seams and an adjustable bias strap. It is the House’s most requested piece — worn alone, under tailoring, or layered over fine merino.', featured:true, isNew:true, bestSeller:true, popularity:98, days:5 },
-    { id:'p02', code:'WCT', slug:'double-faced-wool-coat', name:'Double-Faced Wool Coat', category:'w-outerwear', gender:'women', collections:['ivory-tailoring'], price:2450, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['IVR','CHR'], images:[IMG+'product-wool-tailored-coat.jpg', IMG+'collection-tailoring.jpg'], material:'70% virgin wool, 30% cashmere, double-faced. Horn buttons.', care:'Specialist dry clean only.', short:'Hand-finished double-faced wool-cashmere coat with raglan shoulders.', description:'A coat built like tailoring. Two layers of wool-cashmere are joined entirely by hand — 14 hours of finishing per piece — with raglan shoulders, welt pockets and horn buttons. There is no lining because none is needed; the inside is as finished as the outside.', featured:true, isNew:false, bestSeller:true, popularity:92, days:34 },
-    { id:'p03', code:'CSW', slug:'pearl-cashmere-crewneck', name:'Pearl Cashmere Crewneck', category:'w-knitwear', gender:'women', collections:['silver-line'], price:690, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['PRL','IVR','BLK'], images:[IMG+'product-cashmere-crewneck.jpg', IMG+'collection-women.jpg'], material:'100% grade-A Mongolian cashmere, 2-ply, 16-gauge.', care:'Hand wash cool with cashmere shampoo. Dry flat.', short:'Two-ply grade-A cashmere crewneck with fully-fashioned shoulders.', description:'The everyday luxury. Two-ply grade-A cashmere knitted at 16-gauge with fully-fashioned shoulders — no cut edges, no pilling at the joins. Ribbed collar, cuffs and hem with a generous, quiet drape.', featured:false, isNew:false, bestSeller:true, popularity:88, days:52 },
-    { id:'p04', code:'PLS', slug:'silver-pleated-midi-skirt', name:'Silver Pleated Midi Skirt', category:'w-skirts', gender:'women', collections:['silver-line'], price:860, salePrice:645, sizes:['XS','S','M','L','XL'], colors:['SLV','IVR'], images:[IMG+'product-pleated-midi-skirt.jpg', IMG+'lookbook-1.jpg'], material:'100% recycled polyester plissé with silk-touch finish.', care:'Machine wash cold, hang dry — pleats are permanent.', short:'Sunray-pleated midi in a permanent-plissé silver weave.', description:'A sunray-pleated midi with permanent pleats that survive washing. The metallic weft reads as liquid silver under evening light and as quiet pearl-grey by day. Elastic-backed waistband, hidden side zip.', featured:false, isNew:true, bestSeller:false, popularity:71, days:9 },
-    { id:'p05', code:'EVG', slug:'noir-satin-evening-gown', name:'Noir Satin Evening Gown', category:'w-dresses', gender:'women', collections:['noir-automne'], price:1980, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['BLK','GRA'], images:[IMG+'product-satin-evening-gown.jpg', IMG+'collection-evening.jpg'], material:'Duchess satin, 82% triacetate 18% polyester. Boned bodice.', care:'Specialist dry clean only.', short:'Floor-length duchess satin gown with boned bodice and column drape.', description:'The evening piece of the collection: a floor-length column in matte duchess satin with an internally boned bodice, cowl back and a hem weighted to fall in a true vertical line. Cut for stillness — it photographs like poured ink.', featured:true, isNew:false, bestSeller:false, popularity:64, days:26 },
-    { id:'p06', code:'WPS', slug:'white-poplin-shirt-women', name:'White Poplin Shirt — Women', category:'w-shirts', gender:'women', collections:['the-mens-edit','ivory-tailoring'], price:420, salePrice:null, sizes:['XS','S','M','L','XL','XXL'], colors:['WHT','SLV'], images:[IMG+'product-poplin-shirt-women.jpg', IMG+'lookbook-1.jpg'], material:'Long-staple Egyptian cotton poplin, 120 thread. Mother-of-pearl buttons.', care:'Machine wash 30°. Iron damp for a crisp finish.', short:'Relaxed masculine-cut poplin shirt with mother-of-pearl buttons.', description:'A borrowed-from-him shirt in 120-thread Egyptian poplin, cut relaxed through the body with a dropped shoulder and extended placket. Mother-of-pearl buttons, single-needle topstitching, curved hem.', featured:false, isNew:false, bestSeller:true, popularity:81, days:44 },
-    { id:'p07', code:'WTR', slug:'tailored-wool-trousers-women', name:'Tailored Wool Trousers — Women', category:'w-trousers', gender:'women', collections:['ivory-tailoring'], price:580, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['CHR','IVR'], images:[IMG+'product-tailored-trousers-women.jpg', IMG+'collection-tailoring.jpg'], material:'Italian stretch wool (98% wool, 2% elastane). Bemberg lining.', care:'Dry clean. Press with cloth.', short:'High-rise tailored trousers in Italian stretch wool with pressed crease.', description:'A high-rise, full-length trouser in Italian stretch wool with a permanent pressed crease, hidden clasp closure and Bemberg lining to the knee. The leg is cut wide and straight — formal enough for evening, quiet enough for Tuesday.', featured:false, isNew:true, bestSeller:false, popularity:69, days:7 },
-    { id:'p08', code:'DBB', slug:'double-breasted-blazer', name:'Double-Breasted Blazer', category:'m-tailoring', gender:'men', collections:['ivory-tailoring','noir-automne'], price:1480, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['CHR','BLK'], images:[IMG+'product-double-breasted-blazer.jpg', IMG+'collection-men.jpg'], material:'Super 130s wool from Biella. Half-canvas construction, horn buttons.', care:'Dry clean. Rest on a broad hanger.', short:'Half-canvas double-breasted blazer in Super 130s wool with peak lapels.', description:'A six-on-two double-breasted blazer in Super 130s wool from Biella, half-canvas constructed so the chest moulds to the wearer over time. Peak lapels, patch pockets, twin vents — the whole House vocabulary in one jacket.', featured:true, isNew:false, bestSeller:true, popularity:94, days:31 },
-    { id:'p09', code:'MTN', slug:'merino-turtleneck', name:'Merino Turtleneck', category:'m-knitwear', gender:'men', collections:['silver-line','the-mens-edit'], price:520, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['ECR','GRA','BLK'], images:[IMG+'product-merino-turtleneck.jpg', IMG+'lookbook-2.jpg'], material:'100% extra-fine merino wool, 19.5 micron.', care:'Machine wash wool cycle 30°. Dry flat.', short:'Extra-fine merino turtleneck — the House layering essential.', description:'The layering essential: extra-fine 19.5-micron merino knitted seamless on the body so there is nothing to irritate at the collar. A substantial 12-gauge knit that wears under tailoring without bulk.', featured:false, isNew:true, bestSeller:true, popularity:86, days:12 },
-    { id:'p10', code:'OVC', slug:'stone-wool-overcoat', name:'Stone Wool Overcoat', category:'m-outerwear', gender:'men', collections:['the-mens-edit'], price:2150, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['STN','CHR'], images:[IMG+'product-overcoat-men.jpg', IMG+'lookbook-2.jpg'], material:'80% wool, 20% cashmere storm-system cloth. Cupro lining.', care:'Specialist dry clean only.', short:'Storm-system wool-cashmere overcoat with fly-front closure.', description:'A single-breasted overcoat in storm-system wool-cashmere that resists rain without a coating. Fly-front closure, a collar that stands when wanted and falls when not, and a length cut exactly to the calf. Room enough for a blazer beneath.', featured:true, isNew:false, bestSeller:true, popularity:90, days:38 },
-    { id:'p11', code:'MPS', slug:'white-poplin-shirt-men', name:'White Poplin Shirt — Men', category:'m-shirts', gender:'men', collections:['the-mens-edit','ivory-tailoring'], price:380, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['WHT','BLK'], images:[IMG+'product-poplin-shirt-men.jpg', IMG+'collection-men.jpg'], material:'Two-fold 120s Egyptian cotton. Removable collar stays.', care:'Machine wash 30°. Professional finish recommended.', short:'The definitive white shirt — two-fold 120s cotton, single-needle seams.', description:'The definitive white shirt. Two-fold 120s Egyptian cotton, single-needle seams at 8 stitches to the centimetre, a semi-cutaway collar with removable stays and a spare button sewn into the placket. Cut trim through the waist.', featured:false, isNew:false, bestSeller:true, popularity:83, days:47 },
-    { id:'p12', code:'MTR', slug:'graphite-wool-trousers-men', name:'Graphite Wool Trousers — Men', category:'m-trousers', gender:'men', collections:['the-mens-edit'], price:490, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['GRA','IVR'], images:[IMG+'product-wool-trousers-men.jpg', IMG+'lookbook-1.jpg'], material:'Italian wool flannel-weave, 260g. Side adjusters.', care:'Dry clean. Hang by cuff.', short:'Flat-front flannel-weave trousers with side adjusters — no belt required.', description:'Flat-front trousers in a 260-gram Italian flannel weave with side adjusters — the purpose being that no belt ever interrupts the line. Extended tab closure, French-bearer buttons and a leg cut with 18.5 cm opening.', featured:false, isNew:true, bestSeller:false, popularity:66, days:6 },
-    { id:'p13', code:'TOTE', slug:'grained-leather-tote', name:'Grained Leather Tote', category:'a-bags', gender:'unisex', collections:['ivory-tailoring','silver-line'], price:1250, salePrice:null, sizes:['ONE'], colors:['IVR','BLK'], images:[IMG+'product-leather-tote.jpg', IMG+'about-atelier.jpg'], material:'Full-grain calfskin, vegetable tanned. Silver-tone brass hardware.', care:'Store in the supplied cotton bag. Condition twice yearly.', short:'Structured full-grain calfskin tote with a suede-lined laptop pocket.', description:'A structured tote in vegetable-tanned full-grain calfskin that will patina, not perish. The interior is suede-lined with a padded 14-inch laptop pocket; hardware is solid brass in silver tone, edge-painted by hand in ivory.', featured:true, isNew:false, bestSeller:false, popularity:74, days:21, priceOverride:{ 'BLK': 1350 } },
-    { id:'p14', code:'SCF', slug:'printed-silk-scarf', name:'Printed Silk Scarf', category:'a-silk', gender:'unisex', collections:['noir-automne','silver-line'], price:310, salePrice:null, sizes:['ONE'], colors:['SLV','IVR'], images:[IMG+'product-silk-scarf.jpg', IMG+'lookbook-3.jpg'], material:'90×90 cm twill silk, hand-rolled edges.', care:'Dry clean or hand wash cold. Iron on reverse.', short:'90×90 hand-rolled silk twill in the House silver geometry.', description:'The House signature geometry printed on 90×90 silk twill — eleven screens, one for each tone of grey — with hand-rolled and hand-stitched edges. Wear it at the neck, at the wrist, or folded into a bag handle.', featured:false, isNew:true, bestSeller:true, popularity:77, days:3, priceOverride:{ 'IVR': 340 } }
+    { id:'p01', code:'SLP', slug:'ivory-silk-slip-dress', name:'پیراهن اسلیپ ابریشم عاجی', category:'w-dresses', gender:'women', collections:['noir-automne','silver-line'], price:1190, salePrice:890, sizes:['XS','S','M','L','XL'], colors:['CHM','IVR','BLK'], images:[IMG+'product-silk-slip-dress.jpg', IMG+'lookbook-3.jpg'], material:'۱۰۰٪ ابریشم توت، ۱۹ مام. دوخت فرانسوی در تمام درزها.', care:'خشک‌شویی. اتوی ملایم از پشت.', short:'اسلیپ بایاس‌برش از ابریشم توت ۱۹ مام با درزهای فرانسوی.', description:'اسلیپ، در کامل‌ترین صورتش. با برش بایاس از ابریشم توتِ ۱۹ مام دوخته می‌شود تا با سنگینیِ مایع‌گونه همراه بدن بیاید؛ درزهای فرانسوی و بندِ بایاسِ قابل تنظیم. درخواستی‌ترین قطعهٔ خانه — تنها، زیر خیاطی، یا لایه‌ای روی کشمیرِ ظریف.', featured:true, isNew:true, bestSeller:true, popularity:98, days:5 },
+    { id:'p02', code:'WCT', slug:'double-faced-wool-coat', name:'پالتوی دوروی پشمی', category:'w-outerwear', gender:'women', collections:['ivory-tailoring'], price:2450, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['IVR','CHR'], images:[IMG+'product-wool-tailored-coat.jpg', IMG+'collection-tailoring.jpg'], material:'۷۰٪ پشم ویرجین، ۳۰٪ کشمیر، دورو. دکمهٔ شاخی.', care:'تنها خشک‌شویی تخصصی.', short:'پالتوی دوروی پشم-کشمیر با پرداختِ دست و شانهٔ راگلان.', description:'پالتویی که مثل یک خیاطی ساخته شده است. دو لایهٔ پشم-کشمیر تماماً با دست به هم دوخته شده‌اند — چهارده ساعت پرداخت برای هر قطعه — با شانه‌های راگلان، جیب‌های مخفی و دکمه‌های شاخی. آستر ندارد چون نیازی نیست؛ درونش به قشنگیِ بیرونش است.', featured:true, isNew:false, bestSeller:true, popularity:92, days:34 },
+    { id:'p03', code:'CSW', slug:'pearl-cashmere-crewneck', name:'بلوز یقه‌گرد کشمیر مرواریدی', category:'w-knitwear', gender:'women', collections:['silver-line'], price:690, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['PRL','IVR','BLK'], images:[IMG+'product-cashmere-crewneck.jpg', IMG+'collection-women.jpg'], material:'۱۰۰٪ کشمیر درجه‌آ مغولستان، دولا، گیج ۱۶.', care:'شست‌وشوی دستی سرد با شامپوی کشمیر. خشک‌کردن روی سطح.', short:'یقه‌گرد کشمیر درجه‌آ دولا با شانه‌های تمام‌بافت.', description:'لوکسِ هر روز. کشمیر دولای درجه‌آ با بافت گیج ۱۶ و شانه‌های تمام‌بافت — بدون لبهٔ بریده، بدون پرز در اتصال‌ها. یقه، مچ و کادرِ ربیب با افتِ آرام و سخاوتمندانه.', featured:false, isNew:false, bestSeller:true, popularity:88, days:52 },
+    { id:'p04', code:'PLS', slug:'silver-pleated-midi-skirt', name:'دامن پلیسهٔ میدی نقره‌ای', category:'w-skirts', gender:'women', collections:['silver-line'], price:860, salePrice:645, sizes:['XS','S','M','L','XL'], colors:['SLV','IVR'], images:[IMG+'product-pleated-midi-skirt.jpg', IMG+'lookbook-1.jpg'], material:'۱۰۰٪ پلی‌استر بازیافتی پلیسه با پرداختِ لطیف ابریشمی.', care:'شست‌وشوی ماشین سرد، خشک‌کردن آویزان — پلیسه‌ها ماندگارند.', short:'میدی پلیسهٔ خورشیدی با بافتِ نقره‌ایِ ماندگار.', description:'دامن میدی با پلیسهٔ خورشیدی که با شست‌وشو از بین نمی‌رود. تارِ فلزی‌اش زیر نورِ شب، نقرهٔ مایع به نظر می‌رسد و در روز، مرواریدِ خاکستریِ آرام. کمر با کشِ پنهان و زیپِ کنیِ مخفی.', featured:false, isNew:true, bestSeller:false, popularity:71, days:9 },
+    { id:'p05', code:'EVG', slug:'noir-satin-evening-gown', name:'پیراهن بلند مجلسی ساتن سیاه', category:'w-dresses', gender:'women', collections:['noir-automne'], price:1980, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['BLK','GRA'], images:[IMG+'product-satin-evening-gown.jpg', IMG+'collection-evening.jpg'], material:'ساتن دوشس، ۸۲٪ تری‌استات ۱۸٪ پلی‌استر. بالاتنهٔ کالبندی.', care:'تنها خشک‌شویی تخصصی.', short:'گواونِ تمام‌قد ساتن دوشس با بالاتنهٔ کالبندی و آویزِ ستونی.', description:'قطعهٔ شبِ این کالکشن: ستونِ بلندِ ساتن دوشسِ مات با بالاتنهٔ کالبندی از درون، پشتِ کاولا و دامنی که با وزنِ خودش خطِ عمودی را نگه می‌دارد. برای سکون دوخته شده — در عکس، مثل جوهرِ ریخته می‌نشیند.', featured:true, isNew:false, bestSeller:false, popularity:64, days:26 },
+    { id:'p06', code:'WPS', slug:'white-poplin-shirt-women', name:'پیراهن پاپلین سفید — زنانه', category:'w-shirts', gender:'women', collections:['the-mens-edit','ivory-tailoring'], price:420, salePrice:null, sizes:['XS','S','M','L','XL','XXL'], colors:['WHT','SLV'], images:[IMG+'product-poplin-shirt-women.jpg', IMG+'lookbook-1.jpg'], material:'پاپلین پنبهٔ مصری الیاف‌بلند، نخ ۱۲۰. دکمهٔ صدفی.', care:'شست‌وشوی ماشین ۳۰ درجه. اتوی نم‌دار برای پرداختِ براق.', short:'پیراهن پاپلین با برشِ نیمه‌مردانه و دکمه‌های صدفی.', description:'پیراهنی که از او قرض گرفته شده است؛ پاپلین مصریِ ۱۲۰ نخ، رها بر بدن با شانهٔ افتاده و پلاکتِ بلند. دکمه‌های صدف، بخیهٔ تک‌سوزن و کادرِ خمیده.', featured:false, isNew:false, bestSeller:true, popularity:81, days:44 },
+    { id:'p07', code:'WTR', slug:'tailored-wool-trousers-women', name:'شلوار پشمی خیاطی — زنانه', category:'w-trousers', gender:'women', collections:['ivory-tailoring'], price:580, salePrice:null, sizes:['XS','S','M','L','XL'], colors:['CHR','IVR'], images:[IMG+'product-tailored-trousers-women.jpg', IMG+'collection-tailoring.jpg'], material:'پشمِ کشِ ایتالیایی (۹۸٪ پشم، ۲٪ الاستان). آستر بمبرگ.', care:'خشک‌شویی. اتو با پارچهٔ تمیز.', short:'شلوار کمرِ بلندِ خیاطی از پشم کشِ ایتالیایی با چروکِ ثابت.', description:'شلواری کمرِ بلند و تمام‌قد از پشم کشِ ایتالیایی با چروکِ پرسِ ماندگار، قفلِ پنهان و آستر بمبرگ تا زانو. لگِ صاف و بلند — برای شبِ رسمی، برای سه‌شنبه‌های آرام.', featured:false, isNew:true, bestSeller:false, popularity:69, days:7 },
+    { id:'p08', code:'DBB', slug:'double-breasted-blazer', name:'کت دوسینهٔ خیاطی', category:'m-tailoring', gender:'men', collections:['ivory-tailoring','noir-automne'], price:1480, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['CHR','BLK'], images:[IMG+'product-double-breasted-blazer.jpg', IMG+'collection-men.jpg'], material:'پشم سوپر ۱۳۰s بیلا. ساختِ نیم‌کنواس، دکمهٔ شاخی.', care:'خشک‌شویی. استراحت روی چوب‌پارچهٔ پهن.', short:'کت دوسینهٔ نیم‌کنواس از پشم سوپر ۱۳۰s با یقهٔ نوکی.', description:'کت دوسینهٔ شش‌دکمه از پشم سوپر ۱۳۰s بیلا، با ساختِ نیم‌کنواس تا سینه با گذرِ زمان به فرمِ تنِ صاحبش درآید. یقهٔ نوکی، جیبِ دوخته‌رو و دو شکافِ پشتی — کل واژگانِ خانه در یک کت.', featured:true, isNew:false, bestSeller:true, popularity:94, days:31 },
+    { id:'p09', code:'MTN', slug:'merino-turtleneck', name:'بلوز یقه‌اسکی مرینو', category:'m-knitwear', gender:'men', collections:['silver-line','the-mens-edit'], price:520, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['ECR','GRA','BLK'], images:[IMG+'product-merino-turtleneck.jpg', IMG+'lookbook-2.jpg'], material:'۱۰۰٪ پشم مرینوی ابریشم‌ریز، ۱۹٫۵ میکرون.', care:'شست‌وشوی ماشین، برنامهٔ پشم ۳۰ درجه. خشک‌کردن روی سطح.', short:'یقه‌اسکی مرینوی ابریشم‌ریز — لایهٔ ضروریِ خانه.', description:'لایهٔ ضروریِ گاردروب: مرینوی ۱۹٫۵ میکرونِ ابریشم‌ریز که بدون درز و روی بدن بافته می‌شود تا روی یقه چیزی نچسبد و آزار ندهد. بافتِ ۱۲ گیجِ محکم که زیر خیاطی، بدون حجم می‌نشیند.', featured:false, isNew:true, bestSeller:true, popularity:86, days:12 },
+    { id:'p10', code:'OVC', slug:'stone-wool-overcoat', name:'پالتوی پشمی سنگی', category:'m-outerwear', gender:'men', collections:['the-mens-edit'], price:2150, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['STN','CHR'], images:[IMG+'product-overcoat-men.jpg', IMG+'lookbook-2.jpg'], material:'پارچهٔ استورم‌سیستم ۸۰٪ پشم، ۲۰٪ کشمیر. آستر کاپرو.', care:'تنها خشک‌شویی تخصصی.', short:'پالتوی پشم-کشمیرِ استورم‌سیستم با بستنِ لایه‌ای.', description:'پالتوی تک‌سینه از پارچهٔ استورم‌سیستمِ پشم-کشمیر که بدون هیچ پوششی باران را پس می‌زند. بستنِ لایه‌ای، یقه‌ای که اگر بخواهی می‌ایستد و اگر نه می‌افتد، و قدی که دقیقاً تا ساق می‌رسد. جا برای یک کت، زیر آن هست.', featured:true, isNew:false, bestSeller:true, popularity:90, days:38 },
+    { id:'p11', code:'MPS', slug:'white-poplin-shirt-men', name:'پیراهن پاپلین سفید — مردانه', category:'m-shirts', gender:'men', collections:['the-mens-edit','ivory-tailoring'], price:380, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['WHT','BLK'], images:[IMG+'product-poplin-shirt-men.jpg', IMG+'collection-men.jpg'], material:'پنبهٔ مصری دولا ۱۲۰s. فنر یقهٔ جداشدنی.', care:'شست‌وشوی ماشین ۳۰ درجه. پرداخت حرفه‌ای توصیه می‌شود.', short:'پیراهن سفیدِ نهایی — پنبهٔ دولا ۱۲۰s، درزِ تک‌سوزن.', description:'پیراهن سفیدِ نهایی. پنبهٔ مصری دولا ۱۲۰s، درزِ تک‌سوزن با هشت بخیه در سانتی‌متر، یقهٔ نیم‌کات‌اِوی با فنرهای جداشدنی و یک دکمهٔ یدکی که در پلاکت دوخته شده. در کمر، باریک و مرتب.', featured:false, isNew:false, bestSeller:true, popularity:83, days:47 },
+    { id:'p12', code:'MTR', slug:'graphite-wool-trousers-men', name:'شلوار پشمی گرافیتی — مردانه', category:'m-trousers', gender:'men', collections:['the-mens-edit'], price:490, salePrice:null, sizes:['S','M','L','XL','XXL'], colors:['GRA','IVR'], images:[IMG+'product-wool-trousers-men.jpg', IMG+'lookbook-1.jpg'], material:'فنل‌ویو پشم ایتالیایی ۲۶۰ گرم. سنجاقِ تنظیمِ پهلو.', care:'خشک‌شویی. آویزان از پا.', short:'شلوار فنل‌ویو با تنظیمِ پهلو — بدون نیاز به کمربند.', description:'شلوارِ سادهٔ جلو از فنلِ ایتالیایی ۲۶۰ گرمی با سنجاق‌های تنظیمِ پهلو — غرضش این است که کمربند هیچ‌گاه خطِ سیلوئت را نشکند. بستنِ زبده‌دار، دکمه‌های فرانسوی و کفِ ۱۸٫۵ سانتی‌متر.', featured:false, isNew:true, bestSeller:false, popularity:66, days:6 },
+    { id:'p13', code:'TOTE', slug:'grained-leather-tote', name:'توت چرم دانه‌دار', category:'a-bags', gender:'unisex', collections:['ivory-tailoring','silver-line'], price:1250, salePrice:null, sizes:['ONE'], colors:['IVR','BLK'], images:[IMG+'product-leather-tote.jpg', IMG+'about-atelier.jpg'], material:'چرم گوسالهٔ تمام‌دانه، دباغی گیاهی. یراق برنجِ نقره‌ای.', care:'در کیف پارچه‌ایِ همراه نگه‌داری. دو بار در سال نرم‌کننده.', short:'توتِ ساختارمند از چرم گوسالهٔ تمام‌دانه با جیبِ لپ‌تاپِ آستر جیر.', description:'توتِ ساختارمند از چرم گوسالهٔ تمام‌دانهٔ دباغی‌گیاهی که پیر می‌شود، نه از بین می‌رود. درونش جیر است با جیبِ لپ‌تاپِ ۱۴ اینچیِ بالشتک‌دار؛ یراق برنجِ توپر با رنگِ نقره و لبه‌هایی که با دست، عاجی رنگ‌آمیزی شده‌اند.', featured:true, isNew:false, bestSeller:false, popularity:74, days:21, priceOverride:{ 'BLK': 1350 } },
+    { id:'p14', code:'SCF', slug:'printed-silk-scarf', name:'روسری ابریشم چاپی', category:'a-silk', gender:'unisex', collections:['noir-automne','silver-line'], price:310, salePrice:null, sizes:['ONE'], colors:['SLV','IVR'], images:[IMG+'product-silk-scarf.jpg', IMG+'lookbook-3.jpg'], material:'ابریشم توییل ۹۰×۹۰ سانتی‌متر، لبه‌های دست‌غلت.', care:'خشک‌شویی یا شست‌وشوی دستی سرد. اتو از پشت.', short:'توییل ابریشم ۹۰×۹۰ با هندسهٔ نقرهٔ خانه و لبهٔ دست‌دوز.', description:'هندسهٔ امضای خانه روی توییل ابریشم ۹۰×۹۰ — یازده شابلون، یکی برای هر تُنِ خاکستری — با لبه‌هایی دست‌غلت و دست‌دوز. بر گردن، بر مچ، یا گره‌خورده بر دستهٔ کیف.', featured:false, isNew:true, bestSeller:true, popularity:77, days:3, priceOverride:{ 'IVR': 340 } }
   ],
 
   users: [
@@ -1457,10 +1642,12 @@ ELV.Catalog = {
     if (opt.min != null && opt.min !== '') ps = ps.filter(p => this.priceFor(p) >= +opt.min);
     if (opt.max != null && opt.max !== '') ps = ps.filter(p => this.priceFor(p) <= +opt.max);
     if (opt.q) {
-      const q = String(opt.q).toLowerCase();
+      /* Persian-aware folding: ZWNJ → space, Arabic yeh/kaf → Persian forms */
+      const fold = v => String(v).toLowerCase().replace(/[\u200c\u200f\u200e]/g, ' ').replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+      const q = fold(opt.q);
       ps = ps.filter(p => {
         const cat = this.category(p.category);
-        const hay = [p.name, p.short, p.description, p.skuBase, cat ? cat.name : '', cat ? cat.group : '', p.collections.map(cc => (this.collection(cc) || {}).name || '')].join(' ').toLowerCase();
+        const hay = [p.name, p.short, p.description, p.skuBase, p.code, p.slug, cat ? cat.name : '', cat ? cat.group : '', p.collections.map(cc => (this.collection(cc) || {}).name || '')].map(fold).join(' ');
         return hay.includes(q);
       });
     }
@@ -1818,8 +2005,11 @@ ELV.Settings = {
    ================================================================ */
 ELV.money = n => {
   const loc = ELV.state.locale === 'fa' ? 'fa-IR' : 'en-US';
-  const opts = { style: 'currency', currency: ELV.DB.data.settings.currency, minimumFractionDigits: Number.isInteger(+n) ? 0 : 2, maximumFractionDigits: 2 };
-  try { return new Intl.NumberFormat(loc, opts).format(+n); } catch { return '$' + (+n).toFixed(2); }
+  const digits = Number.isInteger(+n) ? 0 : 1;
+  let s;
+  try { s = new Intl.NumberFormat(loc, { minimumFractionDigits: 0, maximumFractionDigits: digits }).format(+n); }
+  catch (e) { s = (+n).toFixed(digits); }
+  return s + ' ' + ELV.t('unit.money');
 };
 
 ELV.icon = (function () {
@@ -1843,6 +2033,7 @@ ELV.icon = (function () {
     chevD: '<path d="M6 9l6 6 6-6"/>',
     soundOn: '<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.3 5.7a9 9 0 0 1 0 12.6"/>',
     soundOff: '<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/>',
+    lamp: '<path d="M9 4h6l2.6 7H6.4z"/><path d="M12 11v6"/><path d="M8 21h8"/><path d="M9 17.5h6"/>',
     chevL: '<path d="M15 6l-6 6 6 6"/>',
     chevR: '<path d="M9 6l6 6-6 6"/>',
     trash: '<path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/>',
@@ -1906,6 +2097,7 @@ ELV.Header = {
       '<nav class="header-nav" aria-label="Primary">' + nav.map(([h, l]) => '<a href="' + h + '"' + (location.hash === h || (h !== '#/' && location.hash.startsWith(h)) ? ' aria-current="page"' : '') + '>' + l + '</a>').join('') + '</nav>' +
       '<div class="header-actions">' +
       '<button class="icon-btn icon-btn--sound" id="sound-btn" aria-label="' + ELV.t('nav.sound') + '" aria-pressed="false" onclick="return ELV.Cinema.soundToggle(this)">' + ELV.icon('soundOff') + '</button>' +
+      '<button class="icon-btn icon-btn--lamp" id="lamp-btn" aria-label="' + ELV.t('nav.lamp') + '" aria-pressed="false" onclick="return ELV.Cinema.lampToggle(this)">' + ELV.icon('lamp') + '</button>' +
       '<button class="icon-btn" aria-label="' + ELV.t('nav.search') + '" onclick="ELV.Header.toggleSearch()">' + ELV.icon('search') + '</button>' +
       '<button class="icon-btn" aria-label="' + ELV.t('nav.wishlist') + '" onclick="ELV.Router.go(\'#/account/wishlist\')">' + ELV.icon('heart') + (ELV.Wishlist.list().length ? '<span class="count">' + ELV.Wishlist.list().length + '</span>' : '') + '</button>' +
       '<button class="icon-btn" aria-label="' + ELV.t('nav.account') + '" onclick="ELV.Router.go(\'' + (u ? '#/account' : '#/login') + '\')">' + ELV.icon('user') + '</button>' +
@@ -1926,6 +2118,7 @@ ELV.Header = {
         : '<a class="m-sub" href="#/login" onclick="ELV.Header.mobileNav(false)">' + ELV.t('nav.login') + '</a><a class="m-sub" href="#/register" onclick="ELV.Header.mobileNav(false)">' + ELV.t('nav.register') + '</a>') +
       '<button class="m-sub" onclick="ELV.setLocale(\'' + (ELV.state.locale === 'en' ? 'fa' : 'en') + '\');ELV.Header.mobileNav(false)">' + (ELV.state.locale === 'en' ? 'فارسی' : 'English') + '</button>' +
       '<button class="m-sub" onclick="return ELV.Cinema.soundToggle(this)">' + ELV.t(ELV.store.get('prefs', {}).elvSound ? 'cin.soundStateOn' : 'cin.soundStateOff') + '</button>' +
+      '<button class="m-sub" onclick="return ELV.Cinema.lampToggle(this)">' + ELV.t('nav.lamp') + '</button>' +
       '</div></div></div>';
     this.bindSearch();
     this.updateCounts();
@@ -2210,6 +2403,28 @@ ELV.quickView = function (productId) {
    ================================================================ */
 ELV.Pages = ELV.Pages || {};
 
+/* ---------- home: fashion-show mannequins (animated catwalk) ---------- */
+const FS_SIL = {
+  fem: '<circle cx="30" cy="11" r="6"/><path d="M30 17v4"/><path class="leg leg-a" d="M27.5 74 25 106"/><path class="leg leg-b" d="M32.5 74 35 106"/><path d="M30 22 C37 30 38 48 32 74 H28 C22 48 23 30 30 22 Z"/><path d="M26 30 19 50"/><path d="M34 30 41 50"/>',
+  male: '<circle cx="30" cy="11" r="6"/><path d="M30 17v4"/><path class="leg leg-a" d="M27.5 74 26 108"/><path class="leg leg-b" d="M32.5 74 34 108"/><path d="M30 21 38 26 39 60 35 74 25 74 21 60 Z"/><path d="M30 21 27 30"/><path d="M24 28 17 48"/><path d="M36 28 43 48"/>',
+  pleat: '<circle cx="30" cy="11" r="6"/><path d="M30 17v4"/><path class="leg leg-a" d="M28 76 26.5 104"/><path class="leg leg-b" d="M32 76 33.5 104"/><path d="M30 22 C36 28 44 52 40 76 H20 C16 52 24 28 30 22 Z"/><path d="M25 30 18 48"/><path d="M35 30 42 48"/>'
+};
+const FS_MANNEQUINS = [['ivory-tailoring','fem'], ['noir-automne','male'], ['silver-line','pleat'], ['the-mens-edit','male']]
+  .map(([col, pose], i) => '<div class="mannequin mq' + i + '" role="link" tabindex="0" aria-label="' + col + '" onclick="ELV.Router.go(\'#/collection/' + col + '\')" onkeydown="if(event.key===\'Enter\')ELV.Router.go(\'#/collection/' + col + '\')"><svg viewBox="0 0 60 130" fill="none" stroke="#C5A566" stroke-width="2" stroke-linecap="round">' + FS_SIL[pose] + '</svg><i class="mq-shadow"></i></div>').join('');
+const BB_TRACK = '<div class="bb-track"><span>DIOR ✦ CHANEL ✦ HERMÈS ✦ LOUIS VUITTON ✦ GUCCI ✦ POLO RALPH LAUREN ✦ LORO PIANA ✦ BURBERRY ✦ TOM FORD ✦ PRADA ✦ VALENTINO ✦ GIVENCHY ✦&nbsp;</span><span>DIOR ✦ CHANEL ✦ HERMÈS ✦ LOUIS VUITTON ✦ GUCCI ✦ POLO RALPH LAUREN ✦ LORO PIANA ✦ BURBERRY ✦ TOM FORD ✦ PRADA ✦ VALENTINO ✦ GIVENCHY ✦&nbsp;</span></div>';
+const FS_SECTION =
+    '<section class="fash-show" id="home-show"><div class="fs-stage" aria-hidden="false"><div class="fs-beam b1"></div><div class="fs-beam b2"></div><div class="fs-runner">' + FS_MANNEQUINS + '</div><div class="fs-floor"></div><i class="fs-flash f1"></i><i class="fs-flash f2"></i><i class="fs-flash f3"></i></div>' +
+    '<div class="container fs-copy reveal"><div class="kicker kicker--center">' + ELV.t('fs.kicker') + '</div><h2>' + ELV.t('fs.title') + '</h2><p class="lead">' + ELV.t('fs.sub') + '</p><div class="flex mt-4" style="justify-content:center"><a class="btn btn--ghost" href="#/collections">' + ELV.t('fs.cta') + '</a></div></div></section>';
+const BB_SECTION =
+    '<section class="billboard-wrap" id="home-bb"><div class="container"><div class="bb-head reveal"><div class="kicker kicker--center">' + ELV.t('bb.kicker') + '</div><h2>' + ELV.t('bb.title') + '</h2></div>' +
+    '<div class="billboard reveal"><div class="bb-frame"><div class="bb-logo" aria-hidden="true">É</div><div class="bb-slides" id="bb-slides"></div><div class="bb-dots" id="bb-dots"></div><div class="bb-spot bb-spot--l" aria-hidden="true"></div><div class="bb-spot bb-spot--r" aria-hidden="true"></div><div class="bb-marquee" aria-hidden="true">' + BB_TRACK + '</div></div>' +
+    '<div class="bb-legs" aria-hidden="true"></div><div class="bb-base" aria-hidden="true"></div></div>' +
+    '<form class="bb-form reveal" id="bb-form"><div class="kicker">' + ELV.t('bb.write') + '</div><div class="row" style="display:flex;gap:var(--sp-2);flex-wrap:wrap"><div class="field" style="flex:0 0 190px;margin:0"><label class="visually-hidden" for="bb-name">' + ELV.t('bb.name') + '</label><input id="bb-name" name="name" maxlength="24" placeholder="' + ELV.t('bb.name') + '" required></div><div class="field" style="flex:1;min-width:220px;margin:0"><label class="visually-hidden" for="bb-msg">' + ELV.t('bb.msg') + '</label><input id="bb-msg" name="msg" maxlength="80" placeholder="' + ELV.t('bb.msg') + '" required></div><button class="btn btn--primary" type="submit">' + ELV.t('bb.send') + '</button></div></form></div></section>';
+const WALL_SECTION =
+    '<section class="section section--soft" id="home-wall"><div class="container"><div class="section-head reveal"><div class="kicker">' + ELV.t('wall.kicker') + '</div><h2>' + ELV.t('wall.title') + '</h2><div class="rule"></div></div><p class="lead reveal">' + ELV.t('wall.sub') + '</p><div class="editorial-wall">' +
+    ELV.EDITORIAL.map(e => '<figure class="reveal"><img src="' + e.img + '" alt="' + ELV.esc(e.cap) + '" loading="lazy" referrerpolicy="no-referrer"><figcaption>' + ELV.esc(e.cap) + '<span>' + ELV.esc(e.src) + '</span></figcaption></figure>').join('') +
+    '</div></div></section>';
+
 /* ---------- homepage ---------- */
 ELV.Pages.home = function () {
   const s = ELV.DB.data.settings;
@@ -2248,6 +2463,8 @@ ELV.Pages.home = function () {
     '<a class="hero-scroll" role="button" tabindex="0" onclick="document.getElementById(\'home-feat\').scrollIntoView({behavior:\'smooth\'})" aria-label="' + ELV.t('home.featured.title') + '">' + ELV.icon('chevD') + '</a>' +
     '</section>' +
 
+    '<section class="brands-band" aria-hidden="true"><div class="brands-kicker">' + ELV.t('home.brands.kicker') + '</div><div class="brands-track"><span>DIOR ✦ CHANEL ✦ HERMÈS ✦ LOUIS VUITTON ✦ GUCCI ✦ POLO RALPH LAUREN ✦ LORO PIANA ✦ BURBERRY ✦ TOM FORD ✦ PRADA ✦&nbsp;</span><span>DIOR ✦ CHANEL ✦ HERMÈS ✦ LOUIS VUITTON ✦ GUCCI ✦ POLO RALPH LAUREN ✦ LORO PIANA ✦ BURBERRY ✦ TOM FORD ✦ PRADA ✦&nbsp;</span></div></section>' +
+
     '<section class="polo-band" id="home-polo"><div class="polo-band-grid">' +
     '<div class="media"><img src="assets/img/editorial-polo.jpg" alt="' + ELV.t('home.polo.title') + '" loading="lazy"></div>' +
     '<div class="copy"><div class="orn-frame" aria-hidden="true"></div>' +
@@ -2266,6 +2483,8 @@ ELV.Pages.home = function () {
 
     '<section class="brand-statement"><div class="container reveal"><div class="kicker kicker--center">' + ELV.t('home.statement.kicker') + '</div><h2>' + ELV.sf(s.statement, 'line1', 'home.statement.line1') + ' <em>' + ELV.sf(s.statement, 'line2', 'home.statement.line2') + '</em></h2><p>' + ELV.sf(s.statement, 'body', 'home.statement.body') + '</p><a class="link-u mt-4" href="#/about" style="display:inline-block">' + ELV.t('nav.about') + '</a></div></section>' +
 
+    FS_SECTION +
+
     '<section class="silk-band" id="home-silk"><canvas id="silk-webgl" aria-hidden="true"></canvas><div class="silk-copy reveal"><div class="kicker kicker--center">' + ELV.t('cin.silk.kicker') + '</div><h2>' + ELV.t('cin.silk.title') + '</h2><p>' + ELV.t('cin.silk.sub') + '</p></div></section>' +
 
     '<section class="section"><div class="container"><div class="section-head reveal"><h2>' + ELV.t('home.best.title') + '</h2><div class="rule"></div><a class="link-u" href="#/best">' + ELV.t('home.best.cta') + '</a></div>' + ELV.gridProducts(best) + '</div></section>' +
@@ -2276,7 +2495,11 @@ ELV.Pages.home = function () {
     '<section class="section"><div class="container"><div class="news-panel"><div class="kicker kicker--center reveal">' + ELV.t('home.news.kicker') + '</div><h2 class="reveal" style="font-size:var(--fs-h2)">' + ELV.sf(s.newsletter, 'title', 'home.news.title') + '</h2><p class="lead reveal mt-3" style="margin-inline:auto">' + ELV.sf(s.newsletter, 'body', 'home.news.body') + '</p>' +
     '<form class="mt-4" onsubmit="return ELV.Pages.newsletterSubmit(this)" style="text-align:start">' +
     '<div class="row" style="display:flex;gap:var(--sp-2)"><div class="field" style="flex:1;margin:0"><label class="visually-hidden" for="nl-email">Email</label><input id="nl-email" type="email" name="email" placeholder="' + ELV.t('home.news.placeholder') + '" required></div><button class="btn btn--primary" type="submit">' + ELV.t('home.news.cta') + '</button></div>' +
-    '<label class="checkbox-row mt-3" style="color:var(--gray)"><input type="checkbox" name="consent"><span>' + ELV.t('home.news.consent') + '</span></label></form></div></div></section>';
+    '<label class="checkbox-row mt-3" style="color:var(--gray)"><input type="checkbox" name="consent"><span>' + ELV.t('home.news.consent') + '</span></label></form></div></div></section>' +
+
+    BB_SECTION +
+
+    WALL_SECTION;
   ELV.observeReveals();
 };
 ELV.Pages.newsletterSubmit = function (form) {
@@ -2385,7 +2608,7 @@ ELV.Pages.product = function ({ params }) {
     '<div class="acc mt-4"><details open><summary>' + ELV.t('pdp.desc') + '</summary><div class="acc-body">' + ELV.esc(p.description) + '</div></details>' +
     '<details><summary>' + ELV.t('pdp.material') + '</summary><div class="acc-body">' + ELV.esc(p.material) + '</div></details>' +
     '<details><summary>' + ELV.t('pdp.care') + '</summary><div class="acc-body">' + ELV.esc(p.care) + '</div></details>' +
-    '<details><summary>' + ELV.t('pdp.shipping') + '</summary><div class="acc-body">Complimentary signature delivery over ' + ELV.money(ELV.DB.data.settings.shipping.freeThreshold) + ' · 30-day returns · <a href="#/shipping" class="text-btn">' + ELV.t('pol.shipping') + '</a> · <a href="#/returns" class="text-btn">' + ELV.t('pol.returns') + '</a></div></details></div>' +
+    '<details><summary>' + ELV.t('pdp.shipping') + '</summary><div class="acc-body">' + ELV.t('pdp.shipNote', { m: ELV.money(ELV.DB.data.settings.shipping.freeThreshold) }) + ' · <a href="#/shipping" class="text-btn">' + ELV.t('pol.shipping') + '</a> · <a href="#/returns" class="text-btn">' + ELV.t('pol.returns') + '</a></div></details></div>' +
     '<div class="pdp-trust"><span class="t-item">' + ELV.icon('truck') + ELV.t('pol.shipping') + '</span><span class="t-item">' + ELV.icon('refresh') + ELV.t('pol.returns') + '</span><span class="t-item">' + ELV.icon('shield') + 'Secure test-mode payment</span></div>' +
     '<p class="form-note mt-3">' + ELV.t('pdp.sku') + ': <span class="num">' + ELV.esc(p.skuBase) + '</span></p></div>' +
     '</div></div>' +
@@ -3484,6 +3707,11 @@ ELV.Pages.adminHomepage = function () {
   ELV.adminLayout('#/admin/homepage', ELV.t('a.homepage'),
     '<form id="hp-form" style="max-width:820px">' +
     '<div class="card mb-3"><h3>' + ELV.t('a.announcement') + '</h3>' + ELV.adminField('annEnabled', 'Enabled', 'checkbox', s.announcement.enabled) + ELV.adminField('annText', 'Text', 'text', s.announcement.text) + '</div>' +
+    '<div class="card mb-3"><h3>' + ELV.t('bb.kicker') + ' — ' + ELV.t('bb.admin') + '</h3>' +
+    (s.board && s.board.announcements || []).map((a, i) => '<div class="flex-between mb-2" style="gap:1rem"><div style="flex:1"><b>' + ELV.esc(a.title) + '</b><p style="margin:0;color:var(--gray)">' + ELV.esc(a.body) + '</p><small style="color:var(--silver)">' + ELV.esc(a.date || '') + '</small></div><button type="button" class="btn btn--quiet" data-del-ann="' + i + '" aria-label="remove">' + ELV.icon('trash') + '</button></div>').join('') +
+    '<div class="form-grid mt-2">' + ELV.adminField('bbT', 'Announcement title', 'text', '') + ELV.adminField('bbB', 'Announcement body', 'text', '') + '</div>' +
+    '<h4 class="mt-4">' + ELV.t('bb.people') + ' (' + ((s.board && s.board.comments || []).length) + ')</h4>' +
+    (s.board && s.board.comments || []).map(c => '<div class="flex-between mb-2" style="gap:1rem"><p style="margin:0;flex:1"><b>' + ELV.esc(c.name) + ':</b> ' + ELV.esc(c.text) + '</p><button type="button" class="btn btn--quiet" data-del-com="' + c.id + '" aria-label="remove">' + ELV.icon('trash') + '</button></div>').join('') + '</div>' +
     '<div class="card mb-3"><h3>' + ELV.t('a.hero') + '</h3><div class="form-grid">' +
     ELV.adminField('heroKicker', 'Kicker', 'text', s.hero.kicker) + ELV.adminField('heroT1', 'Title line 1', 'text', s.hero.title1) +
     ELV.adminField('heroT2', 'Title line 2 (italic)', 'text', s.hero.title2) + ELV.adminField('heroCta1', 'CTA 1', 'text', s.hero.cta1) +
@@ -3500,6 +3728,8 @@ ELV.Pages.adminHomepage = function () {
     '<button class="btn btn--primary">' + ELV.t('a.save') + '</button></form>');
   document.getElementById('hp-form').onsubmit = e => {
     e.preventDefault();
+    const bt = (e.target.bbT ? e.target.bbT.value : '').trim(), bb = (e.target.bbB ? e.target.bbB.value : '').trim();
+    if (bt && bb) ELV.DB.tx(d => { if (!d.settings.board) d.settings.board = { announcements: [], comments: [] }; d.settings.board.announcements.push({ id: ELV.uid('ba'), title: bt, body: bb, date: new Date().toLocaleDateString('fa-IR') }); });
     const items = s.lookbook.items.map((it, i) => ({ ...it, title: e.target['lkTitle' + i].value, sub: e.target['lkSub' + i].value, img: e.target['lkImg' + i].value, col: e.target['lkCol' + i].value }));
     ELV.Settings.update({
       announcement: { enabled: e.target.annEnabled.checked, text: e.target.annText.value },
@@ -3510,6 +3740,8 @@ ELV.Pages.adminHomepage = function () {
     });
     ELV.toast(ELV.t('a.saved'), 'ok'); ELV.Header.render(); ELV.Router.rerender();
   };
+  document.querySelectorAll('[data-del-ann]').forEach(b => b.onclick = () => { ELV.DB.tx(d => d.settings.board.announcements.splice(+b.dataset.delAnn, 1)); ELV.toast(ELV.t('a.saved'), 'ok'); ELV.Router.rerender(); });
+  document.querySelectorAll('[data-del-com]').forEach(b => b.onclick = () => { ELV.DB.tx(d => { d.settings.board.comments = d.settings.board.comments.filter(c => c.id !== b.dataset.delCom); }); ELV.toast(ELV.t('a.saved'), 'ok'); ELV.Router.rerender(); });
 };
 
 /* ---------- content management (policies + FAQ) ---------- */
@@ -3707,16 +3939,24 @@ ELV.Cinema = (function () {
       vy: -(.08 + Math.random() * .30), vx: (Math.random() - .5) * .16,
       a: .25 + Math.random() * .6, tw: Math.random() * Math.PI * 2
     });
-    var t0 = performance.now();
+    var t0 = performance.now(), start = t0;
     (function loop(now) {
       if (!document.body.contains(pl) || pl.dataset.done) { S.dustRAF = 0; return; }
       if (now - t0 > 62) { /* ~32fps */
         t0 = now; ctx.clearRect(0, 0, W, H);
+        var el = (now - start) / 1000;
+        /* dust gathers into an orbit around the crest after ~1.1s — "the house awakens" */
+        var cx = W / 2, cy = H * .385, attract = el > 1.1;
         for (var i = 0; i < parts.length; i++) {
           var p = parts[i];
-          p.x += p.vx; p.y += p.vy; p.tw += .045;
-          if (p.y < -6) { p.y = H + 6; p.x = Math.random() * W; }
-          if (p.x < -6) p.x = W + 6; if (p.x > W + 6) p.x = -6;
+          if (attract) {
+            p.vx = (p.vx + (cx - p.x) * .0021 - (p.y - cy) * .0011) * .94;
+            p.vy = (p.vy + (cy - p.y) * .0021 + (p.x - cx) * .0011) * .94;
+          } else { p.tw += .045; }
+          p.x += p.vx; p.y += p.vy; if (!attract) { p.y += p.vy * .0; }
+          if (attract) p.tw += .05;
+          if (!attract && p.y < -6) { p.y = H + 6; p.x = Math.random() * W; }
+          if (!attract && p.x < -6) p.x = W + 6; if (!attract && p.x > W + 6) p.x = -6;
           var al = p.a * (.55 + .45 * Math.sin(p.tw));
           ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832);
           ctx.fillStyle = 'rgba(197,165,102,' + al.toFixed(3) + ')'; ctx.fill();
@@ -3874,7 +4114,17 @@ ELV.Cinema = (function () {
       var shard2 = new THREE.Mesh(sg, sm);
       shard2.position.set(-1.7, -1.5, -.8);
       group.add(shard2);
-      S.hero.solids = { knot: knot, shard: shard, shard2: shard2 };
+      /* orbiting gold hairline rings — the house seal in space */
+      var ringMat = new THREE.MeshPhongMaterial({ color: GOLD, specular: 0xfff4d8, shininess: 110, transparent: true, opacity: .42, emissive: 0x1a1206 });
+      var rings = [];
+      [[2.35, .22, 0], [3.05, -.30, .5], [3.85, .55, -.42]].forEach(function (cfg) {
+        var ring = new THREE.Mesh(new THREE.TorusGeometry(cfg[0], .013, 8, 150), ringMat);
+        ring.position.set(.6, .1, -3.4);
+        ring.rotation.x = Math.PI / 2 + cfg[1];
+        ring.rotation.y = cfg[2];
+        group.add(ring); rings.push(ring);
+      });
+      S.hero.solids = { knot: knot, shard: shard, shard2: shard2, rings: rings };
     }
 
     var mouse = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -3914,6 +4164,7 @@ ELV.Cinema = (function () {
           S.hero.solids.knot.rotation.y = t * .22; S.hero.solids.knot.rotation.x = Math.sin(t * .17) * .3;
           S.hero.solids.shard.rotation.y = t * .30; S.hero.solids.shard.rotation.z = t * .12;
           S.hero.solids.shard2.rotation.y = -t * .26; S.hero.solids.shard2.position.y = -1.5 + Math.sin(t * .5) * .22;
+          if (S.hero.solids.rings) S.hero.solids.rings.forEach(function (r, i) { r.rotation.z = t * .05 * (i % 2 ? -1 : 1); });
         }
         group.position.y = Math.sin(t * .3) * .06;
         renderer.render(scene, camera);
@@ -4192,46 +4443,125 @@ ELV.Cinema = (function () {
     S.chapters = { rail: rail, sync: sync };
   }
 
-  /* ================= AMBIENT SOUND (opt-in WebAudio) ================= */
+  /* ================= AMBIENT SOUND — procedural luxury score (opt-in) =================
+     Chord progression (Am9 · Fmaj7 · Cmaj9 · Gsus6) + celesta plucks in A-minor
+     pentatonic through a generated-impulse reverb. Nothing plays until the
+     user explicitly enables it. */
   function buildSound() {
-    var st = ELV.store.get('prefs', {}).elvSound === true;
     var api = {
-      ctx: null, master: null, on: false,
+      ctx: null, master: null, bus: null, timers: [], step: 0, on: false,
+      CHORDS: [
+        [110.00, 261.63, 329.63, 493.88],   /* Am9  */
+        [ 87.31, 220.00, 261.63, 329.63],   /* Fmaj7*/
+        [130.81, 329.63, 392.00, 493.88],   /* Cmaj9*/
+        [ 98.00, 246.94, 293.66, 440.00]    /* Gsus6*/
+      ],
+      PENTA: [659.25, 783.99, 880.00, 987.77, 1174.66, 1318.51],
+      impulse: function (ctx, sec, decay) {
+        var rate = ctx.sampleRate, len = Math.floor(rate * sec), buf = ctx.createBuffer(2, len, rate);
+        for (var c = 0; c < 2; c++) { var d = buf.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+        return buf;
+      },
       start: function () {
-        if (this.ctx) { this.ctx.resume && this.ctx.resume(); this.on = true; return; }
+        var self = this;
+        if (this.ctx) { this.ctx.resume && this.ctx.resume(); this.runScheduler(); this.on = true; return; }
         var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
         var ctx = new AC(); this.ctx = ctx;
         var master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-        this.master = master;
-        /* warm pad: A2 + E3 + gentle fifth, filtered */
-        [[110, .045], [164.81, .032], [220, .02]].forEach(function (f) {
-          var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f[0];
-          var g = ctx.createGain(); g.gain.value = f[1];
-          var lfo = ctx.createOscillator(); lfo.frequency.value = .07 + Math.random() * .05;
-          var lg = ctx.createGain(); lg.gain.value = f[1] * .5;
-          lfo.connect(lg); lg.connect(g.gain);
-          var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 760;
-          o.connect(g); g.connect(lp); lp.connect(master);
-          o.start(); lfo.start();
-        });
-        /* air: filtered noise, very low */
-        var len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
-        for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * .12;
-        var nz = ctx.createBufferSource(); nz.buffer = buf; nz.loop = true;
-        var nf = ctx.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 620; nf.Q.value = .6;
-        var ng = ctx.createGain(); ng.gain.value = .05;
-        nz.connect(nf); nf.connect(ng); ng.connect(master); nz.start();
+        var bus = ctx.createGain(); bus.gain.value = 1;
+        var conv = ctx.createConvolver(); conv.buffer = this.impulse(ctx, 2.8, 2.6);
+        var wet = ctx.createGain(); wet.gain.value = .38;
+        bus.connect(master); bus.connect(conv); conv.connect(wet); wet.connect(master);
+        this.master = master; this.bus = bus;
+        /* warm air bed */
+        var len = ctx.sampleRate * 2, nbuf = ctx.createBuffer(1, len, ctx.sampleRate), nd = nbuf.getChannelData(0);
+        for (var i = 0; i < len; i++) nd[i] = (Math.random() * 2 - 1) * .12;
+        var nz = ctx.createBufferSource(); nz.buffer = nbuf; nz.loop = true;
+        var nf = ctx.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 560; nf.Q.value = .5;
+        var ng = ctx.createGain(); ng.gain.value = .035;
+        nz.connect(nf); nf.connect(ng); ng.connect(bus); nz.start();
+        this.runScheduler();
         this.on = true;
+        this.loadVoice();
+      },
+      /* Persian female vocalise (شور) — auto-detects assets/audio/voice-fa.mp3;
+         drop a real Persian female track there and the House replaces the vocalise */
+      loadVoice: function () {
+        var self = this;
+        if (self.voiceBuf) { if (self.on) self.playVoice(); return; }
+        if (self.voiceFailed) return;
+        fetch('assets/audio/voice-fa.mp3')
+          .then(function (r) { if (!r.ok) throw new Error('no voice asset'); return r.arrayBuffer(); })
+          .then(function (b) { return self.ctx.decodeAudioData(b); })
+          .then(function (buf) { self.voiceBuf = buf; self.voiceReady = true; if (self.on) self.playVoice(); })
+          .catch(function () { self.voiceFailed = true; });
+      },
+      playVoice: function () {
+        if (!this.voiceBuf || !this.ctx || this.voiceSrc) return;
+        var src = this.ctx.createBufferSource(); src.buffer = this.voiceBuf; src.loop = true;
+        var g = this.ctx.createGain(); g.gain.setValueAtTime(.0001, this.ctx.currentTime);
+        g.gain.setTargetAtTime(.55, this.ctx.currentTime, 2.4);
+        src.connect(g); g.connect(this.bus);
+        this.voiceSrc = src; this.voiceGain = g; src.start();
+      },
+      stopVoice: function () {
+        if (!this.voiceSrc) return;
+        var s = this.voiceSrc, g = this.voiceGain;
+        g.gain.cancelScheduledValues(this.ctx.currentTime);
+        g.gain.setTargetAtTime(.0001, this.ctx.currentTime, .9);
+        this.voiceSrc = null;
+        setTimeout(function () { try { s.stop(); } catch (e) {} }, 3500);
+      },
+      runScheduler: function () {
+        var self = this;
+        this.stopScheduler();
+        this.playChord();
+        this.timers.push(setInterval(function () { self.playChord(); }, 7600));
+        (function pluckLoop() {
+          self.timers.push(setTimeout(function () {
+            if (self.on && self.ctx && !document.hidden) self.pluck();
+            pluckLoop();
+          }, 1300 + Math.random() * 1700));
+        })();
+      },
+      stopScheduler: function () { this.timers.forEach(function (t) { clearInterval(t); clearTimeout(t); }); this.timers = []; },
+      playChord: function () {
+        if (!this.ctx || !this.on) return;
+        var ctx = this.ctx, chord = this.CHORDS[this.step % this.CHORDS.length]; this.step++;
+        var t = ctx.currentTime;
+        chord.forEach(function (f, idx) {
+          [0, 5.5].forEach(function (det) {
+            var o = ctx.createOscillator(); o.type = idx === 0 ? 'sine' : 'triangle'; o.frequency.value = f; o.detune.value = det;
+            var g = ctx.createGain(); g.gain.setValueAtTime(.0001, t);
+            g.gain.linearRampToValueAtTime(idx === 0 ? .05 : .014, t + 2.4);
+            g.gain.setValueAtTime(idx === 0 ? .05 : .014, t + 4.6);
+            g.gain.linearRampToValueAtTime(.0001, t + 7.5);
+            var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 820;
+            o.connect(g); g.connect(lp); lp.connect(this.bus);
+            o.start(t); o.stop(t + 7.6);
+          }, this);
+        }, this);
+      },
+      pluck: function () {
+        if (!this.ctx || !this.on) return;
+        var ctx = this.ctx, t = ctx.currentTime;
+        var f = this.PENTA[Math.floor(Math.random() * this.PENTA.length)] * (Math.random() < .25 ? .5 : 1);
+        var o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = f;
+        var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2.01;
+        var g = ctx.createGain(); g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.0001, t + 1.9);
+        var g2 = ctx.createGain(); g2.gain.setValueAtTime(.016, t); g2.gain.exponentialRampToValueAtTime(.0001, t + 1.2);
+        var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 420;
+        o.connect(g); g.connect(hp); o2.connect(g2); g2.connect(hp); hp.connect(this.bus);
+        o.start(t); o.stop(t + 2); o2.start(t); o2.stop(t + 1.3);
       },
       set: function (on) {
         this.on = !!on;
-        if (this.on) this.start();
+        if (this.on) this.start(); else { this.stopScheduler(); this.stopVoice(); }
         if (this.master && this.ctx) {
           var g = this.master.gain, ctx = this.ctx;
           g.cancelScheduledValues(ctx.currentTime);
-          g.setTargetAtTime(this.on ? .85 : 0, ctx.currentTime, .8);
+          g.setTargetAtTime(this.on ? .8 : 0, ctx.currentTime, .7);
         }
-        if (!this.on && this.ctx) { /* keep ctx, silence */ }
         var prefs = ELV.store.get('prefs', {}); prefs.elvSound = this.on; ELV.store.set('prefs', prefs);
         syncBtn();
       },
@@ -4297,11 +4627,203 @@ ELV.Cinema = (function () {
     }).catch(function () {});
   }
 
+  /* ================= 3D TILT CARDS + GOLD FLIGHT ================= */
+  function initTilt() {
+    if (!FINE || MOBILE || REDUCED) return;
+    var SEL = '.product-card, .collection-card, .lookbook-grid figure';
+    document.addEventListener('pointermove', function (e) {
+      var card = e.target.closest && e.target.closest(SEL);
+      document.querySelectorAll('.tilt-on').forEach(function (el) {
+        if (el === card) return;
+        el.classList.remove('tilt-on'); el.style.transform = 'translate(0,0)';
+      });
+      if (!card || isAdmin()) return;
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      card.classList.add('tilt-on');
+      card.style.transform = 'perspective(950px) rotateX(' + (-py * 4.6).toFixed(2) + 'deg) rotateY(' + (px * 5.6).toFixed(2) + 'deg)';
+      card.style.setProperty('--mx', (px * 100 + 50).toFixed(1) + '%');
+      card.style.setProperty('--my', (py * 100 + 50).toFixed(1) + '%');
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () {
+      document.querySelectorAll('.tilt-on').forEach(function (el) { el.classList.remove('tilt-on'); el.style.transform = 'translate(0,0)'; });
+    }, true);
+  }
+  function initFlight() {
+    if (REDUCED) return;
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('#add-btn, .card-add, [data-quickadd]');
+      if (!btn || isAdmin()) return;
+      var cart = document.getElementById('cart-count') || document.querySelector('.header-actions .icon-btn--bag');
+      if (!cart) return;
+      var fr = btn.getBoundingClientRect(), tr = cart.getBoundingClientRect();
+      var fly = document.createElement('div'); fly.className = 'cart-fly';
+      fly.style.left = (fr.left + fr.width / 2) + 'px'; fly.style.top = (fr.top + fr.height / 2) + 'px';
+      document.body.appendChild(fly);
+      var dx = (tr.left + tr.width / 2) - (fr.left + fr.width / 2), dy = (tr.top + tr.height / 2) - (fr.top + fr.height / 2);
+      try {
+        fly.animate([
+          { transform: 'translate(0,0) scale(1)', opacity: 1 },
+          { transform: 'translate(' + dx * .5 + 'px,' + (dy * .5 - 70) + 'px) scale(.85)', opacity: 1, offset: .5 },
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.22)', opacity: .35 }
+        ], { duration: 760, easing: 'cubic-bezier(.45,0,.2,1)' }).onfinish = function () { fly.remove(); };
+      } catch (er) { fly.remove(); }
+    }, true);
+  }
+
+  /* ================= TEHRAN LIFE — night, reading lamp, weather, clock ================= */
+  S.life = { night: false, wx: 'clear', lamp: false };
+  function tehranNow() {
+    try {
+      var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+      return { h: +p.find(function (x) { return x.type === 'hour'; }).value, m: +p.find(function (x) { return x.type === 'minute'; }).value };
+    } catch (e) { var d = new Date(); return { h: d.getHours(), m: d.getMinutes() }; }
+  }
+  function computeLife() {
+    var t = tehranNow();
+    S.life.night = t.h >= 19 || t.h < 6;
+    var cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem('elv.wx') || 'null'); } catch (e) {}
+    if (cached && (Date.now() - cached.ts < 600000)) { finishLife(cached.wx, cached.isDay); return; }
+    var ctrl = new AbortController(); setTimeout(function () { ctrl.abort(); }, 4500);
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=35.6892&longitude=51.389&current=weather_code,is_day&timezone=Asia%2FTehran', { signal: ctrl.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var code = j.current.weather_code, isDay = !!j.current.is_day;
+        var wx = (code >= 71 && code <= 77) || code === 85 || code === 86 ? 'snow' : ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) ? 'rain' : 'clear');
+        try { sessionStorage.setItem('elv.wx', JSON.stringify({ ts: Date.now(), wx: wx, isDay: isDay })); } catch (e) {}
+        finishLife(wx, isDay);
+      })
+      .catch(function () {
+        /* offline demo path: deterministic Tehran pseudo-weather by date */
+        var dt = new Date(), seed = dt.getDate() * 3 + dt.getMonth(), winter = [11, 0, 1].indexOf(dt.getMonth()) >= 0;
+        var wx = seed % 9 === 0 ? 'rain' : (winter && seed % 5 === 0 ? 'snow' : 'clear');
+        finishLife(wx, null);
+      });
+  }
+  function finishLife(wx, isDay) {
+    if (isDay === false) S.life.night = true;
+    S.life.wx = wx || 'clear';
+    applyLife();
+  }
+  function applyLife() {
+    document.body.classList.toggle('is-night', S.life.night);
+    document.body.classList.toggle('lamp-on', S.life.lamp && S.life.night);
+    document.body.classList.toggle('wx-rain', S.life.wx === 'rain');
+    document.body.classList.toggle('wx-snow', S.life.wx === 'snow');
+    document.body.classList.toggle('wx-on', S.life.wx !== 'clear');
+    var b = document.getElementById('lamp-btn');
+    if (b) b.classList.toggle('is-on', S.life.lamp && S.life.night);
+    clockTick();
+    if (S.life.night && !S.life.lamp && !S.lifeHinted) {
+      S.lifeHinted = true;
+      try { ELV.toast(ELV.t('life.nightHint'), 'ok', 6000); } catch (e) {}
+    }
+  }
+  function clockTick() {
+    var el = document.getElementById('tehran-clock'); if (!el) return;
+    var t = tehranNow();
+    var hh = (t.h < 10 ? '0' : '') + t.h, mm = (t.m < 10 ? '0' : '') + t.m;
+    el.textContent = ELV.t('life.clock', { t: hh + ':' + mm, p: ELV.t(S.life.night ? 'life.night' : 'life.day'), w: ELV.t('life.wx.' + S.life.wx) });
+  }
+  function lampToggle(btn) {
+    if (!S.life.night) { try { ELV.toast(ELV.t('life.day'), 'ok'); } catch (e) {} return false; }
+    S.life.lamp = !S.life.lamp;
+    applyLife();
+    if (btn) btn.setAttribute('aria-pressed', S.life.lamp ? 'true' : 'false');
+    return false;
+  }
+  function trackLamp() {
+    document.addEventListener('pointermove', function (e) {
+      if (!S.life.night || !S.life.lamp) return;
+      document.documentElement.style.setProperty('--lx', e.clientX + 'px');
+      document.documentElement.style.setProperty('--ly', e.clientY + 'px');
+    }, { passive: true });
+  }
+  function wxCanvas() {
+    if (REDUCED) return;
+    var cv = document.getElementById('wx-canvas'); if (!cv) return;
+    var ctx = cv.getContext('2d'); if (!ctx) return;
+    var dprv = Math.min(devicePixelRatio || 1, 1.5), W, H, drops = [], mode = null;
+    function build() {
+      var MOB = innerWidth < 700; drops = [];
+      if (S.life.wx === 'rain') { var n = MOB ? 70 : 150; for (var i = 0; i < n; i++) drops.push({ x: Math.random() * W, y: Math.random() * H, l: (10 + Math.random() * 16) * dprv, v: (9 + Math.random() * 7) * dprv, o: .16 + Math.random() * .25 }); }
+      else if (S.life.wx === 'snow') { var n2 = MOB ? 50 : 110; for (var j = 0; j < n2; j++) drops.push({ x: Math.random() * W, y: Math.random() * H, r: (1 + Math.random() * 2.4) * dprv, v: (0.7 + Math.random() * 1.1) * dprv, ph: Math.random() * 6.28, o: .35 + Math.random() * .45 }); }
+    }
+    function size() { W = cv.width = innerWidth * dprv; H = cv.height = innerHeight * dprv; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px'; build(); }
+    size(); window.addEventListener('resize', size);
+    (function loop() {
+      requestAnimationFrame(loop);
+      if (document.hidden || !document.body.classList.contains('wx-on')) { ctx.clearRect(0, 0, W, H); mode = null; return; }
+      if (mode !== S.life.wx) { mode = S.life.wx; build(); }
+      ctx.clearRect(0, 0, W, H);
+      var night = S.life.night, i;
+      if (mode === 'rain') {
+        ctx.strokeStyle = night ? 'rgba(150,170,200,.34)' : 'rgba(168,186,214,.42)'; ctx.lineWidth = 1;
+        for (i = 0; i < drops.length; i++) { var d = drops[i]; d.y += d.v; d.x += d.v * .18; if (d.y > H + 20) { d.y = -20; d.x = Math.random() * W; }
+          ctx.globalAlpha = d.o; ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - d.l * .22, d.y - d.l); ctx.stroke(); }
+      } else if (mode === 'snow') {
+        ctx.fillStyle = night ? 'rgba(225,232,242,.8)' : 'rgba(240,244,250,.9)';
+        for (i = 0; i < drops.length; i++) { var s = drops[i]; s.ph += .014; s.y += s.v; s.x += Math.sin(s.ph) * .7; if (s.y > H + 6) { s.y = -6; s.x = Math.random() * W; }
+          ctx.globalAlpha = s.o; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill(); }
+      }
+      ctx.globalAlpha = 1;
+    })();
+  }
+
+  /* ================= HOUSE BILLBOARD — announcements + voices rotator ================= */
+  function billboard() {
+    var box = document.getElementById('bb-slides'); if (!box || isAdmin()) return;
+    var d = ELV.DB.data.settings.board || { announcements: [], comments: [] };
+    var slides = (d.announcements || []).map(function (a) { return { tag: ELV.t('bb.admin'), title: a.title, body: a.body, meta: a.date || '' }; })
+      .concat((d.comments || []).map(function (c) { return { tag: ELV.t('bb.people'), title: c.name, body: c.text, meta: c.at || '' }; }));
+    if (!slides.length) slides = [{ tag: 'ÉLÉVÉ', title: 'ÉLÉVÉ', body: ELV.t('bb.soon'), meta: '' }];
+    box.innerHTML = slides.map(function (sl, i) {
+      return '<div class="bb-slide' + (i === 0 ? ' active' : '') + '"><div class="bb-tag">' + ELV.esc(sl.tag) + '</div><h3>' + ELV.esc(sl.title) + '</h3><p>' + ELV.esc(sl.body) + '</p><div class="bb-meta">' + ELV.esc(sl.meta) + '</div></div>';
+    }).join('');
+    var dots = document.getElementById('bb-dots');
+    if (dots) dots.innerHTML = slides.map(function (_, i) { return '<i class="' + (i === 0 ? 'on' : '') + '"></i>'; }).join('');
+    var idx = 0, wrap = document.querySelector('.billboard');
+    clearInterval(S.bbTimer);
+    if (slides.length > 1) S.bbTimer = setInterval(function () {
+      if (document.hidden || (wrap && wrap.matches(':hover'))) return;
+      var els = box.children, ds = dots ? dots.children : [];
+      if (!els.length) return;
+      els[idx].classList.remove('active'); if (ds[idx]) ds[idx].classList.remove('on');
+      idx = (idx + 1) % els.length;
+      els[idx].classList.add('active'); if (ds[idx]) ds[idx].classList.add('on');
+    }, 5600);
+  }
+  function bindBillboardForm() {
+    var f = document.getElementById('bb-form'); if (!f) return;
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var name = (f.name.value || '').trim(), msg = (f.msg.value || '').trim();
+      if (!name || !msg) return false;
+      ELV.DB.tx(function (d) {
+        if (!d.settings.board) d.settings.board = { announcements: [], comments: [] };
+        if (!d.settings.board.comments) d.settings.board.comments = [];
+        d.settings.board.comments.push({ id: ELV.uid('bc'), name: name, text: msg, at: new Date().toLocaleDateString('fa-IR') });
+      });
+      try { ELV.toast(ELV.t('bb.ok'), 'ok'); } catch (er) {}
+      f.reset(); billboard();
+      var bb = document.querySelector('.billboard');
+      if (bb) { bb.classList.remove('flash-on'); void bb.offsetWidth; bb.classList.add('flash-on'); }
+      return false;
+    };
+  }
+
   function init() {
     if (S.booted) return; S.booted = true;
     preloaderDust();
     buildSound();
     buildCursor();
+    initTilt();
+    initFlight();
+    computeLife();
+    trackLamp();
+    wxCanvas();
+    setInterval(clockTick, 20000);
     /* keep sound button icon in sync after every header render */
     try {
       var origRender = ELV.Header.render.bind(ELV.Header);
@@ -4314,6 +4836,8 @@ ELV.Cinema = (function () {
       ELV.Router.rerender = function () { var r = origRerender(); onRoute(); return r; };
     } catch (e) {}
     chrome();
+    billboard();
+    bindBillboardForm();
     if (onHome()) { ensureHero(); ensureSilk(); ensureStories(); }
     /* hero dust fallback for tier C */
     if (TIER === 'C') { var d = document.querySelector('.hero-dust'); if (d) d.classList.add('is-live'); }
@@ -4322,6 +4846,8 @@ ELV.Cinema = (function () {
   function onRoute() {
     if (!S.booted) return;
     if (S.chapters && S.chapters.sync) S.chapters.sync();
+    billboard();
+    bindBillboardForm();
     if (onHome()) {
       ensureHero(); ensureSilk();
       disposeStories(); /* view was wiped; rebuild after paint */
@@ -4339,7 +4865,7 @@ ELV.Cinema = (function () {
     /* frames self-guard on document.hidden; nothing needed here */
   });
 
-  return { init: init, onRoute: onRoute, soundToggle: soundToggle, tier: function () { return TIER; } };
+  return { init: init, onRoute: onRoute, soundToggle: soundToggle, lampToggle: lampToggle, life: S.life, applyLife: applyLife, sound: function () { return S.sound; }, tier: function () { return TIER; } };
 })();
 
 /* ================================================================
@@ -4419,6 +4945,7 @@ ELV.Preloader = {
     const onLoad = () => once(() => setTimeout(finish, Math.max(120, 1900 - (Date.now() - t0))));
     if (document.readyState === 'complete') onLoad();
     else window.addEventListener('load', onLoad, { once: true });
+    pl.addEventListener('pointerdown', () => once(onLoad), { once: true }); /* tap to skip */
     setTimeout(() => once(onLoad), 2450); /* hard cap */
   }
 };
