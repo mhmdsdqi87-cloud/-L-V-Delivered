@@ -10,18 +10,28 @@ const js = (expr) => { try { return ab('eval "(()=>{return (' + esc(expr) + ')})
 const jsRun = (stmts) => { try { return ab('eval "(()=>{' + esc(stmts) + '})()"'); } catch (e) { return 'EVAL_ERROR: ' + e.message.slice(0, 100); } };
 const check = (name, ok, detail = '') => { results.push({ name, ok: !!ok, detail }); console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail ? '  [' + detail + ']' : '')); };
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const waitPl = async () => { for (let i = 0; i < 44; i++) { if (js("(!document.getElementById('preloader') || document.getElementById('preloader').classList.contains('done'))") === 'true') return true; await sleep(400); } return false; };
 
 (async () => {
   /* ---------- fresh session ---------- */
   ab('open "' + BASE + '"');
-  await sleep(800);
+  await sleep(600);
   ab('storage local clear');
   ab('open "' + BASE + '?fresh=' + Date.now() + '"');
   await sleep(1200);
+  await waitPl();
   ab('errors --clear');
   await sleep(200);
 
   check('app boots without JS errors', ab('errors').length === 0, ab('errors').slice(0, 120));
+  check('background: burgundy polo artwork on body', js("getComputedStyle(document.body).backgroundImage.indexOf('polo-bg.jpg')>=0") === 'true');
+  check('preloader: 8-second cinematic duration', js("ELV.Preloader.DUR === 8000") === 'true');
+  jsRun("try{sessionStorage.removeItem('elv-pl')}catch(e){} void 0");
+  ab('open "' + BASE + '?plchk=' + Date.now() + '"');
+  await sleep(700);
+  check('preloader: polo artwork background layer', js("!!document.querySelector('.pl-bg')") === 'true');
+  check('preloader: percent counter running', parseInt(js("document.querySelector('.pl-count b').textContent")) >= 0);
+  await waitPl();
   check('homepage hero renders', js("!!document.querySelector('.hero-media img')") === 'true');
   check('homepage product grids render', parseInt(js("document.querySelectorAll('.product-card').length")) >= 10);
   check('cart badge hidden when empty', js("document.getElementById('cart-count').hidden") === 'true');
@@ -41,7 +51,8 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   await sleep(300);
   check('trends: close destroys iframe', js("!document.querySelector('#trends-stage iframe')") === 'true');
 
-  check('cinema: hero WebGL canvas mounted', js("!!document.getElementById('hero-webgl')") === 'true');
+  check('cinema: welcome-kit hero video mounted', js("!!document.getElementById('hero-video')") === 'true');
+  check('cinema: hero video sources the cinematic mp4', js("(function(){var v=document.getElementById('hero-video');if(!v)return false;var q=v.querySelector('source');return ((v.currentSrc||'')+(q?q.src:'')).indexOf('welcome-kit.mp4')>=0;})()") === 'true');
   check('cinema: chapter rail mounted on home', js("!!document.getElementById('chapter-rail')") === 'true');
   check('life: weather canvas + night veil + Tehran clock', js("!!document.getElementById('wx-canvas') && !!document.getElementById('night-veil') && document.getElementById('tehran-clock').textContent.length > 4") === 'true');
   jsRun("ELV.Cinema.life.night = true; ELV.Cinema.applyLife(); void 0");
