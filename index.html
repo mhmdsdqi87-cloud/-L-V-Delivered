@@ -904,6 +904,34 @@ body.is-night .tehran-clock{color:#e6d0a0;border-color:rgba(224,205,162,.5);box-
   .bb-slide{transition:none}
 }
 
+/* ---- ELV.Trends — موزیکِ ترندِ روز ---- */
+.trends-scrim{position:fixed;inset:0;z-index:1400;display:none}
+.trends-scrim.open{display:block}
+.trends-scrim .scrim{position:absolute;inset:0;background:rgba(6,10,20,.74);backdrop-filter:blur(6px)}
+.trends-panel{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(430px,100%);background:linear-gradient(180deg,#0d1526 0%,#0a0f1c 100%);color:#f2f0ea;border-inline-start:1px solid rgba(197,165,102,.35);box-shadow:0 0 90px rgba(0,0,0,.55);overflow-y:auto;padding:1.1rem 1rem 1.4rem;transform:translateX(105%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+[dir="rtl"] .trends-panel{transform:translateX(-105%)}
+.trends-scrim.open .trends-panel{transform:translateX(0)}
+.trends-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;padding-bottom:.9rem;border-bottom:1px solid rgba(197,165,102,.25);margin-bottom:.9rem}
+.trends-title{display:flex;align-items:center;gap:.5rem;margin:0;font-size:1.15rem;color:#e0cda2;letter-spacing:.02em}
+.trends-title svg{width:1.1rem;height:1.1rem;color:#c5a566;flex:none}
+.trends-sub{margin:.25rem 0 0;color:#b7bfcc;font-size:.8rem}
+.trends-stage-wrap{margin:.2rem 0 .8rem;padding:.7rem;background:rgba(197,165,102,.07);border:1px solid rgba(197,165,102,.3);border-radius:16px}
+.trends-now{margin:0 0 .5rem;color:#e0cda2;font-size:.82rem;font-weight:700}
+.trends-stage iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.trends-stop{margin-top:.5rem;width:100%;padding:.5rem;border:1px solid rgba(197,165,102,.4);border-radius:10px;background:transparent;color:#e0cda2;cursor:pointer;font:inherit;font-size:.85rem}
+.trends-stop:hover{background:rgba(197,165,102,.15)}
+.trends-note{margin:.2rem 0 .9rem;color:#8b93a3;font-size:.72rem;line-height:1.6}
+.trends-sec h3{margin:.9rem 0 .55rem;color:#c5a566;font-size:.95rem;letter-spacing:.06em}
+.trends-sec h3::after{content:"";display:block;margin-top:.35rem;height:1px;background:linear-gradient(90deg,rgba(197,165,102,.45),transparent)}
+.trend-row{display:flex;align-items:center;gap:.7rem;width:100%;margin-bottom:.5rem;padding:.55rem .65rem;background:rgba(255,255,255,.03);border:1px solid rgba(197,165,102,.16);border-radius:14px;cursor:pointer;text-align:start;font:inherit;color:inherit;transition:border-color .25s,background .25s,transform .25s}
+.trend-row:hover{border-color:rgba(197,165,102,.7);background:rgba(197,165,102,.08);transform:translateY(-1px)}
+.trend-row.active{border-color:#c5a566;background:rgba(197,165,102,.14)}
+.trend-thumb{width:84px;height:47px;object-fit:cover;border-radius:9px;flex:none;background:#191f2c}
+.trend-meta{min-width:0;flex:1}
+.trend-title{display:block;color:#faf9f5;font-weight:700;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trend-artist{display:block;margin-top:.15rem;color:#b7bfcc;font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trend-tag{flex:none;font-size:.68rem;color:#e0cda2;border:1px solid rgba(197,165,102,.35);border-radius:999px;padding:.15rem .5rem;background:rgba(197,165,102,.08)}
+.trends-updated{margin-top:1rem;text-align:center;color:#8b93a3;font-size:.72rem}
 </style>
 </head>
 <body>
@@ -1050,7 +1078,7 @@ ELV.I18N = {
     'cin.silk.kicker':'The Atelier','cin.silk.title':'Cloth in motion','cin.silk.sub':'Silk answers light and air — watch the weave breathe.',
     'cin.explore':'EXPLORE','cin.view':'VIEW',
     'cin.soundOn':'Ambient sound on — mute any time from the header.','cin.soundOff':'Ambient sound muted.',
-    'cin.soundStateOn':'Sound: On','cin.soundStateOff':'Sound: Off',
+    'cin.soundStateOn':'Sound: On','cin.soundStateOff':'Sound: Off','trends.open':'Trending music of the day','trends.title':'Trending Today','trends.sub':'Hand-picked from Instagram & global trends','trends.updated':'Updated: 19 Dec 2026','trends.secFa':'Iran','trends.secGlobal':'Global','trends.note':'Plays via the official YouTube embed','trends.pauseNote':'The ambient score pauses while a trend is playing','trends.nowPlaying':'Now playing',
     'unit.money':'Toman','home.brands.kicker':'In the company of the great houses',
     'pdp.shipNote':'Complimentary signature delivery over {m} · 30-day returns',
     'ann.close':'Dismiss announcement',
@@ -1097,7 +1125,7 @@ ELV.I18N = {
     'cin.silk.kicker':'آتلیه','cin.silk.title':'پارچه در حرکت','cin.silk.sub':'ابریشم به نور و هوا پاسخ می‌دهد — تار و پود را در تنفس تماشا کنید.',
     'cin.explore':'کاوش','cin.view':'دیدن',
     'cin.soundOn':'صدای محیطی فعال شد — هر زمان از هدر قابل قطع است.','cin.soundOff':'صدای محیطی قطع شد.',
-    'cin.soundStateOn':'صدا: روشن','cin.soundStateOff':'صدا: خاموش',
+    'cin.soundStateOn':'صدا: روشن','cin.soundStateOff':'صدا: خاموش','trends.open':'موزیکِ ترندِ روز','trends.title':'موزیکِ ترندِ روز','trends.sub':'برگزیدهٔ ترندهای اینستا و جهان','trends.updated':'به‌روزرسانی: ۲۸ آذر ۱۴۰۵','trends.secFa':'ایران','trends.secGlobal':'جهان','trends.note':'پخش از طریق امبد رسمی یوتیوب','trends.pauseNote':'حین پخشِ ترند، صدای محیطی متوقف می‌شود','trends.nowPlaying':'در حال پخش',
     'unit.money':'تومان','home.brands.kicker':'در هم‌نشینی با خانه‌های بزرگِ مد',
     'pdp.shipNote':'ارسال امضادار رایگان برای سفارش‌های بالای {m} · بازگشتِ ۳۰ روزه',
     'ann.close':'بستن اعلان',
@@ -2033,6 +2061,7 @@ ELV.icon = (function () {
     chevD: '<path d="M6 9l6 6 6-6"/>',
     soundOn: '<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.3 5.7a9 9 0 0 1 0 12.6"/>',
     soundOff: '<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/>',
+    musicNote: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
     lamp: '<path d="M9 4h6l2.6 7H6.4z"/><path d="M12 11v6"/><path d="M8 21h8"/><path d="M9 17.5h6"/>',
     chevL: '<path d="M15 6l-6 6 6 6"/>',
     chevR: '<path d="M9 6l6 6-6 6"/>',
@@ -2097,6 +2126,7 @@ ELV.Header = {
       '<nav class="header-nav" aria-label="Primary">' + nav.map(([h, l]) => '<a href="' + h + '"' + (location.hash === h || (h !== '#/' && location.hash.startsWith(h)) ? ' aria-current="page"' : '') + '>' + l + '</a>').join('') + '</nav>' +
       '<div class="header-actions">' +
       '<button class="icon-btn icon-btn--sound" id="sound-btn" aria-label="' + ELV.t('nav.sound') + '" aria-pressed="false" onclick="return ELV.Cinema.soundToggle(this)">' + ELV.icon('soundOff') + '</button>' +
+      '<button class="icon-btn icon-btn--sound" id="trends-btn" aria-label="' + ELV.t('trends.open') + '" title="' + ELV.t('trends.open') + '" onclick="return ELV.Trends.open()">' + ELV.icon('musicNote') + '</button>' +
       '<button class="icon-btn icon-btn--lamp" id="lamp-btn" aria-label="' + ELV.t('nav.lamp') + '" aria-pressed="false" onclick="return ELV.Cinema.lampToggle(this)">' + ELV.icon('lamp') + '</button>' +
       '<button class="icon-btn" aria-label="' + ELV.t('nav.search') + '" onclick="ELV.Header.toggleSearch()">' + ELV.icon('search') + '</button>' +
       '<button class="icon-btn" aria-label="' + ELV.t('nav.wishlist') + '" onclick="ELV.Router.go(\'#/account/wishlist\')">' + ELV.icon('heart') + (ELV.Wishlist.list().length ? '<span class="count">' + ELV.Wishlist.list().length + '</span>' : '') + '</button>' +
@@ -3889,6 +3919,104 @@ ELV.Pages.adminDiagnostics = function () {
    custom cursor, magnetic buttons, ambient sound, preloader dust.
    Graceful degradation: tier A (desktop GPU) / B (light) / C (CSS+2D).
    ================================================================ */
+ELV.Trends = (function () {
+  'use strict';
+  var FA = [
+    { t: 'تو را دوست دارم', a: 'فرهاد', v: 'KZwR4lU637Q', g: 'وایرال اینستا' },
+    { t: 'ای شاخهٔ نبات', a: 'ابوالفضل اسماعیل‌نژاد — غزل حافظ', v: '5Z28np-qhXc', g: 'ترند عروسی' },
+    { t: 'چشم خمار هزار هزار دیدم', a: 'ستار', v: '1aqgmS47SM8', g: 'ریلز' },
+    { t: 'دیدی بهم', a: 'خجسته', v: 'ijC_LqaC1mY', g: 'آودیو رسمی' },
+    { t: 'تو شاهکارِ خدایی', a: 'ساواش', v: 'DNDlJfoS8E4', g: 'ترند ریلز' }
+  ];
+  var GL = [
+    { t: 'Amour plastique', a: 'Videoclub', v: '5NjJLFI_oYs', g: 'چالش فرانسوی' },
+    { t: 'Labour', a: 'Paris Paloma', v: 'jvU4xWsN7-A', g: 'Reels' },
+    { t: 'Callaíta', a: 'Bad Bunny', v: 'acEOASYioGY', g: 'لاتین' },
+    { t: 'Last Christmas', a: 'Wham!', v: 'E8gmARGvPlI', g: 'زمستان' },
+    { t: 'Asaldey', a: 'Husan', v: 'cIH460io6_Y', g: 'وایرال رقص' }
+  ];
+  var built = false, playing = null;
+  function row(tr) {
+    return '<button type="button" class="trend-row" data-v="' + tr.v + '" onclick="return ELV.Trends.play(this)" aria-label="' + ELV.esc(tr.t) + ' — ' + ELV.esc(tr.a) + '">' +
+      '<img class="trend-thumb" loading="lazy" alt="" src="https://i.ytimg.com/vi/' + tr.v + '/mqdefault.jpg">' +
+      '<span class="trend-meta"><span class="trend-title">' + ELV.esc(tr.t) + '</span><span class="trend-artist">' + ELV.esc(tr.a) + '</span></span>' +
+      '<span class="trend-tag">' + ELV.esc(tr.g) + '</span></button>';
+  }
+  function build() {
+    var root = document.createElement('div');
+    root.id = 'trends-scrim';
+    root.innerHTML =
+      '<div class="scrim" onclick="return ELV.Trends.close()"></div>' +
+      '<section class="trends-panel" id="trends-panel" role="dialog" aria-modal="true" aria-label="' + ELV.t('trends.title') + '">' +
+        '<header class="trends-head">' +
+          '<div><h2 class="trends-title">' + ELV.icon('musicNote') + ELV.t('trends.title') + '</h2>' +
+          '<p class="trends-sub">' + ELV.t('trends.sub') + '</p></div>' +
+          '<button type="button" class="icon-btn" aria-label="' + ELV.t('nav.close') + '" onclick="return ELV.Trends.close()">' + ELV.icon('close') + '</button>' +
+        '</header>' +
+        '<div class="trends-stage-wrap" id="trends-stage-wrap" hidden>' +
+          '<p class="trends-now">' + ELV.t('trends.nowPlaying') + ': <span id="trends-now-title"></span></p>' +
+          '<div id="trends-stage"></div>' +
+          '<button type="button" class="trends-stop" onclick="return ELV.Trends.stop()">' + ELV.t('nav.close') + '</button>' +
+        '</div>' +
+        '<p class="trends-note">' + ELV.t('trends.pauseNote') + ' · ' + ELV.t('trends.note') + '</p>' +
+        '<section class="trends-sec"><h3>' + ELV.t('trends.secFa') + '</h3>' + FA.map(row).join('') + '</section>' +
+        '<section class="trends-sec"><h3>' + ELV.t('trends.secGlobal') + '</h3>' + GL.map(row).join('') + '</section>' +
+        '<p class="trends-updated">' + ELV.t('trends.updated') + '</p>' +
+      '</section>';
+    document.body.appendChild(root);
+    built = true;
+  }
+  function pauseAmbient() {
+    try {
+      if (ELV.store.get('prefs', {}).elvSound) {
+        var b = document.getElementById('sound-btn');
+        if (b) ELV.Cinema.soundToggle(b);
+      }
+    } catch (e) {}
+  }
+  function play(btn) {
+    var v = btn.getAttribute('data-v');
+    if (playing === v) { stop(); return false; }
+    pauseAmbient();
+    var w = document.getElementById('trends-stage-wrap');
+    w.hidden = false;
+    document.getElementById('trends-stage').innerHTML =
+      '<iframe src="https://www.youtube-nocookie.com/embed/' + v + '?autoplay=1&rel=0&modestbranding=1" title="ÉLÉVÉ — ' + ELV.t('trends.title') + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    document.getElementById('trends-now-title').textContent = btn.querySelector('.trend-title').textContent;
+    var rows = document.querySelectorAll('.trend-row.active');
+    for (var i = 0; i < rows.length; i++) rows[i].classList.remove('active');
+    btn.classList.add('active');
+    playing = v;
+    try { w.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    return false;
+  }
+  function stop() {
+    playing = null;
+    var w = document.getElementById('trends-stage-wrap');
+    if (w) w.hidden = true;
+    var st = document.getElementById('trends-stage');
+    if (st) st.innerHTML = '';
+    var rows = document.querySelectorAll('.trend-row.active');
+    for (var i = 0; i < rows.length; i++) rows[i].classList.remove('active');
+    return false;
+  }
+  function open() {
+    if (!built) build();
+    document.getElementById('trends-scrim').classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+    return false;
+  }
+  function close() {
+    stop();
+    var r = document.getElementById('trends-scrim');
+    if (r) r.classList.remove('open');
+    document.documentElement.style.overflow = '';
+    return false;
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  return { open: open, close: close, play: play, stop: stop };
+})();
+
 ELV.Cinema = (function () {
   'use strict';
 

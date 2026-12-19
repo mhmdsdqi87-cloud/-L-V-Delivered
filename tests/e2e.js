@@ -25,6 +25,22 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   check('homepage hero renders', js("!!document.querySelector('.hero-media img')") === 'true');
   check('homepage product grids render', parseInt(js("document.querySelectorAll('.product-card').length")) >= 10);
   check('cart badge hidden when empty', js("document.getElementById('cart-count').hidden") === 'true');
+
+  /* ---------- trending music (ELV.Trends) ---------- */
+  check('trends: music-note button present in header', js("!!document.getElementById('trends-btn')") === 'true');
+  jsRun("ELV.Trends.open()");
+  await sleep(500);
+  check('trends: drawer opens', js("document.getElementById('trends-scrim').classList.contains('open')") === 'true');
+  check('trends: drawer lists 10 tracks (5 FA + 5 global)', parseInt(js("document.querySelectorAll('.trend-row').length")) === 10);
+  check('trends: thumbnails lazy-loaded', parseInt(js("document.querySelectorAll('.trend-thumb[loading=lazy]').length")) === 10);
+  jsRun("document.querySelector('.trend-row').click()");
+  await sleep(400);
+  check('trends: click embeds YouTube iframe', js("!!document.querySelector('#trends-stage iframe')") === 'true');
+  check('trends: embed is youtube-nocookie with autoplay', js("(function(){var f=document.querySelector('#trends-stage iframe');return !!f && f.src.indexOf('https://www.youtube-nocookie.com/embed/')===0 && f.src.indexOf('autoplay=1')>0;})()") === 'true');
+  jsRun("ELV.Trends.close()");
+  await sleep(300);
+  check('trends: close destroys iframe', js("!document.querySelector('#trends-stage iframe')") === 'true');
+
   check('cinema: hero WebGL canvas mounted', js("!!document.getElementById('hero-webgl')") === 'true');
   check('cinema: chapter rail mounted on home', js("!!document.getElementById('chapter-rail')") === 'true');
   check('life: weather canvas + night veil + Tehran clock', js("!!document.getElementById('wx-canvas') && !!document.getElementById('night-veil') && document.getElementById('tehran-clock').textContent.length > 4") === 'true');
