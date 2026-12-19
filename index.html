@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ÉLÉVÉ — The Art of Modern Dressing</title>
-<meta name="description" content="ÉLÉVÉ is a contemporary luxury fashion house. Discover refined tailoring, knitwear and evening pieces crafted for the modern wardrobe.">
+<title>ÉLÉVÉ — هنرِ پوشیدنِ مدرن | خانه کوتور</title>
+<meta name="description" content="ÉLÉVÉ خانه کوتور معاصر است؛ خیاطیِ ظریف، پشم، ابریشم و کشمیر — برای گاردروبی که از فصل فراتر می‌ماند. خرید آنلاین با قیمت‌گذاری ریال و روایت ادیتوریال.">
 <meta name="robots" content="index,follow">
 <meta property="og:site_name" content="ÉLÉVÉ">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ÉLÉVÉ — The Art of Modern Dressing">
-<meta property="og:description" content="Contemporary luxury fashion. Refined tailoring, knitwear and evening pieces.">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="ÉLÉVÉ — هنرِ پوشیدنِ مدرن">
+<meta property="og:description" content="خانه کوتور ÉLÉVÉ؛ سیلوئت‌های خیاطی‌شده و متریال نجیب — کپسول سوارکاری پاییز–زمستان.">
 <meta property="og:image" content="assets/img/hero-equestrian.jpg">
 <link rel="canonical" id="meta-canonical" href="./">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230D1526'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23C5A566' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&family=Vazirmatn:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/est.css">
 <style>
 /* ÉLÉVÉ design system — injected below */
 
@@ -661,6 +663,7 @@ html[dir="rtl"] .toggle input:checked+.track::after{transform:translateX(-18px)}
 }
 @media (max-width:640px){
   .icon-btn{width:36px;height:36px}
+  .icon-btn--sound{display:none}
   .header-actions{gap:0}
   .brand{font-size:1.3rem;letter-spacing:.28em;padding-inline-end:.28em}
   .header-inner{height:62px;gap:var(--sp-2)}
@@ -683,10 +686,80 @@ html[dir="rtl"] .toggle input:checked+.track::after{transform:translateX(-18px)}
   .reveal{opacity:1;transform:none}
 }
 
+/* ================================================================
+   ÉLÉVÉ — Cinema layer (preloader dust, WebGL hero, silk band,
+   chapter rail, custom cursor, progress hairline)
+   ================================================================ */
+#pl-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#preloader .pl-inner{position:relative;z-index:1}
+.pl-bless{margin-top:var(--sp-3);font-family:'Estedad','Vazirmatn',sans-serif;font-size:.92rem;font-weight:300;letter-spacing:.42em;color:rgba(224,205,162,.72);opacity:0;animation:pl-bless-in 1.6s cubic-bezier(.2,.7,.2,1) 1.85s forwards}
+@keyframes pl-bless-in{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+#preloader.instant .pl-bless{animation:none;opacity:1}
+.pl-word{position:relative}
+.pl-word::after{content:"";position:absolute;inset:-6px -14px;background:linear-gradient(105deg,transparent 42%,rgba(224,205,162,.30) 50%,transparent 58%);transform:translateX(-130%);animation:pl-sweep 2.8s cubic-bezier(.4,0,.2,1) .4s 2;pointer-events:none}
+@keyframes pl-sweep{to{transform:translateX(130%)}}
+
+#hero-webgl{position:absolute;inset:-8% 0;width:100%;height:116%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.8s ease .35s}
+#view.hero-go #hero-webgl{opacity:1}
+.hero-dust{position:absolute;inset:-8% 0;z-index:0;pointer-events:none;opacity:0;background:
+  radial-gradient(2px 2px at 18% 30%,rgba(224,205,162,.85) 45%,transparent 55%),
+  radial-gradient(1.6px 1.6px at 72% 22%,rgba(197,165,102,.8) 45%,transparent 55%),
+  radial-gradient(1.4px 1.4px at 40% 68%,rgba(224,205,162,.7) 45%,transparent 55%),
+  radial-gradient(2.2px 2.2px at 86% 60%,rgba(197,165,102,.75) 45%,transparent 55%),
+  radial-gradient(1.5px 1.5px at 10% 74%,rgba(224,205,162,.65) 45%,transparent 55%),
+  radial-gradient(1.8px 1.8px at 58% 44%,rgba(197,165,102,.7) 45%,transparent 55%);
+  background-size:340px 340px,420px 420px,300px 300px,460px 460px,380px 380px,400px 400px}
+.hero-dust.is-live{opacity:.5;animation:dust-drift 34s linear infinite}
+@keyframes dust-drift{to{background-position:-140px -190px,120px -140px,-90px 150px,160px 120px,-120px -110px,90px 160px}}
+
+.silk-band{position:relative;min-height:clamp(420px,66vh,700px);display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--navy-800);isolation:isolate}
+#silk-webgl{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.silk-band::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 90% at 50% 50%,transparent 62%,rgba(10,15,28,.42) 100%);pointer-events:none}
+.silk-copy{position:relative;z-index:2;text-align:center;max-width:720px;padding:var(--sp-6) var(--sp-4)}
+.silk-copy .kicker{color:var(--champagne)}
+.silk-copy h2{font-family:'Estedad','Vazirmatn',sans-serif;font-weight:300;font-size:clamp(1.7rem,3.6vw,2.6rem);color:var(--pearl);margin:.4rem 0 .8rem}
+.silk-copy p{color:var(--silver);font-size:.95rem;line-height:2}
+
+/* cinema reveals need clipping frames so scaled media never causes layout overflow */
+.collection-card,.lookbook-grid figure,.polo-band .media,.product-card{overflow:hidden}
+.collection-card img,.lookbook-grid figure img,.polo-band .media img,.product-card img{will-change:transform}
+
+#chapter-rail{position:fixed;inset-inline-end:24px;top:50%;transform:translateY(-50%);z-index:64;display:none;flex-direction:column;gap:16px}
+#chapter-rail a{width:9px;height:9px;border-radius:50%;border:1px solid rgba(197,165,102,.45);background:transparent;transition:all .35s cubic-bezier(.2,.7,.2,1);position:relative}
+#chapter-rail a:hover{border-color:var(--champagne);transform:scale(1.3)}
+#chapter-rail a.on{background:var(--champagne);border-color:var(--champagne);transform:scale(1.35);box-shadow:0 0 0 5px rgba(197,165,102,.14),0 0 12px rgba(197,165,102,.45)}
+#cin-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;background:linear-gradient(90deg,rgba(197,165,102,.25),var(--champagne),rgba(224,205,162,.6));transform:scaleX(0);transform-origin:left center;pointer-events:none}
+[dir="rtl"] #cin-progress{transform-origin:right center}
+
+.icon-btn--sound.is-on{color:var(--champagne);border-color:rgba(197,165,102,.5)}
+.mg-active{transition:transform .16s cubic-bezier(.2,.7,.2,1);will-change:transform}
+
+.cur-dot,.cur-ring{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .3s}
+.cur-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--champagne);box-shadow:0 0 8px rgba(197,165,102,.8)}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1px solid rgba(197,165,102,.55);transition:opacity .3s,width .3s,height .3s,margin .3s,border-color .3s,background-color .3s}
+.cur-ring .cur-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Jost',sans-serif;font-size:8.5px;letter-spacing:.24em;color:var(--champagne);opacity:0;transition:opacity .25s;white-space:nowrap}
+.cur-ring.is-link{width:52px;height:52px;margin:-26px 0 0 -26px;border-color:var(--champagne);background:rgba(197,165,102,.08)}
+.cur-ring.is-media{width:74px;height:74px;margin:-37px 0 0 -37px;border-color:rgba(224,205,162,.85);background:rgba(10,15,28,.22);backdrop-filter:blur(2px)}
+.cur-ring.is-media .cur-label{opacity:1}
+.cur-dot.is-hidden,.cur-ring.is-hidden{opacity:0!important}
+body.cur-on a,body.cur-on button,body.cur-on [role="button"],body.cur-on label{cursor:none}
+body.cur-on input,body.cur-on textarea,body.cur-on select{cursor:auto}
+
+@media (max-width:860px){
+  #chapter-rail{display:none!important}
+  .silk-band{min-height:380px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pl-word::after{animation:none}
+  .hero-dust.is-live{animation:none;opacity:.35}
+  #hero-webgl{opacity:.85;transition:none}
+}
+
 </style>
 </head>
 <body>
 <div id="preloader" aria-hidden="true">
+  <canvas id="pl-canvas"></canvas>
   <div class="pl-inner">
     <div class="pl-emblem"><svg viewBox="0 0 200 200" fill="none">
       <circle cx="100" cy="100" r="94" stroke="rgba(197,165,102,.4)" stroke-width="1" data-draw style="--pd:.05s" pathLength="1"/>
@@ -709,6 +782,7 @@ html[dir="rtl"] .toggle input:checked+.track::after{transform:translateX(-18px)}
     <div class="pl-word" role="text" aria-label="ÉLÉVÉ"><span style="--pd:.9s">É</span><span style="--pd:1s">L</span><span style="--pd:1.1s">É</span><span style="--pd:1.2s">V</span><span style="--pd:1.3s">É</span></div>
     <div class="pl-sub">Maison de Couture · Est. 2026</div>
     <div class="pl-tag">هنرِ پوشیدنِ مدرن</div>
+    <div class="pl-bless">خانه‌ای برای ظرافت</div>
     <div class="pl-bar"><i></i></div>
   </div>
 </div>
@@ -815,7 +889,12 @@ ELV.hmac = (key, msg) => {
 /* ---------- i18n ---------- */
 ELV.I18N = {
   en: {
-    'nav.shop':'Shop','nav.men':'Men','nav.women':'Women','nav.new':'New Arrivals','nav.collections':'Collections','nav.best':'Best Sellers','nav.about':'About','nav.contact':'Contact','nav.account':'Account','nav.wishlist':'Wishlist','nav.bag':'Shopping Bag','nav.search':'Search','nav.menu':'Menu','nav.close':'Close','nav.admin':'Admin Panel','nav.logout':'Sign Out','nav.login':'Sign In','nav.register':'Register',
+    'nav.shop':'Shop','nav.men':'Men','nav.women':'Women','nav.new':'New Arrivals','nav.collections':'Collections','nav.best':'Best Sellers','nav.about':'About','nav.contact':'Contact','nav.account':'Account','nav.wishlist':'Wishlist','nav.bag':'Shopping Bag','nav.search':'Search','nav.menu':'Menu','nav.close':'Close','nav.admin':'Admin Panel','nav.logout':'Sign Out','nav.login':'Sign In','nav.register':'Register','nav.sound':'Ambient sound',
+    'cin.ch1':'The Entrance','cin.ch2':'Philosophy','cin.ch3':'Curated','cin.ch4':'The Craft','cin.ch5':'Best Sellers','cin.ch6':'Editorial',
+    'cin.silk.kicker':'The Atelier','cin.silk.title':'Cloth in motion','cin.silk.sub':'Silk answers light and air — watch the weave breathe.',
+    'cin.explore':'EXPLORE','cin.view':'VIEW',
+    'cin.soundOn':'Ambient sound on — mute any time from the header.','cin.soundOff':'Ambient sound muted.',
+    'cin.soundStateOn':'Sound: On','cin.soundStateOff':'Sound: Off',
     'ann.close':'Dismiss announcement',
     'hero.kicker':'Autumn — Winter Collection','hero.title1':'The Art of','hero.title2':'Modern Dressing','hero.sub':'Contemporary silhouettes, honest materials and precise tailoring — designed for a wardrobe that outlives the season.','hero.cta1':'Explore Collection','hero.cta2':'Discover the Brand',
     'home.featured.kicker':'Featured Collections','home.featured.title':'Curated by the House','home.featured.cta':'Explore','home.featured.all':'View all collections',
@@ -851,7 +930,12 @@ ELV.I18N = {
     'misc.loading':'Loading…','misc.qty':'Qty','misc.remove':'Remove','misc.optional':'optional','misc.of':'of'
   },
   fa: {
-    'nav.shop':'فروشگاه','nav.men':'مردانه','nav.women':'زنانه','nav.new':'تازه‌ها','nav.collections':'کالکشن‌ها','nav.best':'پرفروش‌ها','nav.about':'درباره','nav.contact':'تماس','nav.account':'حساب','nav.wishlist':'علاقه‌مندی‌ها','nav.bag':'سبد خرید','nav.search':'جستجو','nav.menu':'منو','nav.close':'بستن','nav.admin':'پنل مدیریت','nav.logout':'خروج','nav.login':'ورود','nav.register':'ثبت‌نام',
+    'nav.shop':'فروشگاه','nav.men':'مردانه','nav.women':'زنانه','nav.new':'تازه‌ها','nav.collections':'کالکشن‌ها','nav.best':'پرفروش‌ها','nav.about':'درباره','nav.contact':'تماس','nav.account':'حساب','nav.wishlist':'علاقه‌مندی‌ها','nav.bag':'سبد خرید','nav.search':'جستجو','nav.menu':'منو','nav.close':'بستن','nav.admin':'پنل مدیریت','nav.logout':'خروج','nav.login':'ورود','nav.register':'ثبت‌نام','nav.sound':'صدای محیطی',
+    'cin.ch1':'ورود','cin.ch2':'فلسفه','cin.ch3':'منتخب','cin.ch4':'صنعتگری','cin.ch5':'برگزیده','cin.ch6':'ادیتوریال',
+    'cin.silk.kicker':'آتلیه','cin.silk.title':'پارچه در حرکت','cin.silk.sub':'ابریشم به نور و هوا پاسخ می‌دهد — تار و پود را در تنفس تماشا کنید.',
+    'cin.explore':'کاوش','cin.view':'دیدن',
+    'cin.soundOn':'صدای محیطی فعال شد — هر زمان از هدر قابل قطع است.','cin.soundOff':'صدای محیطی قطع شد.',
+    'cin.soundStateOn':'صدا: روشن','cin.soundStateOff':'صدا: خاموش',
     'ann.close':'بستن اعلان',
     'hero.kicker':'کالکشن پاییز — زمستان','hero.title1':'هنر','hero.title2':'پوشیدنِ مدرن','hero.sub':'سیلوئت‌های معاصر، متریال صادقانه و دوختِ دقیق — طراحی‌شده برای گاردروبی که از فصل فراتر می‌رود.','hero.cta1':'مشاهده کالکشن','hero.cta2':'آشنایی با برند',
     'home.featured.kicker':'کالکشن‌های منتخب','home.featured.title':'انتخاب خانه','home.featured.cta':'مشاهده','home.featured.all':'همه کالکشن‌ها',
@@ -900,7 +984,7 @@ ELV.store = {
   del(k) { localStorage.removeItem('eleve.' + k); }
 };
 
-ELV.state = { locale: ELV.store.get('prefs', { locale: 'en' }).locale || 'en' };
+ELV.state = { locale: ELV.store.get('prefs', { locale: 'fa' }).locale || 'fa' };
 ELV.setLocale = loc => {
   ELV.state.locale = loc;
   ELV.store.set('prefs', { locale: loc });
@@ -999,8 +1083,8 @@ const daysAgo = n => new Date(Date.now() - n * 86400000).toISOString();
 
 ELV.SEED = {
   settings: {
-    storeName: 'ÉLÉVÉ', tagline: 'The Art of Modern Dressing', currency: 'USD', localeDefault: 'en',
-    announcement: { enabled: true, text: 'Complimentary signature shipping on orders over $500 · Autumn–Winter 2026' },
+    storeName: 'ÉLÉVÉ', tagline: 'هنرِ پوشیدنِ مدرن', currency: 'IRR', localeDefault: 'fa',
+    announcement: { enabled: true, text: 'ارسالِ امضادارِ خانه برای سفارش‌های ممتاز · پاییز–زمستان ۱۴۰۵' },
     hero: { custom: false, kicker: 'Autumn — Winter Collection', title1: 'The Art of', title2: 'Modern Dressing', sub: 'Contemporary silhouettes, honest materials and precise tailoring — designed for a wardrobe that outlives the season.', cta1: 'EXPLORE COLLECTION', cta2: 'DISCOVER THE BRAND', image: IMG + 'hero-equestrian.jpg' },
     statement: { custom: false, kicker: 'Our Philosophy', line1: 'We believe elegance is', line2: 'restraint, not excess.', body: 'ÉLÉVÉ designs garments with disciplined silhouettes and enduring materials — pieces intended to be worn for a decade, not a season. Every seam is considered; nothing is decorative without purpose.' },
     newsletter: { custom: false, title: 'Join the House list', body: 'Receive private previews, collection releases and editorial stories. No noise — only what matters.' },
@@ -1222,7 +1306,7 @@ ELV.Seeder = {
     });
     const orders = ELV.buildOrders();
     const counters = { order: orders.length, payment: orders.length };
-    const payments = orders.filter(o => o.paymentRef).map(o => ({ id: o.paymentRef, orderId: o.id, provider: 'demo', status: o.paymentStatus, amount: o.total, currency: 'USD', intentAt: o.placedAt, capturedAt: o.placedAt, logs: [ { at: o.placedAt, event: 'intent.created' }, { at: o.placedAt, event: 'callback.verified' }, { at: o.placedAt, event: 'order.marked_paid' } ] }));
+    const payments = orders.filter(o => o.paymentRef).map(o => ({ id: o.paymentRef, orderId: o.id, provider: 'demo', status: o.paymentStatus, amount: o.total, currency: ELV.SEED.settings.currency, intentAt: o.placedAt, capturedAt: o.placedAt, logs: [ { at: o.placedAt, event: 'intent.created' }, { at: o.placedAt, event: 'callback.verified' }, { at: o.placedAt, event: 'order.marked_paid' } ] }));
     this.data = {
       meta: { seedVersion: ELV.SEED_VERSION, seededAt: now },
       settings: ELV.clone(S.settings), categories: ELV.clone(S.categories), collections: ELV.clone(S.collections),
@@ -1757,6 +1841,8 @@ ELV.icon = (function () {
     laurel: '<path d="M7 20C5 14 6 8 11 4"/><path d="M7.2 15.5c2.6-.4 4.2-1.9 4.8-4.5M8 10.5c2-1 3.1-2.6 3.4-5.2"/>',
     crest: '<path d="M12 2l8 2.4V12c0 4.8-3.3 8-8 9.8C7.3 20 4 16.8 4 12V4.4z"/><path d="M9.2 15.5V12a2.8 2.8 0 0 1 5.6 0v3.5"/><path d="M12 5.2l.8 1.6 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8L9.4 7.1l1.8-.3z"/>',
     chevD: '<path d="M6 9l6 6 6-6"/>',
+    soundOn: '<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.3 5.7a9 9 0 0 1 0 12.6"/>',
+    soundOff: '<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/>',
     chevL: '<path d="M15 6l-6 6 6 6"/>',
     chevR: '<path d="M9 6l6 6-6 6"/>',
     trash: '<path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/>',
@@ -1819,6 +1905,7 @@ ELV.Header = {
       '<a href="#/" class="brand">ÉLÉVÉ</a></div>' +
       '<nav class="header-nav" aria-label="Primary">' + nav.map(([h, l]) => '<a href="' + h + '"' + (location.hash === h || (h !== '#/' && location.hash.startsWith(h)) ? ' aria-current="page"' : '') + '>' + l + '</a>').join('') + '</nav>' +
       '<div class="header-actions">' +
+      '<button class="icon-btn icon-btn--sound" id="sound-btn" aria-label="' + ELV.t('nav.sound') + '" aria-pressed="false" onclick="return ELV.Cinema.soundToggle(this)">' + ELV.icon('soundOff') + '</button>' +
       '<button class="icon-btn" aria-label="' + ELV.t('nav.search') + '" onclick="ELV.Header.toggleSearch()">' + ELV.icon('search') + '</button>' +
       '<button class="icon-btn" aria-label="' + ELV.t('nav.wishlist') + '" onclick="ELV.Router.go(\'#/account/wishlist\')">' + ELV.icon('heart') + (ELV.Wishlist.list().length ? '<span class="count">' + ELV.Wishlist.list().length + '</span>' : '') + '</button>' +
       '<button class="icon-btn" aria-label="' + ELV.t('nav.account') + '" onclick="ELV.Router.go(\'' + (u ? '#/account' : '#/login') + '\')">' + ELV.icon('user') + '</button>' +
@@ -1838,6 +1925,7 @@ ELV.Header = {
       (u ? '<a class="m-sub" href="#/account" onclick="ELV.Header.mobileNav(false)">' + ELV.t('nav.account') + '</a>' + (u.role === 'admin' ? '<a class="m-sub" href="#/admin" onclick="ELV.Header.mobileNav(false)">' + ELV.t('nav.admin') + '</a>' : '') + '<button class="m-sub" onclick="ELV.Header.logout()">' + ELV.t('nav.logout') + '</button>'
         : '<a class="m-sub" href="#/login" onclick="ELV.Header.mobileNav(false)">' + ELV.t('nav.login') + '</a><a class="m-sub" href="#/register" onclick="ELV.Header.mobileNav(false)">' + ELV.t('nav.register') + '</a>') +
       '<button class="m-sub" onclick="ELV.setLocale(\'' + (ELV.state.locale === 'en' ? 'fa' : 'en') + '\');ELV.Header.mobileNav(false)">' + (ELV.state.locale === 'en' ? 'فارسی' : 'English') + '</button>' +
+      '<button class="m-sub" onclick="return ELV.Cinema.soundToggle(this)">' + ELV.t(ELV.store.get('prefs', {}).elvSound ? 'cin.soundStateOn' : 'cin.soundStateOff') + '</button>' +
       '</div></div></div>';
     this.bindSearch();
     this.updateCounts();
@@ -2142,6 +2230,7 @@ ELV.Pages.home = function () {
   document.getElementById('view').innerHTML =
     '<section class="hero" id="top">' +
     '<div class="hero-media"><img src="' + H.image + '" alt="ÉLÉVÉ — ' + ELV.t('home.hero.kicker') + '" fetchpriority="high"></div>' +
+    '<canvas id="hero-webgl" aria-hidden="true"></canvas><div class="hero-dust" aria-hidden="true"></div>' +
     '<div class="hero-veil"></div><div class="hero-pattern"></div><div class="hero-frame" aria-hidden="true"></div>' +
     '<div class="container hero-inner"><div class="hero-copy">' +
     '<div class="hero-crest" aria-hidden="true" style="--hd:.05s">' + ELV.icon('crest') + '</div>' +
@@ -2176,6 +2265,8 @@ ELV.Pages.home = function () {
     '<section class="marquee" aria-hidden="true"><div class="marquee-track"><span>' + marq + '</span><span>' + marq + '</span></div></section>' +
 
     '<section class="brand-statement"><div class="container reveal"><div class="kicker kicker--center">' + ELV.t('home.statement.kicker') + '</div><h2>' + ELV.sf(s.statement, 'line1', 'home.statement.line1') + ' <em>' + ELV.sf(s.statement, 'line2', 'home.statement.line2') + '</em></h2><p>' + ELV.sf(s.statement, 'body', 'home.statement.body') + '</p><a class="link-u mt-4" href="#/about" style="display:inline-block">' + ELV.t('nav.about') + '</a></div></section>' +
+
+    '<section class="silk-band" id="home-silk"><canvas id="silk-webgl" aria-hidden="true"></canvas><div class="silk-copy reveal"><div class="kicker kicker--center">' + ELV.t('cin.silk.kicker') + '</div><h2>' + ELV.t('cin.silk.title') + '</h2><p>' + ELV.t('cin.silk.sub') + '</p></div></section>' +
 
     '<section class="section"><div class="container"><div class="section-head reveal"><h2>' + ELV.t('home.best.title') + '</h2><div class="rule"></div><a class="link-u" href="#/best">' + ELV.t('home.best.cta') + '</a></div>' + ELV.gridProducts(best) + '</div></section>' +
 
@@ -3561,6 +3652,697 @@ ELV.Pages.adminDiagnostics = function () {
 };
 
 /* ================================================================
+   ÉLÉVÉ — Cinema layer: WebGL hero (golden particles, silk ribbon,
+   gilded sculpture), silk-band shader, GSAP scroll storytelling,
+   custom cursor, magnetic buttons, ambient sound, preloader dust.
+   Graceful degradation: tier A (desktop GPU) / B (light) / C (CSS+2D).
+   ================================================================ */
+ELV.Cinema = (function () {
+  'use strict';
+
+  var REDUCED = false, FINE = false, MOBILE = false;
+  try { REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches; FINE = matchMedia('(pointer: fine)').matches; MOBILE = innerWidth < 861; } catch (e) {}
+  var MEM = (navigator.deviceMemory || 4);
+  var TIER = REDUCED ? 'C' : (MOBILE ? 'B' : (MEM >= 8 ? 'A' : 'B'));
+
+  var CDN = {
+    three: 'https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js',
+    gsap: 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js',
+    st: 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js'
+  };
+
+  var S = {
+    hero: null, silk: null, cursor: null, sound: null,
+    chapters: null, stories: null, progressRAF: 0, dustRAF: 0,
+    booted: false, gsapReady: false
+  };
+
+  /* ---------------- helpers ---------------- */
+  function webglOK() {
+    try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); }
+    catch (e) { return false; }
+  }
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script'); s.src = src; s.async = true;
+      s.onload = res; s.onerror = function () { rej(new Error('cdn:' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function onHome() { try { return ELV.Router.parse().path === '/'; } catch (e) { return false; } }
+  function isAdmin() { try { return ELV.Router.parse().path.indexOf('/admin') === 0; } catch (e) { return false; } }
+  function gold(c) { return c; }
+  var GOLD = 0xc5a566, GOLD_L = 0xe0cda2, NAVY = 0x0a0f1c, NAVY_2 = 0x0d1526, PEARL = 0xf2f0ea;
+
+  /* ================= PRELOADER — golden dust (2D, ultra light) ================= */
+  function preloaderDust() {
+    var pl = document.getElementById('preloader'); if (!pl) return;
+    var cv = document.getElementById('pl-canvas'); if (!cv || REDUCED) return;
+    var ctx = cv.getContext('2d'); if (!ctx) return;
+    var W, H, parts = [], N = MOBILE ? 60 : 110;
+    function size() { W = cv.width = cv.offsetWidth * Math.min(devicePixelRatio || 1, 1.5); H = cv.height = cv.offsetHeight * Math.min(devicePixelRatio || 1, 1.5); }
+    size();
+    for (var i = 0; i < N; i++) parts.push({
+      x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.7,
+      vy: -(.08 + Math.random() * .30), vx: (Math.random() - .5) * .16,
+      a: .25 + Math.random() * .6, tw: Math.random() * Math.PI * 2
+    });
+    var t0 = performance.now();
+    (function loop(now) {
+      if (!document.body.contains(pl) || pl.dataset.done) { S.dustRAF = 0; return; }
+      if (now - t0 > 62) { /* ~32fps */
+        t0 = now; ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          p.x += p.vx; p.y += p.vy; p.tw += .045;
+          if (p.y < -6) { p.y = H + 6; p.x = Math.random() * W; }
+          if (p.x < -6) p.x = W + 6; if (p.x > W + 6) p.x = -6;
+          var al = p.a * (.55 + .45 * Math.sin(p.tw));
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+          ctx.fillStyle = 'rgba(197,165,102,' + al.toFixed(3) + ')'; ctx.fill();
+          if (p.r > 1.6) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 2.6, 0, 6.2832); ctx.fillStyle = 'rgba(224,205,162,' + (al * .10).toFixed(3) + ')'; ctx.fill(); }
+        }
+      }
+      S.dustRAF = requestAnimationFrame(loop);
+    })(t0);
+  }
+
+  /* ================= HERO — Three.js scene ================= */
+  var HERO_VERT_PART = [
+    'attribute float aSeed;',
+    'uniform float uTime; uniform float uPix;',
+    'varying float vA; varying float vSeed;',
+    'void main(){',
+    '  vec3 p = position;',
+    '  p.y += sin(uTime*.14 + aSeed*6.2831)*.55;',
+    '  p.x += sin(uTime*.10 + aSeed*12.0)*.42;',
+    '  vec4 mv = modelViewMatrix * vec4(p,1.);',
+    '  float dist = -mv.z;',
+    '  gl_PointSize = (8.0 + aSeed*18.0) * uPix / max(dist,.6);',
+    '  vA = (.30 + .55 * (0.5 + 0.5*sin(uTime*(0.6+aSeed*1.4) + aSeed*40.0)));',
+    '  vSeed = aSeed;',
+    '  gl_Position = projectionMatrix * mv;',
+    '}'
+  ].join('\n');
+  var HERO_FRAG_PART = [
+    'precision mediump float;',
+    'varying float vA; varying float vSeed;',
+    'void main(){',
+    '  vec2 c = gl_PointCoord - .5;',
+    '  float d = length(c);',
+    '  if(d > .5) discard;',
+    '  float core = smoothstep(.5, .06, d);',
+    '  vec3 gold = vec3(.773,.647,.400); vec3 pearl = vec3(.949,.941,.918);',
+    '  vec3 col = mix(gold, pearl, step(.86, vSeed));',
+    '  float a = core * vA * (.5 + .5*core);',
+    '  gl_FragColor = vec4(col, a);',
+    '}'
+  ].join('\n');
+
+  var RIB_VERT = [
+    'uniform float uTime; uniform float uAmp;',
+    'varying vec3 vN; varying vec3 vPos; varying float vW;',
+    'void main(){',
+    '  vec3 p = position;',
+    '  float w1 = sin(p.x*1.05 + uTime*.85);',
+    '  float w2 = sin(p.x*2.20 - uTime*.62 + p.y*1.4);',
+    '  float w3 = sin(p.y*3.10 + uTime*1.05);',
+    '  float dz = (w1*.42 + w2*.20 + w3*.14) * uAmp;',
+    '  p.z += dz;',
+    '  float dx = cos(p.x*1.05 + uTime*.85)*1.05*.42 + cos(p.x*2.20 - uTime*.62 + p.y*1.4)*2.20*.20;',
+    '  float dy = cos(p.y*3.10 + uTime*1.05)*3.10*.14 + cos(p.x*2.20 - uTime*.62 + p.y*1.4)*1.4*.20;',
+    '  vN = normalize(vec3(-dx, -dy, 1.0));',
+    '  vW = w1*.5 + w3*.5;',
+    '  vPos = p;',
+    '  gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.);',
+    '}'
+  ].join('\n');
+  var RIB_FRAG = [
+    'precision mediump float;',
+    'uniform vec3 uCam; uniform float uTime;',
+    'varying vec3 vN; varying vec3 vPos; varying float vW;',
+    'void main(){',
+    '  vec3 V = normalize(uCam - vPos);',
+    '  vec3 L = normalize(vec3(.5,.8,.7));',
+    '  vec3 H = normalize(L + V);',
+    '  float spec = pow(max(dot(vN,H),0.0), 42.0);',
+    '  float diff = max(dot(vN,L),0.0);',
+    '  vec3 deep = vec3(.20,.15,.06); vec3 gold = vec3(.773,.647,.400); vec3 lite = vec3(.878,.804,.635);',
+    '  vec3 col = mix(deep, gold, diff*.60 + .16);',
+    '  col += lite * spec * .80;',
+    '  col += gold * smoothstep(.5,1.0,vW) * .08;',
+    '  float fres = pow(1.0 - max(dot(vN,V),0.0), 2.4);',
+    '  col += vec3(.88,.78,.55) * fres * .26;',
+    '  gl_FragColor = vec4(col, .58);',
+    '}'
+  ].join('\n');
+
+  function disposeHero() {
+    var h = S.hero; if (!h) return;
+    try { h.io && h.io.disconnect(); h.ro && h.ro.disconnect(); cancelAnimationFrame(h.raf); h.renderer.dispose(); h.renderer.forceContextLoss && h.renderer.forceContextLoss(); } catch (e) {}
+    S.hero = null;
+  }
+
+  function buildHero(canvas, THREE) {
+    if (S.hero && S.hero.canvas === canvas) return;
+    disposeHero();
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: TIER === 'A', powerPreference: 'high-performance' }); }
+    catch (e) { canvas.style.display = 'none'; return; }
+    var DPR = Math.min(window.devicePixelRatio || 1, TIER === 'A' ? 1.8 : 1.35);
+    renderer.setPixelRatio(DPR);
+    renderer.setClearColor(0x000000, 0);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(42, 1, .1, 60);
+    camera.position.set(0, .15, 8.2);
+
+    scene.add(new THREE.AmbientLight(0x2a3450, .9));
+    var key = new THREE.DirectionalLight(0xfff2d0, 1.05); key.position.set(2.5, 3.5, 4.5); scene.add(key);
+    var rim = new THREE.PointLight(GOLD, .9, 22); rim.position.set(-3.4, -1.2, 2.4); scene.add(rim);
+
+    /* golden particle field */
+    var N = TIER === 'A' ? 2600 : 1100;
+    var pos = new Float32Array(N * 3), seed = new Float32Array(N);
+    for (var i = 0; i < N; i++) {
+      pos[i * 3] = (Math.random() - .5) * 17;
+      pos[i * 3 + 1] = (Math.random() - .5) * 9.5;
+      pos[i * 3 + 2] = (Math.random() - .5) * 7 - 1.2;
+      seed[i] = Math.random();
+    }
+    var pg = new THREE.BufferGeometry();
+    pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    pg.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
+    var pmat = new THREE.ShaderMaterial({
+      vertexShader: HERO_VERT_PART, fragmentShader: HERO_FRAG_PART,
+      uniforms: { uTime: { value: 0 }, uPix: { value: DPR * 13 } },
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+    });
+    var points = new THREE.Points(pg, pmat); scene.add(points);
+
+    /* silk ribbon */
+    var segX = TIER === 'A' ? 150 : 96, segY = TIER === 'A' ? 18 : 12;
+    var rg = new THREE.PlaneGeometry(13.5, 3.4, segX, segY);
+    var rmat = new THREE.ShaderMaterial({
+      vertexShader: RIB_VERT, fragmentShader: RIB_FRAG,
+      uniforms: { uTime: { value: 0 }, uAmp: { value: .75 }, uCam: { value: camera.position } },
+      side: THREE.DoubleSide, transparent: true, depthWrite: false
+    });
+    var ribbon = new THREE.Mesh(rg, rmat);
+    ribbon.position.set(-2.9, -.75, -3.6); ribbon.rotation.z = .12;
+    ribbon.scale.setScalar(.78);
+    scene.add(ribbon);
+
+    var group = new THREE.Group(); scene.add(group);
+
+    if (TIER === 'A') {
+      /* gilded knot sculpture */
+      var kg = new THREE.TorusKnotGeometry(.62, .17, 170, 26);
+      var km = new THREE.MeshPhongMaterial({ color: GOLD, specular: 0xfff4d8, shininess: 88, emissive: 0x241a08 });
+      var knot = new THREE.Mesh(kg, km);
+      knot.position.set(-3.5, .95, -1.7); knot.scale.setScalar(1.12);
+      group.add(knot);
+      /* glass shard */
+      var gg = new THREE.IcosahedronGeometry(.52, 0);
+      var gm = new THREE.MeshPhongMaterial({ color: 0xdfe6f2, specular: 0xffffff, shininess: 130, transparent: true, opacity: .16, side: THREE.DoubleSide });
+      var shard = new THREE.Mesh(gg, gm);
+      shard.position.set(4.6, -.9, -2.2); shard.rotation.set(.6, .4, .2);
+      group.add(shard);
+      /* second small gold shard */
+      var sg = new THREE.OctahedronGeometry(.34, 0);
+      var sm = new THREE.MeshPhongMaterial({ color: GOLD_L, specular: 0xffffff, shininess: 70, emissive: 0x1c1508 });
+      var shard2 = new THREE.Mesh(sg, sm);
+      shard2.position.set(-1.7, -1.5, -.8);
+      group.add(shard2);
+      S.hero.solids = { knot: knot, shard: shard, shard2: shard2 };
+    }
+
+    var mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    function onMove(e) { mouse.tx = (e.clientX / innerWidth - .5) * 2; mouse.ty = (e.clientY / innerHeight - .5) * 2; }
+    if (FINE) window.addEventListener('pointermove', onMove, { passive: true });
+
+    function size() {
+      var r = canvas.getBoundingClientRect();
+      var w = r.width || canvas.offsetWidth, h = r.height || canvas.offsetHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    size();
+    var onResize = function () { size(); };
+    window.addEventListener('resize', onResize);
+    if (window.ResizeObserver) { try { S.hero.ro = new ResizeObserver(onResize); S.hero.ro.observe(canvas); } catch (e) {} }
+
+    var t0 = performance.now(), running = true;
+    function frame(now) {
+      if (!running || !document.body.contains(canvas)) { S.hero.raf = 0; return; }
+      if (!document.hidden) {
+        var t = (now - t0) / 1000;
+        var sy = Math.min(window.scrollY || 0, innerHeight * 1.4) / (innerHeight * 1.4);
+        mouse.x += (mouse.tx - mouse.x) * .045;
+        mouse.y += (mouse.ty - mouse.y) * .045;
+        camera.position.x = mouse.x * .55;
+        camera.position.y = .15 + mouse.y * -.32 + sy * 1.05;
+        camera.position.z = 8.2 - sy * 2.1;
+        camera.lookAt(0, sy * .5, -1.2);
+        camera.rotation.z = mouse.x * .018;
+        pmat.uniforms.uTime.value = t;
+        rmat.uniforms.uTime.value = t;
+        ribbon.rotation.y = Math.sin(t * .12) * .22 + mouse.x * .10;
+        ribbon.rotation.x = Math.sin(t * .09) * .10 + sy * .35;
+        if (S.hero.solids) {
+          S.hero.solids.knot.rotation.y = t * .22; S.hero.solids.knot.rotation.x = Math.sin(t * .17) * .3;
+          S.hero.solids.shard.rotation.y = t * .30; S.hero.solids.shard.rotation.z = t * .12;
+          S.hero.solids.shard2.rotation.y = -t * .26; S.hero.solids.shard2.position.y = -1.5 + Math.sin(t * .5) * .22;
+        }
+        group.position.y = Math.sin(t * .3) * .06;
+        renderer.render(scene, camera);
+      }
+      S.hero.raf = requestAnimationFrame(frame);
+    }
+    var io = new IntersectionObserver(function (en) {
+      var vis = en[0].isIntersecting && onHome();
+      if (vis && !S.hero.raf) { S.hero.raf = requestAnimationFrame(frame); }
+      if (!vis && S.hero.raf) { cancelAnimationFrame(S.hero.raf); S.hero.raf = 0; }
+    }, { threshold: .02 });
+    io.observe(canvas);
+    S.hero = { canvas: canvas, renderer: renderer, scene: scene, camera: camera, io: io, raf: 0, materials: [pmat, rmat], geometries: [pg, rg], onMove: onMove, onResize: onResize };
+    S.hero.raf = requestAnimationFrame(frame);
+  }
+
+  /* ================= SILK BAND — fragment shader quad ================= */
+  var SILK_FRAG = [
+    'precision mediump float;',
+    'uniform float uTime; uniform float uScroll; uniform vec2 uRes;',
+    'varying vec2 vUv;',
+    'void main(){',
+    '  vec2 uv = vUv;',
+    '  float w1 = sin(uv.x*7.5 + uTime*.55 + sin(uv.y*3.4 + uTime*.30)*1.05);',
+    '  float w2 = sin(uv.x*13.5 - uTime*.38 + uv.y*6.0 + uScroll*2.4);',
+    '  float w3 = sin((uv.x+uv.y)*14.0 + uTime*.22);',
+    '  float flow = w1*.55 + w2*.30 + w3*.15;',
+    '  float sheen = smoothstep(.30,.98, flow*.5+.5);',
+    '  vec3 navyA = vec3(.043,.059,.110); vec3 navyB = vec3(.078,.118,.200);',
+    '  vec3 base = mix(navyA, navyB, uv.y*.8 + flow*.10);',
+    '  vec3 gold = vec3(.773,.647,.400); vec3 lite = vec3(.878,.804,.635);',
+    '  vec3 col = base;',
+    '  col += gold * sheen * .46;',
+    '  col += lite * pow(sheen, 5.5) * .50;',
+    '  float grain = fract(sin(dot(uv*uRes, vec2(12.9898,78.233))) * 43758.5453);',
+    '  col += (grain-.5) * .022;',
+    '  float mask = smoothstep(0.0,.14,uv.y) * smoothstep(1.0,.84,uv.y);',
+    '  col = mix(vec3(.043,.059,.110), col, mask);',
+    '  float edge = smoothstep(0.0,.06,uv.x)*smoothstep(1.0,.94,uv.x);',
+    '  col *= edge;',
+    '  gl_FragColor = vec4(col, 1.0);',
+    '}'
+  ].join('\n');
+  var QUAD_VERT = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }';
+
+  function disposeSilk() {
+    var s = S.silk; if (!s) return;
+    try { s.io && s.io.disconnect(); cancelAnimationFrame(s.raf); s.renderer.dispose(); s.renderer.forceContextLoss && s.renderer.forceContextLoss(); } catch (e) {}
+    S.silk = null;
+  }
+  function buildSilk(canvas, THREE) {
+    if (S.silk && S.silk.canvas === canvas) return;
+    disposeSilk();
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, powerPreference: 'low-power' }); }
+    catch (e) { canvas.style.display = 'none'; return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.3));
+    var scene = new THREE.Scene();
+    var camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    var mat = new THREE.ShaderMaterial({
+      vertexShader: QUAD_VERT, fragmentShader: SILK_FRAG,
+      uniforms: { uTime: { value: 0 }, uScroll: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) } }
+    });
+    var quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); scene.add(quad);
+    function size() {
+      var w = canvas.offsetWidth || 10, h = canvas.offsetHeight || 10;
+      renderer.setSize(w, h, false);
+      mat.uniforms.uRes.value.set(w, h);
+    }
+    size();
+    window.addEventListener('resize', function () { if (S.silk && S.silk.canvas === canvas) size(); });
+    var t0 = performance.now();
+    function frame(now) {
+      if (!document.body.contains(canvas)) { S.silk.raf = 0; return; }
+      if (!document.hidden) {
+        var t = (now - t0) / 1000;
+        var r = canvas.getBoundingClientRect();
+        var prog = Math.max(0, Math.min(1, 1 - (r.top + r.height * .4) / (innerHeight + r.height * .8)));
+        mat.uniforms.uTime.value = t;
+        mat.uniforms.uScroll.value = prog;
+        renderer.render(scene, camera);
+      }
+      S.silk.raf = requestAnimationFrame(frame);
+    }
+    var io = new IntersectionObserver(function (en) {
+      var vis = en[0].isIntersecting && onHome();
+      if (vis && !S.silk.raf) S.silk.raf = requestAnimationFrame(frame);
+      if (!vis && S.silk.raf) { cancelAnimationFrame(S.silk.raf); S.silk.raf = 0; }
+    }, { threshold: .05 });
+    io.observe(canvas);
+    S.silk = { canvas: canvas, renderer: renderer, io: io, raf: 0, mat: mat };
+    S.silk.raf = requestAnimationFrame(frame);
+  }
+
+  /* ================= SCROLL STORYTELLING (GSAP + ScrollTrigger) ================= */
+  function disposeStories() {
+    if (S.stories && window.gsap && window.ScrollTrigger) {
+      try { S.stories.forEach(function (st) { st.kill && st.kill(); }); ScrollTrigger.getAll().forEach(function (t) { t.kill(); }); } catch (e) {}
+    }
+    S.stories = null;
+  }
+  function buildStories() {
+    if (S.stories || !window.gsap || !window.ScrollTrigger || REDUCED || !onHome()) return;
+    var gsap = window.gsap, ST = window.ScrollTrigger;
+    gsap.registerPlugin(ST);
+    var rtl = document.documentElement.dir === 'rtl';
+    var DX = rtl ? 1 : -1; /* visual direction sign */
+    var list = [];
+
+    /* hero — cinematic dolly while pinned */
+    var hero = document.querySelector('.hero');
+    if (hero && S.hero) {
+      var tl = gsap.timeline({
+        scrollTrigger: { trigger: hero, start: 'top top', end: '+=130%', scrub: .6, pin: true, anticipatePin: 1 }
+      });
+      tl.to('.hero-copy', { yPercent: -26, opacity: .12, ease: 'power1.in' }, 0)
+        .to('.hero-media img', { scale: 1.14, ease: 'none' }, 0)
+        .to('.hero-seal', { rotate: 120 * DX, opacity: .25, ease: 'none' }, 0)
+        .to('.hero-mark', { scale: 1.28, opacity: .06, ease: 'none' }, 0)
+        .to('.hero-veil', { opacity: .55, ease: 'none' }, 0);
+      list.push(tl.scrollTrigger);
+    }
+
+    /* collection cards — mask reveal + inner zoom */
+    document.querySelectorAll('.collection-card').forEach(function (card, i) {
+      var img = card.querySelector('img'); if (!img) return;
+      var tw = gsap.fromTo(card, { clipPath: 'inset(0% 0% 100% 0%)', y: 44 },
+        { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1.05, delay: (i % 4) * .08, ease: 'power3.out',
+          scrollTrigger: { trigger: card, start: 'top 88%' } });
+      list.push(tw.scrollTrigger);
+      var tw2 = gsap.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: card, start: 'top 88%' } });
+      list.push(tw2.scrollTrigger);
+    });
+
+    /* polo band — parallax media + frame draw */
+    var poloMedia = document.querySelector('#home-polo .media img');
+    if (poloMedia) {
+      var tw3 = gsap.fromTo(poloMedia, { yPercent: rtl ? -9 : -9, scale: 1.12 }, { yPercent: 9, scale: 1.04, ease: 'none', scrollTrigger: { trigger: '#home-polo', start: 'top bottom', end: 'bottom top', scrub: .5 } });
+      list.push(tw3.scrollTrigger);
+    }
+
+    /* brand statement — word breathing */
+    var st2 = document.querySelector('.brand-statement h2');
+    if (st2) {
+      var words = st2.innerHTML.split(/(\s+)/);
+      /* wrap non-tag words carefully: only plain text nodes carry fa words; keep <em> intact */
+      var tw4 = gsap.fromTo(st2, { opacity: .18, letterSpacing: '.02em' }, { opacity: 1, letterSpacing: '0em', ease: 'power2.out', duration: 1.2, scrollTrigger: { trigger: '.brand-statement', start: 'top 78%' } });
+      list.push(tw4.scrollTrigger);
+    }
+
+    /* lookbook — asymmetric cinematic reveals */
+    document.querySelectorAll('.lookbook-grid figure').forEach(function (fig, i) {
+      var img = fig.querySelector('img'); if (!img) return;
+      var from = { clipPath: 'inset(12% 18% 12% 18%)', opacity: .25, scale: 1.08 };
+      var tw5 = gsap.fromTo(fig, from, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, scale: 1, duration: 1.15, delay: (i % 4) * .07, ease: 'power3.out', scrollTrigger: { trigger: fig, start: 'top 90%' } });
+      list.push(tw5.scrollTrigger);
+      var tw6 = gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+      list.push(tw6.scrollTrigger);
+    });
+
+    /* product grids — soft rise */
+    document.querySelectorAll('.product-card').forEach(function (card, i) {
+      var tw7 = gsap.fromTo(card, { y: 34, opacity: .0 }, { y: 0, opacity: 1, duration: .8, delay: (i % 8) * .05, ease: 'power2.out', scrollTrigger: { trigger: card, start: 'top 94%' } });
+      list.push(tw7.scrollTrigger);
+    });
+
+    /* marquee — scroll-velocity drift */
+    var track = document.querySelector('.marquee-track');
+    if (track) {
+      var tw8 = gsap.to(track, { xPercent: rtl ? 6 : -6, ease: 'none', scrollTrigger: { trigger: '.marquee', start: 'top bottom', end: 'bottom top', scrub: .8 } });
+      list.push(tw8.scrollTrigger);
+    }
+
+    /* silk band copy */
+    var silkCopy = document.querySelector('.silk-copy');
+    if (silkCopy) {
+      var tw9 = gsap.fromTo(silkCopy, { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power2.out', scrollTrigger: { trigger: '#home-silk', start: 'top 70%' } });
+      list.push(tw9.scrollTrigger);
+    }
+    S.stories = list;
+    ST.refresh();
+  }
+
+  /* ================= CUSTOM CURSOR + MAGNETIC ================= */
+  function buildCursor() {
+    if (!FINE || MOBILE || REDUCED || S.cursor) return;
+    var dot = document.createElement('div'); dot.className = 'cur-dot';
+    var ring = document.createElement('div'); ring.className = 'cur-ring';
+    var label = document.createElement('span'); label.className = 'cur-label';
+    ring.appendChild(label);
+    document.body.appendChild(dot); document.body.appendChild(ring);
+    document.body.classList.add('cur-on');
+    var x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, seen = false;
+    document.addEventListener('pointermove', function (e) {
+      x = e.clientX; y = e.clientY;
+      if (!seen) { seen = true; rx = x; ry = y; dot.style.opacity = 1; ring.style.opacity = 1; }
+    }, { passive: true });
+    document.addEventListener('pointerover', function (e) {
+      var t = e.target;
+      var media = t.closest && (t.closest('.product-card') || t.closest('.collection-card') || t.closest('.lookbook-grid figure') || t.closest('.hero'));
+      var link = t.closest && t.closest('a, button, [role="button"], .link-u, input, textarea, select, label');
+      var admin = isAdmin();
+      ring.classList.toggle('is-media', !!media && !link && !admin);
+      ring.classList.toggle('is-link', !!link && !admin);
+      ring.classList.toggle('is-hidden', admin);
+      dot.classList.toggle('is-hidden', admin);
+      if (media && !link && !admin) label.textContent = ELV.t('cin.explore');
+    }, { passive: true });
+    /* magnetic buttons */
+    document.addEventListener('pointermove', function (e) {
+      var b = e.target.closest && e.target.closest('.btn--gold, .btn--primary, .hero-scroll');
+      document.querySelectorAll('.mg-active').forEach(function (el) { el.classList.remove('mg-active'); el.style.transform = ''; });
+      if (b && !isAdmin()) {
+        var r = b.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        b.classList.add('mg-active');
+        b.style.transform = 'translate(' + (dx * .16).toFixed(1) + 'px,' + (dy * .18).toFixed(1) + 'px)';
+      }
+    }, { passive: true });
+    (function loop() {
+      rx += (x - rx) * .16; ry += (y - ry) * .16;
+      dot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+      S.cursor = requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ================= SCROLL PROGRESS HAIRLINE + CHAPTER RAIL ================= */
+  function chrome() {
+    var bar = document.createElement('div'); bar.id = 'cin-progress'; document.body.appendChild(bar);
+    var tick = false;
+    window.addEventListener('scroll', function () {
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () {
+        tick = false;
+        var h = document.documentElement.scrollHeight - innerHeight;
+        var p = h > 0 ? (window.scrollY / h) : 0;
+        bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      });
+    }, { passive: true });
+
+    var rail = document.createElement('nav'); rail.id = 'chapter-rail'; rail.setAttribute('aria-label', 'Chapters');
+    var map = [
+      ['.hero', 'cin.ch1'], ['#home-polo', 'cin.ch2'], ['#home-feat', 'cin.ch3'],
+      ['#home-silk', 'cin.ch4'], ['.brand-statement', 'cin.ch5'], ['.lookbook-grid', 'cin.ch6']
+    ];
+    map.forEach(function (m) {
+      var a = document.createElement('a'); a.href = 'javascript:void(0)';
+      a.setAttribute('data-target', m[0]); a.setAttribute('aria-label', ELV.t(m[1]));
+      a.title = ELV.t(m[1]);
+      a.addEventListener('click', function () {
+        var el = document.querySelector(m[0]); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      rail.appendChild(a);
+    });
+    document.body.appendChild(rail);
+    var io = new IntersectionObserver(function (ens) {
+      ens.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var sel = '[data-target="' + cssSel(en.target) + '"]';
+        var cur = rail.querySelector(sel);
+        if (cur) { rail.querySelectorAll('a').forEach(function (x) { x.classList.remove('on'); }); cur.classList.add('on'); }
+      });
+    }, { threshold: .3 });
+    function cssSel(el) {
+      for (var i = 0; i < map.length; i++) { try { if (el.matches(map[i][0])) return map[i][0].replace(/"/g, '\\"'); } catch (e) {} }
+      return '';
+    }
+    map.forEach(function (m) { var el = document.querySelector(m[0]); if (el) io.observe(el); });
+    function sync() {
+      var show = onHome() && !isAdmin() && innerWidth > 860;
+      rail.style.display = show ? '' : 'none';
+      bar.style.display = isAdmin() ? 'none' : '';
+    }
+    sync();
+    S.chapters = { rail: rail, sync: sync };
+  }
+
+  /* ================= AMBIENT SOUND (opt-in WebAudio) ================= */
+  function buildSound() {
+    var st = ELV.store.get('prefs', {}).elvSound === true;
+    var api = {
+      ctx: null, master: null, on: false,
+      start: function () {
+        if (this.ctx) { this.ctx.resume && this.ctx.resume(); this.on = true; return; }
+        var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+        var ctx = new AC(); this.ctx = ctx;
+        var master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+        this.master = master;
+        /* warm pad: A2 + E3 + gentle fifth, filtered */
+        [[110, .045], [164.81, .032], [220, .02]].forEach(function (f) {
+          var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f[0];
+          var g = ctx.createGain(); g.gain.value = f[1];
+          var lfo = ctx.createOscillator(); lfo.frequency.value = .07 + Math.random() * .05;
+          var lg = ctx.createGain(); lg.gain.value = f[1] * .5;
+          lfo.connect(lg); lg.connect(g.gain);
+          var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 760;
+          o.connect(g); g.connect(lp); lp.connect(master);
+          o.start(); lfo.start();
+        });
+        /* air: filtered noise, very low */
+        var len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * .12;
+        var nz = ctx.createBufferSource(); nz.buffer = buf; nz.loop = true;
+        var nf = ctx.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 620; nf.Q.value = .6;
+        var ng = ctx.createGain(); ng.gain.value = .05;
+        nz.connect(nf); nf.connect(ng); ng.connect(master); nz.start();
+        this.on = true;
+      },
+      set: function (on) {
+        this.on = !!on;
+        if (this.on) this.start();
+        if (this.master && this.ctx) {
+          var g = this.master.gain, ctx = this.ctx;
+          g.cancelScheduledValues(ctx.currentTime);
+          g.setTargetAtTime(this.on ? .85 : 0, ctx.currentTime, .8);
+        }
+        if (!this.on && this.ctx) { /* keep ctx, silence */ }
+        var prefs = ELV.store.get('prefs', {}); prefs.elvSound = this.on; ELV.store.set('prefs', prefs);
+        syncBtn();
+      },
+      tick: function () {
+        if (!this.on || !this.ctx) return;
+        var ctx = this.ctx, t = ctx.currentTime;
+        var o = ctx.createOscillator(); o.type = 'triangle';
+        o.frequency.setValueAtTime(1180, t); o.frequency.exponentialRampToValueAtTime(560, t + .11);
+        var g = ctx.createGain(); g.gain.setValueAtTime(.035, t); g.gain.exponentialRampToValueAtTime(.0001, t + .16);
+        o.connect(g); g.connect(this.master || ctx.destination);
+        o.start(t); o.stop(t + .18);
+      }
+    };
+    function syncBtn() {
+      var b = document.getElementById('sound-btn');
+      if (!b) return;
+      var on = api.on;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.innerHTML = ELV.icon(on ? 'soundOn' : 'soundOff');
+      b.classList.toggle('is-on', on);
+    }
+    S.sound = api; S.soundSync = syncBtn;
+    syncBtn();
+    return api;
+  }
+  function soundToggle(btn) {
+    if (!S.sound) buildSound();
+    var next = !S.sound.on;
+    S.sound.set(next);
+    try {
+      if (btn && btn.classList.contains('m-sub')) btn.textContent = ELV.t(next ? 'cin.soundStateOn' : 'cin.soundStateOff');
+      ELV.toast(next ? ELV.t('cin.soundOn') : ELV.t('cin.soundOff'), 'ok');
+    } catch (e) {}
+    return false;
+  }
+
+  /* ================= INIT / ROUTE ================= */
+  function ensureHero() {
+    var canvas = document.getElementById('hero-webgl');
+    if (!canvas) { if (S.hero) disposeHero(); return; }
+    if (S.hero && S.hero.canvas === canvas) return;
+    if (TIER === 'C' || !webglOK()) { canvas.style.display = 'none'; return; }
+    if (window.THREE) { buildHero(canvas, window.THREE); return; }
+    loadScript(CDN.three).then(function () {
+      if (document.body.contains(canvas)) buildHero(canvas, window.THREE);
+    }).catch(function () { canvas.style.display = 'none'; });
+  }
+  function ensureSilk() {
+    var canvas = document.getElementById('silk-webgl');
+    if (!canvas) { if (S.silk) disposeSilk(); return; }
+    if (S.silk && S.silk.canvas === canvas) return;
+    if (TIER === 'C' || !webglOK() || innerWidth < 640) { canvas.style.display = 'none'; return; }
+    if (window.THREE) { buildSilk(canvas, window.THREE); return; }
+    loadScript(CDN.three).then(function () {
+      if (document.body.contains(canvas) && !S.silk) buildSilk(canvas, window.THREE);
+    }).catch(function () { canvas.style.display = 'none'; });
+  }
+  function ensureStories() {
+    if (!onHome() || REDUCED) return;
+    if (window.gsap && window.ScrollTrigger) { buildStories(); return; }
+    Promise.all([loadScript(CDN.gsap), loadScript(CDN.st)]).then(function () {
+      if (onHome()) buildStories();
+    }).catch(function () {});
+  }
+
+  function init() {
+    if (S.booted) return; S.booted = true;
+    preloaderDust();
+    buildSound();
+    buildCursor();
+    /* keep sound button icon in sync after every header render */
+    try {
+      var origRender = ELV.Header.render.bind(ELV.Header);
+      ELV.Header.render = function () { var r = origRender(); if (S.soundSync) S.soundSync(); return r; };
+      /* toasts trigger a soft tick */
+      var origToast = ELV.toast.bind(ELV);
+      ELV.toast = function (msg, type) { var r = origToast(msg, type); if (type === 'ok' && S.sound && S.sound.tick) S.sound.tick(); return r; };
+      /* locale switches re-render the view — rebind cinema to fresh canvases */
+      var origRerender = ELV.Router.rerender.bind(ELV.Router);
+      ELV.Router.rerender = function () { var r = origRerender(); onRoute(); return r; };
+    } catch (e) {}
+    chrome();
+    if (onHome()) { ensureHero(); ensureSilk(); ensureStories(); }
+    /* hero dust fallback for tier C */
+    if (TIER === 'C') { var d = document.querySelector('.hero-dust'); if (d) d.classList.add('is-live'); }
+  }
+
+  function onRoute() {
+    if (!S.booted) return;
+    if (S.chapters && S.chapters.sync) S.chapters.sync();
+    if (onHome()) {
+      ensureHero(); ensureSilk();
+      disposeStories(); /* view was wiped; rebuild after paint */
+      requestAnimationFrame(function () { ensureStories(); });
+    } else {
+      disposeStories();
+    }
+  }
+
+  window.addEventListener('pagehide', function () {
+    if (S.hero && S.hero.raf) { cancelAnimationFrame(S.hero.raf); S.hero.raf = 0; }
+    if (S.silk && S.silk.raf) { cancelAnimationFrame(S.silk.raf); S.silk.raf = 0; }
+  });
+  document.addEventListener('visibilitychange', function () {
+    /* frames self-guard on document.hidden; nothing needed here */
+  });
+
+  return { init: init, onRoute: onRoute, soundToggle: soundToggle, tier: function () { return TIER; } };
+})();
+
+/* ================================================================
    ÉLÉVÉ — routes, boot, embedded test suite
    ================================================================ */
 (function () {
@@ -3658,10 +4440,12 @@ ELV.boot = function () {
     ELV.Header.render();
     ELV.Footer.render();
     ELV.Router.render();
+    if (ELV.Cinema) ELV.Cinema.onRoute();
   });
   ELV.Header.render();
   ELV.Footer.render();
   ELV.Router.render();
+  if (ELV.Cinema) ELV.Cinema.init();
   window.addEventListener('error', e => { if (e.message && !/ResizeObserver/.test(e.message)) ELV.toast('Error: ' + e.message, 'err'); });
   /* hero parallax */
   let _plTick = false;
@@ -3700,11 +4484,11 @@ ELV.runTests = function () {
     t('Totals: percent coupon math', () => { const lines = [{ lineTotal: 1000 }]; const tt = ELV.Totals.compute(lines, 'WELCOME10', 'std'); const th = ELV.DB.data.settings.shipping.freeThreshold; const ship = 1000 >= th ? 0 : 18; const taxable = 1000 - 100; return eq(tt.discount, 100) && eq(tt.tax, round2(taxable * ELV.DB.data.settings.taxRate)) && eq(tt.total, round2(taxable + ship + taxable * ELV.DB.data.settings.taxRate)) && tt.couponApplied.code === 'WELCOME10'; });
     t('Totals: free shipping threshold', () => ELV.Totals.compute([{ lineTotal: 900 }], null, 'std').shipping === 0);
     t('Cart: rejects out-of-stock add', () => { try { ELV.Cart.add('v_slp-chm-xs', 1); return false; } catch (e) { return true; } });
-    t('Cart: caps quantity at stock', () => { const v = ELV.Catalog.DB || null; try { ELV.Cart.add('v_tote-ivr-one', 10); return false; } catch (e) { return /stock/i.test(e.msg); } });
+    t('Cart: caps quantity at stock', () => { const v = ELV.Catalog.DB || null; try { ELV.Cart.add('v_tote-ivr-one', 10); return false; } catch (e) { return /stock|موجودی/i.test(e.msg); } });
     t('Order status: illegal transition rejected', () => { try { ELV.Orders.setStatus('o1', 'shipped', 'test'); return false; } catch (e) { return /Invalid transition/.test(e.msg); } });
     t('Catalog: filters compose (category+price)', () => { const r = ELV.Catalog.query({ cats: ['w-dresses'], min: 1000 }); return r.items.length > 0 && r.items.every(p => p.category === 'w-dresses' && ELV.Catalog.priceFor(p) >= 1000); });
     t('Catalog: search by SKU prefix', () => ELV.Catalog.query({ q: 'SLP' }).total > 0);
-    t('Auth: duplicate registration rejected', () => { try { ELV.Auth.register({ firstName: 'X', lastName: 'Y', email: 'customer@eleve.demo', password: 'Passw0rdX', confirm: 'Passw0rdX', terms: true }); return false; } catch (e) { return /account/i.test(e.msg); } });
+    t('Auth: duplicate registration rejected', () => { try { ELV.Auth.register({ firstName: 'X', lastName: 'Y', email: 'customer@eleve.demo', password: 'Passw0rdX', confirm: 'Passw0rdX', terms: true }); return false; } catch (e) { return /account|حساب/i.test(e.msg); } });
     t('Auth: password stretch deterministic', () => { const h1 = ELV.hashPassword('Test!123', 'salt-x'); const h2 = ELV.hashPassword('Test!123', 'salt-x'); const h3 = ELV.hashPassword('Test!124', 'salt-x'); return h1 === h2 && h1 !== h3; });
     t('i18n: EN/FA dictionaries complete', () => {
       const src = Array.from(document.scripts).map(s => s.textContent).join('');

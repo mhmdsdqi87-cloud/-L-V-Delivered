@@ -12,6 +12,7 @@
 eleve/
 ├── index.html            ← the complete application (single self-contained file)
 ├── assets/img/           ← 26 art-directed editorial photographs (AI-generated, rights-clean)
+├── assets/fonts/         ← self-hosted Estedad (Persian display, arabic+latin subsets) + est.css
 ├── robots.txt / sitemap.xml
 ├── docs/
 │   ├── architecture.md   ← system design & data flow
@@ -21,7 +22,7 @@ eleve/
 │   ├── security.md       ← threat model & controls (incl. payments)
 │   └── DEVELOPMENT_LOG.md← phase-by-phase build log with test results
 └── tests/
-    ├── e2e.js            ← 43-check end-to-end suite (headless Chromium)
+    ├── e2e.js            ← 46-check end-to-end suite (headless Chromium)
     ├── qa-shots.sh       ← visual screenshot suite
     └── qa/               ← captured QA screenshots (Maison Navy release)
 ```
@@ -46,6 +47,17 @@ python3 -m http.server 8080     # or any static file server
 
 (The credentials are also displayed behind a toggle on the Sign In page.)
 
+### Persian-first experience & Rial pricing
+
+The storefront boots in **Persian (RTL)** by default with prices rendered in **Iranian Rial (IRR)** through a single formatting source (`ELV.money` → `Intl.NumberFormat`); English is one tap away in the header (or in the mobile menu). Stored price integers are the boutique's own figures — enter real Rial amounts per product/variant in **Admin → Products** (prices, shipping threshold and tax are admin-editable; nothing was auto-converted).
+
+### Cinematic identity (Phase 8)
+
+- Cinematic preloader with golden dust canvas and «خانه‌ای برای ظرافت» blessing.
+- Three.js hero (tiered A/B): gold particle shader field, GLSL silk ribbon, gilded torus-knot + glass shard, mouse-reactive camera, scroll dolly — paused off-screen/hidden-tab, WebGL-less devices get a CSS dust fallback.
+- GSAP + ScrollTrigger scroll storytelling (pinned hero dolly, clip-path reveals, parallax, marquee drift) with graceful degradation.
+- Silk-band shader section («پارچه در حرکت»), chapter rail, scroll-progress hairline, custom cursor with magnetic CTAs (fine pointers only), opt-in ambient WebAudio sound (header toggle + mobile menu).
+
 ### Test-mode payment
 
 Checkout uses a clearly-labelled **TEST MODE** gateway that simulates a hosted-checkout redirect with a signed (HMAC-SHA256) callback:
@@ -68,13 +80,13 @@ No real charge is ever made, and no card data is stored. See `docs/security.md` 
 
 **Embedded engineering suite (25 tests)** — runs in-app at `#/admin/diagnostics`, or from the console with `ELV.runTests()`. Covers: SHA-256/HMAC vectors, XSS escaping, pricing & sale logic, coupon validation (expired/min-order/unknown), totals math incl. tax & free-shipping threshold, stock guards, illegal order transitions, auth rules, order placement stock decrement, HMAC signature rejection + idempotent capture, cancellation stock restore, order snapshot integrity, referential integrity, and EN/FA i18n completeness (scans every translation key actually used).
 
-**End-to-end suite (43 checks)** — real headless-Chromium run of the complete journeys:
+**End-to-end suite (46 checks)** — real headless-Chromium run of the complete journeys:
 ```bash
 # 1. serve the app        python3 -m http.server 8901  (from this folder)
 # 2. install the driver   npm install -g agent-browser && agent-browser install
 # 3. run                  node tests/e2e.js
 ```
-Latest result: **43/43 passed** (see `docs/DEVELOPMENT_LOG.md`).
+Latest result: **46/46 passed** (cinema + fa/IRR checks included) (see `docs/DEVELOPMENT_LOG.md`).
 
 **Visual suite** — `bash tests/qa-shots.sh` captures 10 annotated screenshots (desktop, mobile 390 px, RTL, admin, gateway) into `tests/qa/`.
 
